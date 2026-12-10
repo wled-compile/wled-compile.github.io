@@ -1,0 +1,42 @@
+{
+  "format": "wled-compile-config",
+  "version": 2,
+  "source": "wled",
+  "ref": {
+    "type": "branch",
+    "name": "main"
+  },
+  "env": "esp32_eth",
+  "options": {
+    "board_build.flash_mode": "qio",
+    "board_upload.flash_size": "8MB",
+    "board_build.psram_type": "qspi",
+    "board_build.partitions": "${esp32.large_partitions}",
+    "WLED_DISABLE_ESPNOW": true,
+    "DATA_PINS": "32",
+    "BTNPIN": "-1",
+    "RLYPIN": "4",
+    "WLED_ETH_DEFAULT": "9",
+    "BOARD_HAS_PSRAM": true
+  },
+  "usermods": {
+    "audioreactive": {
+      "add": false,
+      "values": {
+        "AUDIOPIN": "-1",
+        "SR_DMTYPE": "1",
+        "UM_AUDIOREACTIVE_ENABLE": true,
+        "UM_AUDIOREACTIVE_DYNAMICS_LIMITER_OFF": true,
+        "I2S_SDPIN": "35",
+        "I2S_WSPIN": "15",
+        "I2S_CKPIN": "14"
+      }
+    }
+  },
+  "removeUsermods": [],
+  "hacks": [],
+  "expert": {
+    "buildFlags": "",
+    "libDeps": ""
+  }
+}

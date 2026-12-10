@@ -1,0 +1,3641 @@
+{
+  "version": "0.14",
+  "source": {
+    "repo": "wled-0.14",
+    "commit": "2f6f0d2f3e3ca7c016d7f507a9a5433564484de0",
+    "date": "2024-05-18"
+  },
+  "areas": [
+    {
+      "id": "board",
+      "label": {
+        "de": "Board und Speicher",
+        "en": "Board and memory"
+      }
+    },
+    {
+      "id": "leds",
+      "label": {
+        "de": "LED-Ausgänge",
+        "en": "LED outputs"
+      }
+    },
+    {
+      "id": "pins",
+      "label": {
+        "de": "Pins und Hardware",
+        "en": "Pins and hardware"
+      }
+    },
+    {
+      "id": "network",
+      "label": {
+        "de": "Netzwerk",
+        "en": "Network"
+      },
+      "groups": [
+        {
+          "id": "time",
+          "label": {
+            "de": "Zeit und Standort",
+            "en": "Time and location"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interfaces",
+      "label": {
+        "de": "Schnittstellen",
+        "en": "Interfaces"
+      }
+    },
+    {
+      "id": "audio",
+      "label": {
+        "de": "Audio",
+        "en": "Audio"
+      }
+    },
+    {
+      "id": "ui",
+      "label": {
+        "de": "Oberfläche und Branding",
+        "en": "UI and branding"
+      }
+    },
+    {
+      "id": "limits",
+      "label": {
+        "de": "Grenzen und Speicher",
+        "en": "Limits and memory"
+      }
+    },
+    {
+      "id": "debug",
+      "label": {
+        "de": "Debug",
+        "en": "Debug"
+      }
+    },
+    {
+      "id": "usermods",
+      "label": {
+        "de": "Usermods",
+        "en": "Usermods"
+      },
+      "groups": [
+        {
+          "id": "audio",
+          "label": {
+            "de": "Audio",
+            "en": "Audio"
+          }
+        },
+        {
+          "id": "sensors",
+          "label": {
+            "de": "Sensoren",
+            "en": "Sensors"
+          }
+        },
+        {
+          "id": "displays",
+          "label": {
+            "de": "Displays",
+            "en": "Displays"
+          }
+        },
+        {
+          "id": "clocks",
+          "label": {
+            "de": "Uhren",
+            "en": "Clocks"
+          }
+        },
+        {
+          "id": "input",
+          "label": {
+            "de": "Eingabe",
+            "en": "Input"
+          }
+        },
+        {
+          "id": "actuators",
+          "label": {
+            "de": "Aktoren",
+            "en": "Actuators"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "de": "Sonstiges",
+            "en": "Other"
+          }
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "board",
+      "kind": "line",
+      "area": "board",
+      "type": "string",
+      "label": {
+        "de": "Board-Typ umdefinieren",
+        "en": "Redefine board type"
+      },
+      "help": {
+        "de": "Nur nötig, wenn das Board von der Basis-Umgebung abweicht. Liste der Boards bei PlatformIO.",
+        "en": "Only needed if the board differs from the base environment. Board list at PlatformIO."
+      }
+    },
+    {
+      "id": "board_build.flash_mode",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["qio", "qout", "dio", "dout"],
+      "label": {
+        "de": "Flash-Modus",
+        "en": "Flash mode"
+      }
+    },
+    {
+      "id": "board_build.f_flash",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["40000000L", "80000000L"],
+      "label": {
+        "de": "Flash-Frequenz",
+        "en": "Flash frequency"
+      }
+    },
+    {
+      "id": "board_upload.flash_size",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["2MB", "4MB", "8MB", "16MB", "32MB"],
+      "label": {
+        "de": "Flash-Größe",
+        "en": "Flash size"
+      }
+    },
+    {
+      "id": "board_build.mcu",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["esp32", "esp32s2", "esp32s3", "esp32c3", "esp8266"],
+      "label": {
+        "de": "MCU-Typ",
+        "en": "MCU type"
+      },
+      "help": {
+        "de": "Muss zum Board passen; sonst startet die Firmware nicht.",
+        "en": "Must match the board, otherwise the firmware does not start."
+      }
+    },
+    {
+      "id": "board_build.f_cpu",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["80000000L", "160000000L", "240000000L"],
+      "label": {
+        "de": "CPU-Takt",
+        "en": "CPU frequency"
+      }
+    },
+    {
+      "id": "board_build.psram_type",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["qspi", "opi"],
+      "chips": ["esp32", "esp32s2", "esp32s3"],
+      "label": {
+        "de": "PSRAM-Typ",
+        "en": "PSRAM type"
+      }
+    },
+    {
+      "id": "board_build.arduino.memory_type",
+      "kind": "line",
+      "area": "board",
+      "type": "enum",
+      "values": ["qio_qspi", "qio_opi", "opi_opi", "dio_qspi"],
+      "chips": ["esp32s3"],
+      "label": {
+        "de": "Speichertyp (Flash und PSRAM)",
+        "en": "Memory type (flash and PSRAM)"
+      },
+      "help": {
+        "de": "Muss zum Flash-Modus und PSRAM-Typ passen.",
+        "en": "Must match flash mode and PSRAM type."
+      }
+    },
+    {
+      "id": "BOARD_HAS_PSRAM",
+      "area": "board",
+      "type": "flag",
+      "chips": ["esp32", "esp32s2", "esp32s3"],
+      "label": {
+        "de": "PSRAM verwenden",
+        "en": "Use PSRAM"
+      },
+      "help": {
+        "de": "Nur für Boards mit PSRAM. In MoonModules zusätzlich WLED_USE_PSRAM setzen.",
+        "en": "Only for boards with PSRAM. In MoonModules also set WLED_USE_PSRAM."
+      }
+    },
+    {
+      "id": "WLED_USE_PSRAM",
+      "area": "board",
+      "type": "flag",
+      "chips": ["esp32", "esp32s2", "esp32s3"],
+      "requires": ["BOARD_HAS_PSRAM"],
+      "label": {
+        "de": "PSRAM für WLED-Daten nutzen",
+        "en": "Use PSRAM for WLED data"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_BROWNOUT_DET",
+      "area": "board",
+      "type": "flag",
+      "chips": ["esp32", "esp32s2", "esp32s3", "esp32c3"],
+      "label": {
+        "de": "Brownout-Erkennung abschalten",
+        "en": "Disable brownout detection"
+      },
+      "help": {
+        "de": "Verhindert Neustarts bei kurzen Spannungseinbrüchen; die Ursache (Netzteil, Kabel) besser beheben.",
+        "en": "Avoids resets on short voltage drops; better fix the cause (power supply, wiring)."
+      }
+    },
+    {
+      "id": "DATA_PINS",
+      "area": "leds",
+      "type": "pins",
+      "label": {
+        "de": "LED-Pins (GPIO, mit Komma getrennt)",
+        "en": "LED pins (GPIO, comma separated)"
+      },
+      "help": {
+        "de": "Ein Pin je LED-Ausgang. Vorgabe: GPIO 16 (ESP32) bzw. GPIO 2 (ESP8266).",
+        "en": "One pin per LED output. Default: GPIO 16 (ESP32) or GPIO 2 (ESP8266)."
+      },
+      "default": [
+        {
+          "value": "LEDPIN",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "PIXEL_COUNTS",
+      "area": "leds",
+      "type": "raw",
+      "pattern": "^\\d+(,\\d+)*$",
+      "label": {
+        "de": "Anzahl LEDs je Ausgang",
+        "en": "LED count per output"
+      },
+      "help": {
+        "de": "Eine Zahl je LED-Pin, mit Komma getrennt.",
+        "en": "One number per LED pin, comma separated."
+      },
+      "default": [
+        {
+          "value": "DEFAULT_LED_COUNT",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT_LED_TYPE",
+      "area": "leds",
+      "type": "enum",
+      "label": {
+        "de": "LED-Typ",
+        "en": "LED type"
+      },
+      "values": [
+        {
+          "value": "18",
+          "name": "TYPE_WS2812_1CH",
+          "comment": "white-only chips (1 channel per IC) (unused)"
+        },
+        {
+          "value": "19",
+          "name": "TYPE_WS2812_1CH_X3",
+          "comment": "white-only chips (3 channels per IC)"
+        },
+        {
+          "value": "20",
+          "name": "TYPE_WS2812_2CH_X3",
+          "comment": "CCT chips (1st IC controls WW + CW of 1st zone and CW of 2nd zone, 2nd IC controls WW of 2nd zone and WW + CW of 3rd zone)"
+        },
+        {
+          "value": "21",
+          "name": "TYPE_WS2812_WWA",
+          "comment": "amber + warm + cold white"
+        },
+        {
+          "value": "22",
+          "name": "TYPE_WS2812_RGB",
+          "comment": ""
+        },
+        {
+          "value": "23",
+          "name": "TYPE_GS8608",
+          "comment": "same driver as WS2812, but will require signal 2x per second (else displays test pattern)"
+        },
+        {
+          "value": "24",
+          "name": "TYPE_WS2811_400KHZ",
+          "comment": "half-speed WS2812 protocol, used by very old WS2811 units"
+        },
+        {
+          "value": "25",
+          "name": "TYPE_TM1829",
+          "comment": ""
+        },
+        {
+          "value": "26",
+          "name": "TYPE_UCS8903",
+          "comment": ""
+        },
+        {
+          "value": "29",
+          "name": "TYPE_UCS8904",
+          "comment": ""
+        },
+        {
+          "value": "30",
+          "name": "TYPE_SK6812_RGBW",
+          "comment": ""
+        },
+        {
+          "value": "31",
+          "name": "TYPE_TM1814",
+          "comment": ""
+        },
+        {
+          "value": "40",
+          "name": "TYPE_ONOFF",
+          "comment": "binary output (relays etc.)"
+        },
+        {
+          "value": "41",
+          "name": "TYPE_ANALOG_1CH",
+          "comment": "single channel PWM. Uses value of brightest RGBW channel"
+        },
+        {
+          "value": "42",
+          "name": "TYPE_ANALOG_2CH",
+          "comment": "analog WW + CW"
+        },
+        {
+          "value": "43",
+          "name": "TYPE_ANALOG_3CH",
+          "comment": "analog RGB"
+        },
+        {
+          "value": "44",
+          "name": "TYPE_ANALOG_4CH",
+          "comment": "analog RGBW"
+        },
+        {
+          "value": "45",
+          "name": "TYPE_ANALOG_5CH",
+          "comment": "analog RGB + WW + CW"
+        },
+        {
+          "value": "50",
+          "name": "TYPE_WS2801",
+          "comment": ""
+        },
+        {
+          "value": "51",
+          "name": "TYPE_APA102",
+          "comment": ""
+        },
+        {
+          "value": "52",
+          "name": "TYPE_LPD8806",
+          "comment": ""
+        },
+        {
+          "value": "53",
+          "name": "TYPE_P9813",
+          "comment": ""
+        },
+        {
+          "value": "54",
+          "name": "TYPE_LPD6803",
+          "comment": ""
+        },
+        {
+          "value": "80",
+          "name": "TYPE_NET_DDP_RGB",
+          "comment": "network DDP RGB bus (master broadcast bus)"
+        },
+        {
+          "value": "81",
+          "name": "TYPE_NET_E131_RGB",
+          "comment": "network E131 RGB bus (master broadcast bus, unused)"
+        },
+        {
+          "value": "82",
+          "name": "TYPE_NET_ARTNET_RGB",
+          "comment": "network ArtNet RGB bus (master broadcast bus, unused)"
+        },
+        {
+          "value": "88",
+          "name": "TYPE_NET_DDP_RGBW",
+          "comment": "network DDP RGBW bus (master broadcast bus)"
+        }
+      ],
+      "default": [
+        {
+          "value": "TYPE_WS2812_RGB",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT_LED_COLOR_ORDER",
+      "area": "leds",
+      "type": "enum",
+      "label": {
+        "de": "Farbreihenfolge",
+        "en": "Color order"
+      },
+      "values": [
+        {
+          "value": "0",
+          "name": "COL_ORDER_GRB",
+          "comment": "GRB(w),defaut"
+        },
+        {
+          "value": "1",
+          "name": "COL_ORDER_RGB",
+          "comment": "common for WS2811"
+        },
+        {
+          "value": "2",
+          "name": "COL_ORDER_BRG",
+          "comment": ""
+        },
+        {
+          "value": "3",
+          "name": "COL_ORDER_RBG",
+          "comment": ""
+        },
+        {
+          "value": "4",
+          "name": "COL_ORDER_BGR",
+          "comment": ""
+        },
+        {
+          "value": "5",
+          "name": "COL_ORDER_GBR",
+          "comment": ""
+        }
+      ],
+      "default": [
+        {
+          "value": "COL_ORDER_GRB",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "ABL_MILLIAMPS_DEFAULT",
+      "area": "leds",
+      "type": "int",
+      "min": 0,
+      "max": 65000,
+      "unit": "mA",
+      "label": {
+        "de": "Strombegrenzung (ABL)",
+        "en": "Current limit (ABL)"
+      },
+      "help": {
+        "de": "Gesamtstrom, auf den WLED die Helligkeit begrenzt. 0 = aus.",
+        "en": "Total current WLED limits brightness to. 0 = off."
+      },
+      "default": [
+        {
+          "value": "850",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_PWM_FREQ",
+      "area": "leds",
+      "type": "int",
+      "min": 100,
+      "max": 78000,
+      "unit": "Hz",
+      "label": {
+        "de": "PWM-Frequenz (analoge LEDs)",
+        "en": "PWM frequency (analog LEDs)"
+      },
+      "default": [
+        {
+          "value": "880",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "19531",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_CCT_BLEND",
+      "area": "leds",
+      "type": "int",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "label": {
+        "de": "Höchste Weißmischung (CCT)",
+        "en": "Maximum white blending (CCT)"
+      },
+      "help": {
+        "de": "Für Hardware, die nicht beide Weißkanäle gleichzeitig voll versorgen kann.",
+        "en": "For hardware that cannot power both white channels at full at once."
+      }
+    },
+    {
+      "id": "WLED_USE_IC_CCT",
+      "area": "leds",
+      "type": "flag",
+      "label": {
+        "de": "CCT über LED-IC (z. B. FW1906)",
+        "en": "CCT via LED IC (e.g. FW1906)"
+      }
+    },
+    {
+      "id": "ESP32_DATA_IDLE_HIGH",
+      "area": "leds",
+      "type": "flag",
+      "chips": ["esp32", "esp32s2", "esp32s3", "esp32c3"],
+      "label": {
+        "de": "Datenleitung im Ruhezustand high",
+        "en": "Data line idle high"
+      },
+      "help": {
+        "de": "Für LED-Typen, die einen High-Ruhepegel brauchen (z. B. mit invertierendem Pegelwandler).",
+        "en": "For LED types needing an idle high level (e.g. with inverting level shifter)."
+      }
+    },
+    {
+      "id": "BTNPIN",
+      "area": "pins",
+      "type": "pins",
+      "label": {
+        "de": "Taster-Pins (GPIO, −1 = keiner)",
+        "en": "Button pins (GPIO, −1 = none)"
+      }
+    },
+    {
+      "id": "RLYPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "Relais-Pin (GPIO, −1 = keiner)",
+        "en": "Relay pin (GPIO, −1 = none)"
+      }
+    },
+    {
+      "id": "RLYMDE",
+      "area": "pins",
+      "type": "enum",
+      "values": ["1", "0"],
+      "valueLabels": {
+        "de": ["aktiv high", "aktiv low"],
+        "en": ["active high", "active low"]
+      },
+      "label": {
+        "de": "Relais schaltet bei",
+        "en": "Relay active level"
+      }
+    },
+    {
+      "id": "IRPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "Infrarot-Pin (GPIO, −1 = keiner)",
+        "en": "Infrared pin (GPIO, −1 = none)"
+      }
+    },
+    {
+      "id": "IRTYPE",
+      "area": "pins",
+      "type": "int",
+      "min": 0,
+      "max": 12,
+      "label": {
+        "de": "Infrarot-Fernbedienung (Typ-Nummer)",
+        "en": "Infrared remote (type number)"
+      },
+      "help": {
+        "de": "Nummer wie in den WLED-Einstellungen unter „Infrarot“. 0 = aus.",
+        "en": "Number as in WLED settings under 'Infrared'. 0 = off."
+      }
+    },
+    {
+      "id": "STATUSLED",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "Status-LED (GPIO)",
+        "en": "Status LED (GPIO)"
+      }
+    },
+    {
+      "id": "STATUSLEDINVERTED",
+      "area": "pins",
+      "type": "flag",
+      "requires": ["STATUSLED"],
+      "label": {
+        "de": "Status-LED invertiert",
+        "en": "Status LED inverted"
+      }
+    },
+    {
+      "id": "I2CSDAPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "I2C SDA-Pin (global)",
+        "en": "I2C SDA pin (global)"
+      }
+    },
+    {
+      "id": "I2CSCLPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "I2C SCL-Pin (global)",
+        "en": "I2C SCL pin (global)"
+      }
+    },
+    {
+      "id": "HW_PIN_SDA",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "I2C SDA-Pin (Hardware-Vorgabe)",
+        "en": "I2C SDA pin (hardware default)"
+      },
+      "default": [
+        {
+          "value": "SDA",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "HW_PIN_SCL",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "I2C SCL-Pin (Hardware-Vorgabe)",
+        "en": "I2C SCL pin (hardware default)"
+      },
+      "default": [
+        {
+          "value": "SCL",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "SPISCLKPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI SCLK-Pin (global)",
+        "en": "SPI SCLK pin (global)"
+      }
+    },
+    {
+      "id": "SPIMOSIPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI MOSI-Pin (global)",
+        "en": "SPI MOSI pin (global)"
+      }
+    },
+    {
+      "id": "SPIMISOPIN",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI MISO-Pin (global)",
+        "en": "SPI MISO pin (global)"
+      }
+    },
+    {
+      "id": "HW_PIN_CLOCKSPI",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI Takt-Pin (Hardware-Vorgabe)",
+        "en": "SPI clock pin (hardware default)"
+      },
+      "default": [
+        {
+          "value": "SCK",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "HW_PIN_DATASPI",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI Daten-Pin (Hardware-Vorgabe)",
+        "en": "SPI data pin (hardware default)"
+      },
+      "default": [
+        {
+          "value": "MOSI",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "HW_PIN_MISOSPI",
+      "area": "pins",
+      "type": "pin",
+      "label": {
+        "de": "SPI MISO-Pin (Hardware-Vorgabe)",
+        "en": "SPI MISO pin (hardware default)"
+      },
+      "default": [
+        {
+          "value": "MISO",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "CLIENT_SSID",
+      "area": "network",
+      "type": "string",
+      "secret": true,
+      "label": {
+        "de": "WLAN-Name (SSID)",
+        "en": "Wi-Fi name (SSID)"
+      },
+      "default": [
+        {
+          "value": "DEFAULT_CLIENT_SSID",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "CLIENT_PASS",
+      "area": "network",
+      "type": "string",
+      "secret": true,
+      "label": {
+        "de": "WLAN-Passwort",
+        "en": "Wi-Fi password"
+      },
+      "default": [
+        {
+          "value": "\"\"",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_AP_SSID",
+      "area": "network",
+      "type": "string",
+      "label": {
+        "de": "Name des eigenen Access Points",
+        "en": "Name of the own access point"
+      },
+      "default": [
+        {
+          "value": "DEFAULT_AP_SSID",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_AP_PASS",
+      "area": "network",
+      "type": "string",
+      "secret": true,
+      "minLength": 8,
+      "label": {
+        "de": "Passwort des Access Points",
+        "en": "Access point password"
+      },
+      "help": {
+        "de": "Mindestens 8 Zeichen.",
+        "en": "At least 8 characters."
+      },
+      "default": [
+        {
+          "value": "DEFAULT_AP_PASS",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_AP_SSID_UNIQUE",
+      "area": "network",
+      "type": "flag",
+      "label": {
+        "de": "MAC-Adresse an AP-Namen anhängen",
+        "en": "Append MAC address to AP name"
+      }
+    },
+    {
+      "id": "MDNS_NAME",
+      "area": "network",
+      "type": "string",
+      "label": {
+        "de": "mDNS-Name",
+        "en": "mDNS name"
+      },
+      "default": [
+        {
+          "value": "DEFAULT_MDNS_NAME",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_DISABLE_ESPNOW",
+      "area": "network",
+      "type": "flag",
+      "label": {
+        "de": "ESP-NOW abschalten",
+        "en": "Disable ESP-NOW"
+      }
+    },
+    {
+      "id": "WLED_USE_ETHERNET",
+      "area": "network",
+      "type": "flag",
+      "chips": ["esp32"],
+      "label": {
+        "de": "Ethernet-Unterstützung",
+        "en": "Ethernet support"
+      }
+    },
+    {
+      "id": "WLED_ETH_DEFAULT",
+      "area": "network",
+      "type": "enum",
+      "chips": ["esp32"],
+      "requires": ["WLED_USE_ETHERNET"],
+      "label": {
+        "de": "Ethernet-Adapter",
+        "en": "Ethernet adapter"
+      },
+      "values": [
+        {
+          "value": "0",
+          "name": "WLED_ETH_NONE",
+          "comment": ""
+        },
+        {
+          "value": "1",
+          "name": "WLED_ETH_WT32_ETH01",
+          "comment": ""
+        },
+        {
+          "value": "2",
+          "name": "WLED_ETH_ESP32_POE",
+          "comment": ""
+        },
+        {
+          "value": "3",
+          "name": "WLED_ETH_WESP32",
+          "comment": ""
+        },
+        {
+          "value": "4",
+          "name": "WLED_ETH_QUINLED",
+          "comment": ""
+        },
+        {
+          "value": "5",
+          "name": "WLED_ETH_TWILIGHTLORD",
+          "comment": ""
+        },
+        {
+          "value": "6",
+          "name": "WLED_ETH_ESP32DEUX",
+          "comment": ""
+        },
+        {
+          "value": "7",
+          "name": "WLED_ETH_ESP32ETHKITVE",
+          "comment": ""
+        },
+        {
+          "value": "8",
+          "name": "WLED_ETH_QUINLED_OCTA",
+          "comment": ""
+        },
+        {
+          "value": "9",
+          "name": "WLED_ETH_ABCWLEDV43ETH",
+          "comment": ""
+        },
+        {
+          "value": "10",
+          "name": "WLED_ETH_SERG74",
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "id": "LOLIN_WIFI_FIX",
+      "area": "network",
+      "type": "flag",
+      "chips": ["esp32c3", "esp32s2", "esp32s3"],
+      "label": {
+        "de": "WLAN-Korrektur für Boards wie Lolin C3 mini",
+        "en": "Wi-Fi fix for boards like Lolin C3 mini"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_OTA",
+      "area": "network",
+      "type": "flag",
+      "label": {
+        "de": "Update über WLAN (OTA) abschalten",
+        "en": "Disable over-the-air updates (OTA)"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_MQTT",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "MQTT abschalten",
+        "en": "Disable MQTT"
+      }
+    },
+    {
+      "id": "MQTT_MAX_TOPIC_LEN",
+      "area": "interfaces",
+      "type": "int",
+      "min": 16,
+      "max": 128,
+      "conflicts": ["WLED_DISABLE_MQTT"],
+      "label": {
+        "de": "MQTT: Länge des Topics",
+        "en": "MQTT: topic length"
+      },
+      "default": [
+        {
+          "value": "32",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "MQTT_MAX_SERVER_LEN",
+      "area": "interfaces",
+      "type": "int",
+      "min": 16,
+      "max": 128,
+      "conflicts": ["WLED_DISABLE_MQTT"],
+      "label": {
+        "de": "MQTT: Länge der Serveradresse",
+        "en": "MQTT: server address length"
+      },
+      "default": [
+        {
+          "value": "32",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_DISABLE_ALEXA",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "Alexa abschalten",
+        "en": "Disable Alexa"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_HUESYNC",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "Philips Hue Sync abschalten",
+        "en": "Disable Philips Hue sync"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_LOXONE",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "Loxone abschalten",
+        "en": "Disable Loxone"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_WEBSOCKETS",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "WebSockets abschalten",
+        "en": "Disable WebSockets"
+      },
+      "help": {
+        "de": "Die Oberfläche aktualisiert sich dann nicht mehr live.",
+        "en": "The UI then no longer updates live."
+      }
+    },
+    {
+      "id": "WLED_DISABLE_ADALIGHT",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "Adalight (serielle Steuerung) abschalten",
+        "en": "Disable Adalight (serial control)"
+      },
+      "help": {
+        "de": "Verhindert, dass Störungen am RX-Pin als Befehle gelesen werden.",
+        "en": "Prevents noise on the RX pin being read as commands."
+      }
+    },
+    {
+      "id": "WLED_DISABLE_INFRARED",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "Infrarot abschalten",
+        "en": "Disable infrared"
+      }
+    },
+    {
+      "id": "WLED_ENABLE_DMX",
+      "area": "interfaces",
+      "type": "flag",
+      "label": {
+        "de": "DMX-Ausgang",
+        "en": "DMX output"
+      },
+      "help": {
+        "de": "Braucht einen MAX485 am TX-Pin.",
+        "en": "Needs a MAX485 on the TX pin."
+      }
+    },
+    {
+      "id": "WLED_ENABLE_SIMPLE_UI",
+      "area": "ui",
+      "type": "flag",
+      "label": {
+        "de": "Vereinfachte Oberfläche",
+        "en": "Simplified UI"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_2D",
+      "area": "ui",
+      "type": "flag",
+      "label": {
+        "de": "2D-Funktionen abschalten",
+        "en": "Disable 2D features"
+      }
+    },
+    {
+      "id": "SERVERNAME",
+      "area": "ui",
+      "type": "string",
+      "maxLength": 32,
+      "label": {
+        "de": "Gerätename in der Oberfläche",
+        "en": "Device name in the UI"
+      }
+    },
+    {
+      "id": "WLED_ENABLE_USERMOD_PAGE",
+      "area": "ui",
+      "type": "flag",
+      "label": {
+        "de": "Eigene Usermod-Seite",
+        "en": "Own usermod page"
+      }
+    },
+    {
+      "id": "WLED_ENABLE_PIXART",
+      "area": "ui",
+      "type": "flag",
+      "label": {
+        "de": "Pixel Art Converter",
+        "en": "Pixel Art Converter"
+      }
+    },
+    {
+      "id": "WLED_DISABLE_PXMAGIC",
+      "area": "ui",
+      "type": "flag",
+      "label": {
+        "de": "PixelMagic-Werkzeug abschalten",
+        "en": "Disable PixelMagic tool"
+      }
+    },
+    {
+      "id": "WLED_ADD_EEPROM_SUPPORT",
+      "area": "ui",
+      "type": "flag",
+      "chips": ["esp8266"],
+      "label": {
+        "de": "Alte EEPROM-Einstellungen übernehmen",
+        "en": "Import old EEPROM settings"
+      }
+    },
+    {
+      "id": "MAX_LEDS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 32768,
+      "label": {
+        "de": "Höchstzahl LEDs",
+        "en": "Maximum number of LEDs"
+      },
+      "default": [
+        {
+          "value": "1664",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "8192",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "MAX_LEDS_PER_BUS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 32768,
+      "label": {
+        "de": "Höchstzahl LEDs je Ausgang",
+        "en": "Maximum LEDs per output"
+      },
+      "default": [
+        {
+          "value": "2048",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "MAX_LED_MEMORY",
+      "area": "limits",
+      "type": "int",
+      "min": 1000,
+      "max": 1000000,
+      "unit": "Byte",
+      "label": {
+        "de": "Speicher für LEDs",
+        "en": "LED memory"
+      },
+      "default": [
+        {
+          "value": "4000",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "32000",
+          "when": ["else", "if defined(ARDUINO_ARCH_ESP32S2) || defined(ARDUINO_ARCH_ESP32C3)"]
+        },
+        {
+          "value": "64000",
+          "when": ["else", "else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_BUSSES",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 36,
+      "label": {
+        "de": "Höchstzahl LED-Ausgänge",
+        "en": "Maximum LED outputs"
+      },
+      "help": {
+        "de": "In 0.15.x bricht ein zu großer Wert den Build ab; ab 16.x wird der Wert ignoriert.",
+        "en": "In 0.15.x a too large value breaks the build; from 16.x the value is ignored."
+      },
+      "default": [
+        {
+          "value": "3",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "3",
+          "when": ["else", "if defined(CONFIG_IDF_TARGET_ESP32C3)"]
+        },
+        {
+          "value": "6",
+          "when": ["else", "elif defined(CONFIG_IDF_TARGET_ESP32S2)", "if defined(USERMOD_AUDIOREACTIVE)"]
+        },
+        {
+          "value": "7",
+          "when": ["else", "elif defined(CONFIG_IDF_TARGET_ESP32S2)", "else"]
+        },
+        {
+          "value": "6",
+          "when": ["else", "elif defined(CONFIG_IDF_TARGET_ESP32S3)"]
+        },
+        {
+          "value": "8",
+          "when": ["else", "else", "if defined(USERMOD_AUDIOREACTIVE)"]
+        },
+        {
+          "value": "10",
+          "when": ["else", "else", "else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_BUTTONS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 32,
+      "label": {
+        "de": "Höchstzahl Taster",
+        "en": "Maximum buttons"
+      },
+      "default": [
+        {
+          "value": "2",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "4",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_USERMODS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 32,
+      "label": {
+        "de": "Höchstzahl Usermods",
+        "en": "Maximum usermods"
+      },
+      "default": [
+        {
+          "value": "4",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "6",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_LEDMAPS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 256,
+      "label": {
+        "de": "Höchstzahl LED-Maps",
+        "en": "Maximum LED maps"
+      },
+      "default": [
+        {
+          "value": "10",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "16",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "WLED_MAX_SEGNAME_LEN",
+      "area": "limits",
+      "type": "int",
+      "min": 8,
+      "max": 128,
+      "label": {
+        "de": "Länge der Segmentnamen",
+        "en": "Segment name length"
+      },
+      "default": [
+        {
+          "value": "32",
+          "when": ["ifdef ESP8266"]
+        },
+        {
+          "value": "64",
+          "when": ["else"]
+        }
+      ]
+    },
+    {
+      "id": "MAX_NUM_SEGMENTS",
+      "area": "limits",
+      "type": "int",
+      "min": 1,
+      "max": 64,
+      "label": {
+        "de": "Höchstzahl Segmente",
+        "en": "Maximum segments"
+      },
+      "default": [
+        {
+          "value": "32",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_WATCHDOG_TIMEOUT",
+      "area": "limits",
+      "type": "int",
+      "min": 0,
+      "max": 60000,
+      "unit": "ms",
+      "label": {
+        "de": "Watchdog (0 = aus)",
+        "en": "Watchdog (0 = off)"
+      },
+      "default": [
+        {
+          "value": "0",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_DISABLE_FILESYSTEM",
+      "area": "limits",
+      "type": "flag",
+      "label": {
+        "de": "Dateisystem abschalten",
+        "en": "Disable file system"
+      },
+      "help": {
+        "de": "Dann gibt es keine Presets und keine gespeicherte Konfiguration.",
+        "en": "Then there are no presets and no stored configuration."
+      }
+    },
+    {
+      "id": "WLED_DISABLE_MODE_BLEND",
+      "area": "limits",
+      "type": "flag",
+      "label": {
+        "de": "Überblenden zwischen Effekten abschalten",
+        "en": "Disable blending between effects"
+      }
+    },
+    {
+      "id": "WLED_DEBUG",
+      "area": "debug",
+      "type": "flag",
+      "label": {
+        "de": "Debug-Ausgaben (serielle Konsole)",
+        "en": "Debug output (serial console)"
+      }
+    },
+    {
+      "id": "WLED_DEBUG_HOST",
+      "area": "debug",
+      "type": "string",
+      "requires": ["WLED_DEBUG"],
+      "label": {
+        "de": "Netzwerk-Debug an Host (IP)",
+        "en": "Network debug to host (IP)"
+      }
+    },
+    {
+      "id": "WLED_DEBUG_PORT",
+      "area": "debug",
+      "type": "int",
+      "min": 1,
+      "max": 65535,
+      "requires": ["WLED_DEBUG_HOST"],
+      "label": {
+        "de": "Port für Netzwerk-Debug",
+        "en": "Port for network debug"
+      },
+      "default": [
+        {
+          "value": "7868",
+          "when": []
+        }
+      ]
+    },
+    {
+      "id": "WLED_DEBUG_FS",
+      "area": "debug",
+      "type": "flag",
+      "label": {
+        "de": "Debug: Dateisystem",
+        "en": "Debug: file system"
+      }
+    },
+    {
+      "id": "WLED_DEBUG_IMPROV",
+      "area": "debug",
+      "type": "flag",
+      "label": {
+        "de": "Debug: Improv (WLAN-Einrichtung)",
+        "en": "Debug: Improv (Wi-Fi setup)"
+      }
+    },
+    {
+      "id": "WLED_DEBUG_MATH",
+      "area": "debug",
+      "type": "flag",
+      "label": {
+        "de": "Debug: Mathematik",
+        "en": "Debug: math"
+      }
+    },
+    {
+      "id": "WLED_DEBUG_NTP",
+      "area": "debug",
+      "type": "flag",
+      "label": {
+        "de": "Debug: Zeit (NTP)",
+        "en": "Debug: time (NTP)"
+      }
+    },
+    {
+      "id": "common.debug_flags",
+      "kind": "flagsRef",
+      "area": "debug",
+      "type": "flag",
+      "flags": "${common.debug_flags}",
+      "label": {
+        "de": "Debug-Flags der Umgebung (common.debug_flags)",
+        "en": "Debug flags of the environment (common.debug_flags)"
+      }
+    },
+    {
+      "id": "unflags.psram",
+      "kind": "unflags",
+      "area": "board",
+      "type": "flag",
+      "unflags": "-D BOARD_HAS_PSRAM -D WLED_USE_PSRAM -D WLED_USE_PSRAM_JSON -D ALL_JSON_TO_PSRAM",
+      "label": {
+        "de": "PSRAM-Einstellungen der Basis-Umgebung entfernen",
+        "en": "Remove PSRAM settings of the base environment"
+      },
+      "help": {
+        "de": "Für Boards ohne PSRAM, wenn die Basis-Umgebung PSRAM einschaltet.",
+        "en": "For boards without PSRAM when the base environment enables PSRAM."
+      }
+    }
+  ],
+  "usermods": [
+    {
+      "id": "audioreactive",
+      "category": "audio",
+      "chips": ["esp32", "esp32s2", "esp32s3", "esp32c3"],
+      "label": {
+        "de": "Audio Reactive",
+        "en": "Audio Reactive"
+      },
+      "help": {
+        "de": "Effekte reagieren auf Musik (Mikrofon oder Line-In). In vielen ESP32-Umgebungen schon enthalten.",
+        "en": "Effects react to music (microphone or line-in). Already included in many ESP32 environments."
+      },
+      "method": "flag",
+      "flags": ["USERMOD_AUDIOREACTIVE"],
+      "folder": "audioreactive",
+      "libDeps": ["${esp32.AR_lib_deps}"],
+      "buildFlags": ["${esp32.AR_build_flags}"],
+      "defines": [
+        {
+          "id": "UM_AUDIOREACTIVE_ENABLE",
+          "type": "flag",
+          "label": {
+            "de": "Beim Start eingeschaltet",
+            "en": "Enabled at boot"
+          }
+        },
+        {
+          "id": "SR_DMTYPE",
+          "type": "enum",
+          "values": ["0", "1", "2", "3", "4", "5", "51", "6", "7", "8", "9"],
+          "valueLabels": {
+            "de": [
+              "kein / analog (ESP32)",
+              "I2S generisch (INMP441 u. a.)",
+              "ES7243 (Line-In)",
+              "SPH0654",
+              "I2S mit Master-Clock",
+              "PDM",
+              "PDM (Legacy)",
+              "ES8388",
+              "AC101",
+              "ES8311",
+              "WM8978"
+            ],
+            "en": [
+              "none / analog (ESP32)",
+              "generic I2S (INMP441 etc.)",
+              "ES7243 (line-in)",
+              "SPH0654",
+              "I2S with master clock",
+              "PDM",
+              "PDM (legacy)",
+              "ES8388",
+              "AC101",
+              "ES8311",
+              "WM8978"
+            ]
+          },
+          "label": {
+            "de": "Mikrofon-Typ",
+            "en": "Microphone type"
+          },
+          "help": {
+            "de": "Nicht jede Version kennt jeden Typ; im Zweifel 1 (I2S).",
+            "en": "Not every version knows every type; if unsure use 1 (I2S)."
+          },
+          "default": [
+            {
+              "value": "1",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "AUDIOPIN",
+          "type": "pin",
+          "label": {
+            "de": "Analoger Mikrofon-Pin",
+            "en": "Analog microphone pin"
+          }
+        },
+        {
+          "id": "I2S_SDPIN",
+          "type": "pin",
+          "label": {
+            "de": "I2S SD-Pin",
+            "en": "I2S SD pin"
+          }
+        },
+        {
+          "id": "I2S_WSPIN",
+          "type": "pin",
+          "label": {
+            "de": "I2S WS-Pin",
+            "en": "I2S WS pin"
+          }
+        },
+        {
+          "id": "I2S_CKPIN",
+          "type": "pin",
+          "label": {
+            "de": "I2S SCK-Pin",
+            "en": "I2S SCK pin"
+          }
+        },
+        {
+          "id": "MCLK_PIN",
+          "type": "pin",
+          "label": {
+            "de": "I2S MCLK-Pin",
+            "en": "I2S MCLK pin"
+          }
+        },
+        {
+          "id": "SR_SQUELCH",
+          "type": "int",
+          "min": 0,
+          "max": 255,
+          "label": {
+            "de": "Rauschunterdrückung (Squelch)",
+            "en": "Noise gate (squelch)"
+          }
+        },
+        {
+          "id": "SR_GAIN",
+          "type": "int",
+          "min": 0,
+          "max": 255,
+          "label": {
+            "de": "Verstärkung",
+            "en": "Gain"
+          }
+        },
+        {
+          "id": "UM_AUDIOREACTIVE_DYNAMICS_LIMITER_OFF",
+          "type": "flag",
+          "label": {
+            "de": "Dynamik-Begrenzer aus",
+            "en": "Dynamics limiter off"
+          }
+        },
+        {
+          "id": "I2S_USE_RIGHT_CHANNEL",
+          "type": "flag",
+          "label": {
+            "de": "Rechten Kanal verwenden",
+            "en": "Use right channel"
+          }
+        },
+        {
+          "id": "I2S_USE_16BIT_SAMPLES",
+          "type": "flag",
+          "label": {
+            "de": "16-Bit-Samples",
+            "en": "16-bit samples"
+          }
+        },
+        {
+          "id": "I2S_GRAB_ADC1_COMPLETELY",
+          "type": "flag",
+          "label": {
+            "de": "ADC1 ganz für Audio reservieren",
+            "en": "Reserve ADC1 completely for audio"
+          }
+        },
+        {
+          "id": "ES7243_ADDR",
+          "type": "raw",
+          "label": {
+            "de": "I2C-Adresse ES7243",
+            "en": "I2C address ES7243"
+          },
+          "default": [
+            {
+              "value": "0x13",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ES8388_ADDR",
+          "type": "raw",
+          "label": {
+            "de": "I2C-Adresse ES8388",
+            "en": "I2C address ES8388"
+          },
+          "default": [
+            {
+              "value": "0x10",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FFTTASK_PRIORITY",
+          "type": "int",
+          "min": 0,
+          "max": 24,
+          "label": {
+            "de": "Priorität der FFT-Aufgabe",
+            "en": "FFT task priority"
+          },
+          "default": [
+            {
+              "value": "1",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "WLED_DISABLE_SOUND",
+          "type": "flag",
+          "label": {
+            "de": "Audio-Effekte ganz abschalten",
+            "en": "Disable sound effects completely"
+          }
+        },
+        {
+          "id": "MIC_LOGGER",
+          "type": "flag",
+          "debug": true,
+          "label": {
+            "de": "Mikrofon-Logger (Debug)",
+            "en": "Microphone logger (debug)"
+          }
+        },
+        {
+          "id": "MIC_SAMPLING_LOG",
+          "type": "flag",
+          "debug": true,
+          "label": {
+            "de": "Sampling-Log (Debug)",
+            "en": "Sampling log (debug)"
+          }
+        },
+        {
+          "id": "FFT_SAMPLING_LOG",
+          "type": "flag",
+          "debug": true,
+          "label": {
+            "de": "FFT-Log (Debug)",
+            "en": "FFT log (debug)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Temperature",
+      "category": "sensors",
+      "label": {
+        "de": "Temperatursensor DS18B20",
+        "en": "Temperature sensor DS18B20"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_DALLASTEMPERATURE"],
+      "folder": "Temperature",
+      "libDeps": ["paulstoffregen/OneWire@~2.3.7"],
+      "defines": [
+        {
+          "id": "TEMPERATURE_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Sensor-Pin",
+            "en": "Sensor pin"
+          },
+          "default": [
+            {
+              "value": "18",
+              "when": ["ifdef ARDUINO_ARCH_ESP32"]
+            },
+            {
+              "value": "14",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_DALLASTEMPERATURE_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 1000,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Messintervall",
+            "en": "Measurement interval"
+          },
+          "default": [
+            {
+              "value": "60000",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DHT",
+      "category": "sensors",
+      "label": {
+        "de": "DHT22 / DHT11 (Temperatur, Feuchte)",
+        "en": "DHT22 / DHT11 (temperature, humidity)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_DHT"],
+      "folder": "DHT",
+      "libDeps": ["https://github.com/alwynallan/DHT_nonblocking"],
+      "defines": [
+        {
+          "id": "USERMOD_DHT_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Sensor-Pin",
+            "en": "Sensor pin"
+          }
+        },
+        {
+          "id": "USERMOD_DHT_DHTTYPE",
+          "type": "enum",
+          "values": ["11", "21", "22"],
+          "label": {
+            "de": "Sensortyp",
+            "en": "Sensor type"
+          },
+          "default": [
+            {
+              "value": "22",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_DHT_CELSIUS",
+          "type": "flag",
+          "label": {
+            "de": "Anzeige in Celsius",
+            "en": "Show Celsius"
+          }
+        },
+        {
+          "id": "USERMOD_DHT_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 2000,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Messintervall",
+            "en": "Measurement interval"
+          },
+          "default": [
+            {
+              "value": "60000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_DHT_FIRST_MEASUREMENT_AT",
+          "type": "int",
+          "min": 0,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Erste Messung nach",
+            "en": "First measurement after"
+          },
+          "default": [
+            {
+              "value": "90000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_DHT_MQTT",
+          "type": "flag",
+          "label": {
+            "de": "Werte per MQTT senden",
+            "en": "Send values via MQTT"
+          }
+        },
+        {
+          "id": "USERMOD_DHT_STATS",
+          "type": "flag",
+          "debug": true,
+          "label": {
+            "de": "Statistik (Debug)",
+            "en": "Statistics (debug)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BH1750_v2",
+      "category": "sensors",
+      "label": {
+        "de": "Lichtsensor BH1750",
+        "en": "Light sensor BH1750"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_BH1750"],
+      "folder": "BH1750_v2",
+      "libDeps": ["claws/BH1750 @ ^1.2.0"],
+      "defines": [
+        {
+          "id": "USERMOD_BH1750_MIN_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 100,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Kürzestes Messintervall",
+            "en": "Minimum measurement interval"
+          },
+          "default": [
+            {
+              "value": "500",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BH1750_MAX_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 100,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Längstes Messintervall",
+            "en": "Maximum measurement interval"
+          },
+          "default": [
+            {
+              "value": "10000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BH1750_FIRST_MEASUREMENT_AT",
+          "type": "int",
+          "min": 0,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Erste Messung nach",
+            "en": "First measurement after"
+          },
+          "default": [
+            {
+              "value": "10000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BH1750_OFFSET_VALUE",
+          "type": "int",
+          "min": 0,
+          "max": 1000,
+          "unit": "lx",
+          "label": {
+            "de": "Mindeständerung für neue Meldung",
+            "en": "Minimum change to report"
+          },
+          "default": [
+            {
+              "value": "1",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BME280_v2",
+      "category": "sensors",
+      "label": {
+        "de": "BME280 / BMP280",
+        "en": "BME280 / BMP280"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_BME280"],
+      "folder": "BME280_v2",
+      "libDeps": ["BME280@~3.0.0", "Wire"],
+      "defines": []
+    },
+    {
+      "id": "sht",
+      "category": "sensors",
+      "label": {
+        "de": "SHT30 / SHT31 / SHT35 / SHT85",
+        "en": "SHT30 / SHT31 / SHT35 / SHT85"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SHT"],
+      "folder": "sht",
+      "libDeps": ["robtillaart/SHT85@~0.3.3"],
+      "defines": []
+    },
+    {
+      "id": "Si7021_MQTT_HA",
+      "category": "sensors",
+      "label": {
+        "de": "Si7021 (Temperatur, Feuchte) per MQTT",
+        "en": "Si7021 (temperature, humidity) via MQTT"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SI7021_MQTT_HA"],
+      "folder": "Si7021_MQTT_HA",
+      "libDeps": ["adafruit/Adafruit Si7021 Library @ 1.4.0", "BME280@~3.0.0"],
+      "defines": []
+    },
+    {
+      "id": "sensors_to_mqtt",
+      "category": "sensors",
+      "label": {
+        "de": "BMP280, CCS811, Si7021 per MQTT an Home Assistant",
+        "en": "BMP280, CCS811, Si7021 via MQTT to Home Assistant"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SENSORSTOMQTT"],
+      "folder": "sensors_to_mqtt",
+      "libDeps": [
+        "adafruit/Adafruit BMP280 Library @ 2.6.8",
+        "adafruit/Adafruit CCS811 Library @ 1.1.3",
+        "adafruit/Adafruit Si7021 Library @ 1.5.3",
+        "adafruit/Adafruit Unified Sensor",
+        "adafruit/Adafruit BusIO @ 1.9.6"
+      ],
+      "defines": []
+    },
+    {
+      "id": "Internal_Temperature_v2",
+      "category": "sensors",
+      "chips": ["esp32", "esp32s2", "esp32s3", "esp32c3"],
+      "label": {
+        "de": "Interne Temperatur des Chips",
+        "en": "Internal chip temperature"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_INTERNAL_TEMPERATURE"],
+      "folder": "Internal_Temperature_v2",
+      "defines": []
+    },
+    {
+      "id": "PIR_sensor_switch",
+      "category": "sensors",
+      "label": {
+        "de": "Bewegungsmelder (PIR)",
+        "en": "Motion sensor (PIR)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_PIRSWITCH"],
+      "folder": "PIR_sensor_switch",
+      "defines": [
+        {
+          "id": "PIR_SENSOR_PIN",
+          "type": "pin",
+          "label": {
+            "de": "PIR-Pin",
+            "en": "PIR pin"
+          },
+          "default": [
+            {
+              "value": "23",
+              "when": ["ifdef ARDUINO_ARCH_ESP32"]
+            },
+            {
+              "value": "13",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "PIR_SENSOR_OFF_SEC",
+          "type": "int",
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "label": {
+            "de": "Ausschaltverzögerung",
+            "en": "Switch-off delay"
+          },
+          "default": [
+            {
+              "value": "600",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VL53L0X_gestures",
+      "category": "sensors",
+      "label": {
+        "de": "Handgesten mit VL53L0X",
+        "en": "Hand gestures with VL53L0X"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_VL53L0X_GESTURES"],
+      "folder": "VL53L0X_gestures",
+      "libDeps": ["pololu/VL53L0X @ ^1.3.0"],
+      "defines": [
+        {
+          "id": "VL53L0X_MAX_RANGE_MM",
+          "type": "int",
+          "min": 30,
+          "max": 2000,
+          "unit": "mm",
+          "label": {
+            "de": "Höchste Reaktionshöhe",
+            "en": "Maximum reaction height"
+          },
+          "default": [
+            {
+              "value": "230",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "VL53L0X_MIN_RANGE_OFFSET",
+          "type": "int",
+          "min": 0,
+          "max": 500,
+          "unit": "mm",
+          "label": {
+            "de": "Kleinster Abstand",
+            "en": "Minimum range offset"
+          },
+          "default": [
+            {
+              "value": "60",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "VL53L0X_DELAY_MS",
+          "type": "int",
+          "min": 10,
+          "max": 10000,
+          "unit": "ms",
+          "label": {
+            "de": "Abfrageintervall",
+            "en": "Polling interval"
+          },
+          "default": [
+            {
+              "value": "100",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "VL53L0X_LONG_MOTION_DELAY_MS",
+          "type": "int",
+          "min": 100,
+          "max": 10000,
+          "unit": "ms",
+          "label": {
+            "de": "Verzögerung für „lange Bewegung“",
+            "en": "Delay for 'long motion'"
+          },
+          "default": [
+            {
+              "value": "1000",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LDR_Dusk_Dawn_v2",
+      "category": "sensors",
+      "label": {
+        "de": "Lichtabhängiger Widerstand (LDR): an bei Dämmerung",
+        "en": "Light dependent resistor (LDR): on at dusk"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_LDR_DUSK_DAWN"],
+      "folder": "LDR_Dusk_Dawn_v2",
+      "defines": []
+    },
+    {
+      "id": "SN_Photoresistor",
+      "category": "sensors",
+      "label": {
+        "de": "Fotowiderstand (z. B. KY-018)",
+        "en": "Photoresistor (e.g. KY-018)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SN_PHOTORESISTOR"],
+      "folder": "SN_Photoresistor",
+      "defines": [
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_ADC_PRECISION",
+          "type": "float",
+          "min": 1,
+          "max": 65536,
+          "label": {
+            "de": "ADC-Endwert (z. B. 1024.0 oder 4096.0)",
+            "en": "ADC full scale (e.g. 1024.0 or 4096.0)"
+          },
+          "help": {
+            "de": "Teiler, kein Bit-Wert.",
+            "en": "Divider, not a bit count."
+          },
+          "default": [
+            {
+              "value": "1024.0f",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_REFERENCE_VOLTAGE",
+          "type": "float",
+          "min": 0.5,
+          "max": 12,
+          "unit": "V",
+          "label": {
+            "de": "Referenzspannung",
+            "en": "Reference voltage"
+          },
+          "default": [
+            {
+              "value": "5",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_RESISTOR_VALUE",
+          "type": "float",
+          "min": 100,
+          "max": 1000000,
+          "unit": "Ω",
+          "label": {
+            "de": "Vorwiderstand",
+            "en": "Series resistor"
+          },
+          "default": [
+            {
+              "value": "10000.0f",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_OFFSET_VALUE",
+          "type": "int",
+          "min": 0,
+          "max": 1000,
+          "label": {
+            "de": "Mindeständerung für neue Meldung",
+            "en": "Minimum change to report"
+          },
+          "default": [
+            {
+              "value": "5",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 100,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Messintervall",
+            "en": "Measurement interval"
+          },
+          "default": [
+            {
+              "value": "10000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_SN_PHOTORESISTOR_FIRST_MEASUREMENT_AT",
+          "type": "int",
+          "min": 0,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Erste Messung nach",
+            "en": "First measurement after"
+          },
+          "default": [
+            {
+              "value": "10000",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ADS1115_v2",
+      "category": "sensors",
+      "label": {
+        "de": "ADS1115 (16-Bit-ADC, 4 Eingänge)",
+        "en": "ADS1115 (16-bit ADC, 4 inputs)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ADS1115"],
+      "folder": "ADS1115_v2",
+      "libDeps": ["adafruit/Adafruit BusIO @ 1.13.2", "adafruit/Adafruit ADS1X15 @ 2.4.0", "adafruit/Adafruit Unified Sensor"],
+      "defines": []
+    },
+    {
+      "id": "Battery",
+      "category": "sensors",
+      "label": {
+        "de": "Akku-Überwachung",
+        "en": "Battery monitor"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_BATTERY"],
+      "folder": "Battery",
+      "defines": [
+        {
+          "id": "USERMOD_BATTERY_MEASUREMENT_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Messpin",
+            "en": "Measurement pin"
+          },
+          "default": [
+            {
+              "value": "35",
+              "when": ["ifdef ARDUINO_ARCH_ESP32"]
+            },
+            {
+              "value": "A0",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_VOLTAGE_MULTIPLIER",
+          "type": "float",
+          "min": 0.1,
+          "max": 100,
+          "label": {
+            "de": "Spannungsteiler-Faktor",
+            "en": "Voltage divider factor"
+          },
+          "default": [
+            {
+              "value": "2.0f",
+              "when": ["ifdef ARDUINO_ARCH_ESP32"]
+            },
+            {
+              "value": "4.2f",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_CALIBRATION",
+          "type": "float",
+          "min": -5,
+          "max": 5,
+          "unit": "V",
+          "label": {
+            "de": "Kalibrierung",
+            "en": "Calibration"
+          },
+          "default": [
+            {
+              "value": "0",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_MEASUREMENT_INTERVAL",
+          "type": "int",
+          "min": 1000,
+          "max": 3600000,
+          "unit": "ms",
+          "label": {
+            "de": "Messintervall",
+            "en": "Measurement interval"
+          },
+          "default": [
+            {
+              "value": "30000",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_MIN_VOLTAGE",
+          "type": "float",
+          "min": 0,
+          "max": 60,
+          "unit": "V",
+          "label": {
+            "de": "Mindestspannung (alte Versionen)",
+            "en": "Minimum voltage (old versions)"
+          },
+          "default": [
+            {
+              "value": "3.2f",
+              "when": ["ifdef USERMOD_BATTERY_USE_LIPO"]
+            },
+            {
+              "value": "2.6f",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_MAX_VOLTAGE",
+          "type": "float",
+          "min": 0,
+          "max": 60,
+          "unit": "V",
+          "label": {
+            "de": "Höchstspannung (alte Versionen)",
+            "en": "Maximum voltage (old versions)"
+          },
+          "default": [
+            {
+              "value": "4.2f",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_USE_LIPO",
+          "type": "flag",
+          "label": {
+            "de": "LiPo-Akku (alte Versionen)",
+            "en": "LiPo battery (old versions)"
+          }
+        },
+        {
+          "id": "USERMOD_BATTERY_TOTAL_CAPACITY",
+          "type": "int",
+          "min": 1,
+          "max": 1000000,
+          "unit": "mAh",
+          "label": {
+            "de": "Kapazität",
+            "en": "Capacity"
+          },
+          "default": [
+            {
+              "value": "3100",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_CALCULATE_TIME_LEFT_ENABLED",
+          "type": "flag",
+          "label": {
+            "de": "Restlaufzeit berechnen",
+            "en": "Calculate time left"
+          }
+        },
+        {
+          "id": "USERMOD_BATTERY_AUTO_OFF_ENABLED",
+          "type": "enum",
+          "values": ["true", "false"],
+          "valueLabels": {
+            "de": ["an", "aus"],
+            "en": ["on", "off"]
+          },
+          "label": {
+            "de": "Bei leerem Akku abschalten",
+            "en": "Switch off when empty"
+          },
+          "default": [
+            {
+              "value": "true",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_AUTO_OFF_THRESHOLD",
+          "type": "int",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "label": {
+            "de": "Abschalten unter",
+            "en": "Switch off below"
+          },
+          "default": [
+            {
+              "value": "10",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_LOW_POWER_INDICATOR_ENABLED",
+          "type": "enum",
+          "values": ["true", "false"],
+          "valueLabels": {
+            "de": ["an", "aus"],
+            "en": ["on", "off"]
+          },
+          "label": {
+            "de": "Warnanzeige bei niedrigem Akku",
+            "en": "Low battery indicator"
+          },
+          "default": [
+            {
+              "value": "true",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_LOW_POWER_INDICATOR_THRESHOLD",
+          "type": "int",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "label": {
+            "de": "Warnanzeige unter",
+            "en": "Indicator below"
+          },
+          "default": [
+            {
+              "value": "20",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_LOW_POWER_INDICATOR_PRESET",
+          "type": "int",
+          "min": 0,
+          "max": 250,
+          "label": {
+            "de": "Preset für die Warnanzeige",
+            "en": "Preset for the indicator"
+          },
+          "default": [
+            {
+              "value": "0",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_BATTERY_LOW_POWER_INDICATOR_DURATION",
+          "type": "int",
+          "min": 1,
+          "max": 3600,
+          "unit": "s",
+          "label": {
+            "de": "Dauer der Warnanzeige",
+            "en": "Indicator duration"
+          },
+          "default": [
+            {
+              "value": "5",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usermod_v2_four_line_display_ALT",
+      "category": "displays",
+      "label": {
+        "de": "Display 4 Zeilen (I2C/SPI)",
+        "en": "4-line display (I2C/SPI)"
+      },
+      "help": {
+        "de": "SSD1306, SH1106 u. a.; zusammen mit dem Drehgeber-Usermod als Bedienteil.",
+        "en": "SSD1306, SH1106 etc.; together with the rotary encoder usermod as a control panel."
+      },
+      "method": "flag",
+      "flags": ["USERMOD_FOUR_LINE_DISPLAY", "USE_ALT_DISPlAY"],
+      "folder": "usermod_v2_four_line_display_ALT",
+      "libDeps": ["olikraus/U8g2@~2.34.4", "Wire"],
+      "defines": [
+        {
+          "id": "FLD_TYPE",
+          "type": "enum",
+          "values": [
+            "SSD1306",
+            "SH1106",
+            "SSD1306_64",
+            "SSD1305",
+            "SSD1305_64",
+            "SSD1306_SPI",
+            "SSD1306_SPI64",
+            "SSD1309_SPI64",
+            "SSD1309_64"
+          ],
+          "label": {
+            "de": "Display-Typ",
+            "en": "Display type"
+          },
+          "default": [
+            {
+              "value": "SSD1306",
+              "when": ["ifndef FLD_SPI_DEFAULT"]
+            },
+            {
+              "value": "SSD1306_SPI",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "FLD_SPI_DEFAULT",
+          "type": "flag",
+          "label": {
+            "de": "Standard SPI statt I2C",
+            "en": "SPI by default instead of I2C"
+          }
+        },
+        {
+          "id": "FLD_PIN_CS",
+          "type": "pin",
+          "label": {
+            "de": "SPI CS-Pin",
+            "en": "SPI CS pin"
+          },
+          "default": [
+            {
+              "value": "15",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_DC",
+          "type": "pin",
+          "label": {
+            "de": "SPI DC-Pin",
+            "en": "SPI DC pin"
+          },
+          "default": [
+            {
+              "value": "19",
+              "when": []
+            },
+            {
+              "value": "12",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_RESET",
+          "type": "pin",
+          "label": {
+            "de": "Reset-Pin",
+            "en": "Reset pin"
+          },
+          "default": [
+            {
+              "value": "26",
+              "when": []
+            },
+            {
+              "value": "16",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_ESP32_NO_THREADS",
+          "type": "flag",
+          "label": {
+            "de": "Ohne eigenen Task (ESP32)",
+            "en": "Without own task (ESP32)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "usermod_v2_four_line_display",
+      "category": "displays",
+      "label": {
+        "de": "Display 4 Zeilen (alt)",
+        "en": "4-line display (old)"
+      },
+      "help": {
+        "de": "Nur bis 0.14; danach die neue Fassung verwenden.",
+        "en": "Only up to 0.14; use the new version afterwards."
+      },
+      "conflicts": ["usermod_v2_four_line_display_ALT", "usermod_v2_rotary_encoder_ui_ALT"],
+      "method": "flag",
+      "flags": ["USERMOD_FOUR_LINE_DISPLAY"],
+      "folder": "usermod_v2_four_line_display",
+      "libDeps": ["olikraus/U8g2 @ ^2.28.8", "Wire"],
+      "defines": [
+        {
+          "id": "FLD_TYPE",
+          "type": "enum",
+          "values": ["SSD1306", "SH1106", "SSD1306_64", "SSD1305", "SSD1305_64", "SSD1306_SPI", "SSD1306_SPI64"],
+          "label": {
+            "de": "Display-Typ",
+            "en": "Display type"
+          },
+          "default": [
+            {
+              "value": "SSD1306",
+              "when": ["ifndef FLD_SPI_DEFAULT"]
+            },
+            {
+              "value": "SSD1306_SPI",
+              "when": ["else"]
+            }
+          ]
+        },
+        {
+          "id": "FLD_SPI_DEFAULT",
+          "type": "flag",
+          "label": {
+            "de": "Standard SPI statt I2C",
+            "en": "SPI by default instead of I2C"
+          }
+        },
+        {
+          "id": "FLD_PIN_SDA",
+          "type": "pin",
+          "label": {
+            "de": "I2C SDA-Pin",
+            "en": "I2C SDA pin"
+          },
+          "default": [
+            {
+              "value": "i2c_sda",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_SCL",
+          "type": "pin",
+          "label": {
+            "de": "I2C SCL-Pin",
+            "en": "I2C SCL pin"
+          },
+          "default": [
+            {
+              "value": "i2c_scl",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_CLOCKSPI",
+          "type": "pin",
+          "label": {
+            "de": "SPI Takt-Pin",
+            "en": "SPI clock pin"
+          },
+          "default": [
+            {
+              "value": "spi_sclk",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_DATASPI",
+          "type": "pin",
+          "label": {
+            "de": "SPI Daten-Pin",
+            "en": "SPI data pin"
+          },
+          "default": [
+            {
+              "value": "spi_mosi",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_CS",
+          "type": "pin",
+          "label": {
+            "de": "SPI CS-Pin",
+            "en": "SPI CS pin"
+          },
+          "default": [
+            {
+              "value": "spi_cs",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_DC",
+          "type": "pin",
+          "label": {
+            "de": "SPI DC-Pin",
+            "en": "SPI DC pin"
+          },
+          "default": [
+            {
+              "value": "19",
+              "when": []
+            },
+            {
+              "value": "12",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "FLD_PIN_RESET",
+          "type": "pin",
+          "label": {
+            "de": "Reset-Pin",
+            "en": "Reset pin"
+          },
+          "default": [
+            {
+              "value": "26",
+              "when": []
+            },
+            {
+              "value": "16",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ST7789_display",
+      "category": "displays",
+      "label": {
+        "de": "TFT-Display ST7789",
+        "en": "TFT display ST7789"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ST7789_DISPLAY"],
+      "folder": "ST7789_display",
+      "libDeps": ["TFT_eSPI @ ^2.3.70"],
+      "defines": [
+        {
+          "id": "TFT_WIDTH",
+          "type": "int",
+          "min": 1,
+          "max": 1024,
+          "label": {
+            "de": "Breite",
+            "en": "Width"
+          }
+        },
+        {
+          "id": "TFT_HEIGHT",
+          "type": "int",
+          "min": 1,
+          "max": 1024,
+          "label": {
+            "de": "Höhe",
+            "en": "Height"
+          }
+        },
+        {
+          "id": "TFT_DC",
+          "type": "pin",
+          "label": {
+            "de": "DC-Pin",
+            "en": "DC pin"
+          }
+        },
+        {
+          "id": "TFT_RST",
+          "type": "pin",
+          "label": {
+            "de": "Reset-Pin",
+            "en": "Reset pin"
+          }
+        },
+        {
+          "id": "TFT_BL",
+          "type": "pin",
+          "label": {
+            "de": "Hintergrundlicht-Pin",
+            "en": "Backlight pin"
+          },
+          "default": [
+            {
+              "value": "-1",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven_segment_display",
+      "category": "displays",
+      "label": {
+        "de": "7-Segment-Anzeige",
+        "en": "Seven segment display"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SEVEN_SEGMENT"],
+      "folder": "seven_segment_display",
+      "defines": []
+    },
+    {
+      "id": "seven_segment_display_reloaded",
+      "category": "displays",
+      "label": {
+        "de": "7-Segment-Anzeige (reloaded)",
+        "en": "Seven segment display (reloaded)"
+      },
+      "help": {
+        "de": "Nutzt BH1750 oder Fotowiderstand für die Helligkeit, wenn eingeschaltet.",
+        "en": "Uses BH1750 or photoresistor for brightness when enabled."
+      },
+      "integrates": ["BH1750_v2", "SN_Photoresistor"],
+      "method": "flag",
+      "flags": ["USERMOD_SSDR"],
+      "folder": "seven_segment_display_reloaded",
+      "defines": []
+    },
+    {
+      "id": "EleksTube_IPS",
+      "category": "displays",
+      "label": {
+        "de": "EleksTube IPS-Uhr",
+        "en": "EleksTube IPS clock"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ELEKSTUBE_IPS"],
+      "folder": "EleksTube_IPS",
+      "libDeps": ["TFT_eSPI @ ^2.3.70"],
+      "defines": []
+    },
+    {
+      "id": "usermod_v2_word_clock",
+      "category": "clocks",
+      "label": {
+        "de": "Wortuhr",
+        "en": "Word clock"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_WORDCLOCK"],
+      "folder": "usermod_v2_word_clock",
+      "defines": []
+    },
+    {
+      "id": "Analog_Clock",
+      "category": "clocks",
+      "label": {
+        "de": "Analoge Uhr",
+        "en": "Analog clock"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ANALOG_CLOCK"],
+      "folder": "Analog_Clock",
+      "defines": []
+    },
+    {
+      "id": "usermod_v2_ping_pong_clock",
+      "category": "clocks",
+      "label": {
+        "de": "Ping-Pong-Uhr",
+        "en": "Ping pong clock"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_PING_PONG_CLOCK"],
+      "folder": "usermod_v2_ping_pong_clock",
+      "defines": []
+    },
+    {
+      "id": "Cronixie",
+      "category": "clocks",
+      "label": {
+        "de": "Cronixie-Uhr",
+        "en": "Cronixie clock"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_CRONIXIE"],
+      "folder": "Cronixie",
+      "defines": []
+    },
+    {
+      "id": "RTC",
+      "category": "clocks",
+      "label": {
+        "de": "Echtzeituhr (RTC)",
+        "en": "Real-time clock (RTC)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_RTC"],
+      "folder": "RTC",
+      "defines": []
+    },
+    {
+      "id": "usermod_v2_rotary_encoder_ui_ALT",
+      "category": "input",
+      "label": {
+        "de": "Drehgeber-Bedienung",
+        "en": "Rotary encoder UI"
+      },
+      "help": {
+        "de": "Ohne das 4-Zeilen-Display fehlt die Anzeige.",
+        "en": "Without the 4-line display there is no display output."
+      },
+      "integrates": ["usermod_v2_four_line_display_ALT"],
+      "method": "flag",
+      "flags": ["USERMOD_ROTARY_ENCODER_UI", "USE_ALT_DISPlAY"],
+      "folder": "usermod_v2_rotary_encoder_ui_ALT",
+      "libDeps": ["olikraus/U8g2@~2.34.4", "Wire"],
+      "defines": [
+        {
+          "id": "ENCODER_DT_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Pin DT (A)",
+            "en": "Pin DT (A)"
+          },
+          "default": [
+            {
+              "value": "18",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ENCODER_CLK_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Pin CLK (B)",
+            "en": "Pin CLK (B)"
+          },
+          "default": [
+            {
+              "value": "5",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ENCODER_SW_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Taster-Pin",
+            "en": "Button pin"
+          },
+          "default": [
+            {
+              "value": "19",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_ROTARY_ENCODER_GPIO",
+          "type": "enum",
+          "values": ["INPUT_PULLUP", "INPUT"],
+          "label": {
+            "de": "Pin-Modus",
+            "en": "Pin mode"
+          },
+          "default": [
+            {
+              "value": "INPUT_PULLUP",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ENCODER_MAX_DELAY_MS",
+          "type": "int",
+          "min": 1,
+          "max": 100,
+          "unit": "ms",
+          "label": {
+            "de": "Entprellzeit",
+            "en": "Debounce time"
+          },
+          "default": [
+            {
+              "value": "8",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_USE_PCF8574",
+          "type": "flag",
+          "label": {
+            "de": "Über I2C-Erweiterung PCF8574",
+            "en": "Via I2C expander PCF8574"
+          }
+        },
+        {
+          "id": "PCF8574_ADDRESS",
+          "type": "raw",
+          "requires": ["USERMOD_USE_PCF8574"],
+          "label": {
+            "de": "I2C-Adresse PCF8574",
+            "en": "I2C address PCF8574"
+          },
+          "default": [
+            {
+              "value": "0x20",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "PCF8574_INT_PIN",
+          "type": "pin",
+          "requires": ["USERMOD_USE_PCF8574"],
+          "label": {
+            "de": "INT-Pin PCF8574",
+            "en": "INT pin PCF8574"
+          },
+          "default": [
+            {
+              "value": "-1",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usermod_v2_rotary_encoder_ui",
+      "category": "input",
+      "label": {
+        "de": "Drehgeber-Bedienung (alt)",
+        "en": "Rotary encoder UI (old)"
+      },
+      "help": {
+        "de": "Nur bis 0.14.",
+        "en": "Only up to 0.14."
+      },
+      "conflicts": ["usermod_v2_four_line_display_ALT", "usermod_v2_rotary_encoder_ui_ALT"],
+      "method": "flag",
+      "flags": ["USERMOD_ROTARY_ENCODER_UI"],
+      "folder": "usermod_v2_rotary_encoder_ui",
+      "libDeps": ["olikraus/U8g2 @ ^2.28.8", "Wire"],
+      "defines": [
+        {
+          "id": "ENCODER_DT_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Pin DT (A)",
+            "en": "Pin DT (A)"
+          },
+          "default": [
+            {
+              "value": "12",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ENCODER_CLK_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Pin CLK (B)",
+            "en": "Pin CLK (B)"
+          },
+          "default": [
+            {
+              "value": "14",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "ENCODER_SW_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Taster-Pin",
+            "en": "Button pin"
+          },
+          "default": [
+            {
+              "value": "13",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_ROTARY_ENCODER_GPIO",
+          "type": "enum",
+          "values": ["INPUT_PULLUP", "INPUT"],
+          "label": {
+            "de": "Pin-Modus",
+            "en": "Pin mode"
+          },
+          "default": [
+            {
+              "value": "INPUT_PULLUP",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usermod_v2_mode_sort",
+      "category": "input",
+      "label": {
+        "de": "Effekte sortieren (für Drehgeber/Display, alt)",
+        "en": "Mode sort (for encoder/display, old)"
+      },
+      "help": {
+        "de": "Nur bis 0.14.",
+        "en": "Only up to 0.14."
+      },
+      "method": "flag",
+      "flags": ["USERMOD_MODE_SORT"],
+      "folder": "usermod_v2_mode_sort",
+      "defines": []
+    },
+    {
+      "id": "rgb-rotary-encoder",
+      "category": "input",
+      "label": {
+        "de": "RGB-Drehgeber",
+        "en": "RGB rotary encoder"
+      },
+      "method": "flag",
+      "flags": ["RGB_ROTARY_ENCODER"],
+      "folder": "rgb-rotary-encoder",
+      "libDeps": ["lennarthennigs/ESP Rotary@^1.5.0"],
+      "defines": []
+    },
+    {
+      "id": "usermod_rotary_brightness_color",
+      "category": "input",
+      "label": {
+        "de": "Drehgeber für Helligkeit und Farbe",
+        "en": "Rotary encoder for brightness and color"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ROTARY_ENCODER_BRIGHTNESS_COLOR"],
+      "folder": "usermod_rotary_brightness_color",
+      "defines": []
+    },
+    {
+      "id": "multi_relay",
+      "category": "actuators",
+      "label": {
+        "de": "Mehrfach-Relais",
+        "en": "Multi relay"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_MULTI_RELAY"],
+      "folder": "multi_relay",
+      "defines": [
+        {
+          "id": "MULTI_RELAY_MAX_RELAYS",
+          "type": "int",
+          "min": 1,
+          "max": 8,
+          "label": {
+            "de": "Anzahl Relais",
+            "en": "Number of relays"
+          },
+          "default": [
+            {
+              "value": "4",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "MULTI_RELAY_PINS",
+          "type": "pins",
+          "label": {
+            "de": "Relais-Pins",
+            "en": "Relay pins"
+          },
+          "help": {
+            "de": "Zahlen mit Komma getrennt, ohne Anführungszeichen.",
+            "en": "Numbers separated by commas, no quotes."
+          },
+          "default": [
+            {
+              "value": "-1",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "USERMOD_USE_PCF8574",
+          "type": "flag",
+          "label": {
+            "de": "Über I2C-Erweiterung PCF8574",
+            "en": "Via I2C expander PCF8574"
+          }
+        },
+        {
+          "id": "PCF8574_ADDRESS",
+          "type": "raw",
+          "requires": ["USERMOD_USE_PCF8574"],
+          "label": {
+            "de": "I2C-Adresse PCF8574",
+            "en": "I2C address PCF8574"
+          },
+          "default": [
+            {
+              "value": "0x20",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PWM_fan",
+      "category": "actuators",
+      "label": {
+        "de": "PWM-Lüfter",
+        "en": "PWM fan"
+      },
+      "help": {
+        "de": "Braucht einen Temperatursensor-Usermod (DS18B20 oder SHT).",
+        "en": "Needs a temperature sensor usermod (DS18B20 or SHT)."
+      },
+      "requiresAny": ["Temperature", "sht"],
+      "method": "flag",
+      "flags": ["USERMOD_PWM_FAN"],
+      "folder": "PWM_fan",
+      "defines": [
+        {
+          "id": "PWM_PIN",
+          "type": "pin",
+          "label": {
+            "de": "PWM-Pin",
+            "en": "PWM pin"
+          },
+          "default": [
+            {
+              "value": "-1",
+              "when": []
+            }
+          ]
+        },
+        {
+          "id": "TACHO_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Tacho-Pin",
+            "en": "Tacho pin"
+          },
+          "default": [
+            {
+              "value": "-1",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pwm_outputs",
+      "category": "actuators",
+      "chips": ["esp32", "esp32s2", "esp32s3", "esp32c3"],
+      "label": {
+        "de": "PWM-Ausgänge",
+        "en": "PWM outputs"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_PWM_OUTPUTS"],
+      "folder": "pwm_outputs",
+      "defines": [
+        {
+          "id": "USERMOD_PWM_OUTPUT_PINS",
+          "type": "int",
+          "min": 1,
+          "max": 16,
+          "label": {
+            "de": "Anzahl Ausgänge",
+            "en": "Number of outputs"
+          },
+          "default": [
+            {
+              "value": "3",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buzzer",
+      "category": "actuators",
+      "label": {
+        "de": "Summer",
+        "en": "Buzzer"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_BUZZER"],
+      "folder": "buzzer",
+      "defines": [
+        {
+          "id": "USERMOD_BUZZER_PIN",
+          "type": "pin",
+          "label": {
+            "de": "Summer-Pin",
+            "en": "Buzzer pin"
+          },
+          "default": [
+            {
+              "value": "GPIO_NUM_32",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Animated_Staircase",
+      "category": "actuators",
+      "label": {
+        "de": "Treppenbeleuchtung (animiert)",
+        "en": "Animated staircase"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_ANIMATED_STAIRCASE"],
+      "folder": "Animated_Staircase",
+      "defines": []
+    },
+    {
+      "id": "stairway_wipe_basic",
+      "category": "actuators",
+      "label": {
+        "de": "Treppenbeleuchtung (einfach)",
+        "en": "Stairway wipe (basic)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_STAIRCASE_WIPE"],
+      "folder": "stairway_wipe_basic",
+      "defines": []
+    },
+    {
+      "id": "wizlights",
+      "category": "actuators",
+      "label": {
+        "de": "WiZ-Lampen im selben Netz steuern",
+        "en": "Control WiZ lights on the same network"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_WIZLIGHTS"],
+      "folder": "wizlights",
+      "defines": []
+    },
+    {
+      "id": "MY9291",
+      "category": "actuators",
+      "label": {
+        "de": "MY9291-LED-Treiber (ESP8266)",
+        "en": "MY9291 LED driver (ESP8266)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_MY9291"],
+      "folder": "MY9291",
+      "defines": []
+    },
+    {
+      "id": "usermod_v2_auto_save",
+      "category": "other",
+      "label": {
+        "de": "Autosave (Zustand als Preset sichern)",
+        "en": "Autosave (store state as preset)"
+      },
+      "integrates": ["usermod_v2_four_line_display_ALT"],
+      "method": "flag",
+      "flags": ["USERMOD_AUTO_SAVE"],
+      "folder": "usermod_v2_auto_save",
+      "defines": [
+        {
+          "id": "AUTOSAVE_AFTER_SEC",
+          "type": "int",
+          "min": 5,
+          "max": 3600,
+          "unit": "s",
+          "label": {
+            "de": "Speichern nach",
+            "en": "Save after"
+          }
+        },
+        {
+          "id": "AUTOSAVE_PRESET_NUM",
+          "type": "int",
+          "min": 1,
+          "max": 250,
+          "label": {
+            "de": "Preset-Nummer",
+            "en": "Preset number"
+          }
+        },
+        {
+          "id": "USERMOD_AUTO_SAVE_ON_BOOT",
+          "type": "flag",
+          "label": {
+            "de": "Beim Start laden",
+            "en": "Load at boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_card",
+      "category": "other",
+      "label": {
+        "de": "SD-Karte",
+        "en": "SD card"
+      },
+      "method": "flag",
+      "flags": ["WLED_USE_SD_MMC", "WLED_USE_SD_SPI"],
+      "folder": "sd_card",
+      "defines": [
+        {
+          "id": "SD_PRINT_HOME_DIR",
+          "type": "flag",
+          "debug": true,
+          "label": {
+            "de": "Inhalt beim Start ausgeben (Debug)",
+            "en": "Print contents at boot (debug)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boblight",
+      "category": "other",
+      "label": {
+        "de": "Boblight (Ambilight)",
+        "en": "Boblight (ambilight)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_BOBLIGHT"],
+      "folder": "boblight",
+      "defines": [
+        {
+          "id": "BOB_PORT",
+          "type": "int",
+          "min": 1,
+          "max": 65535,
+          "label": {
+            "de": "Port",
+            "en": "Port"
+          },
+          "default": [
+            {
+              "value": "19333",
+              "when": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smartnest",
+      "category": "other",
+      "label": {
+        "de": "Smartnest (Cloud-Steuerung)",
+        "en": "Smartnest (cloud control)"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_SMARTNEST"],
+      "folder": "smartnest",
+      "defines": []
+    },
+    {
+      "id": "wireguard",
+      "category": "other",
+      "chips": ["esp32"],
+      "label": {
+        "de": "WireGuard-VPN",
+        "en": "WireGuard VPN"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_WIREGUARD"],
+      "folder": "wireguard",
+      "libDeps": ["https://github.com/kienvu58/WireGuard-ESP32-Arduino.git"],
+      "defines": []
+    },
+    {
+      "id": "usermod_v2_klipper_percentage",
+      "category": "other",
+      "label": {
+        "de": "Klipper-Druckfortschritt",
+        "en": "Klipper print progress"
+      },
+      "method": "flag",
+      "flags": ["USERMOD_KLIPPER_PERCENTAGE"],
+      "folder": "usermod_v2_klipper_percentage",
+      "defines": []
+    }
+  ]
+}

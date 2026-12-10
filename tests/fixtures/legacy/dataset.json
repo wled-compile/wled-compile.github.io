@@ -1,0 +1,1701 @@
+{
+  "sources": [
+    {
+      "id": 0,
+      "custom": 0,
+      "name": "Original Aircoookie",
+      "githubusername": "wled",
+      "githubreponame": "WLED",
+      "recommendedbranch": "16_x",
+      "recommended_esp8266": "nodemcuv2",
+      "recommended_esp32": "esp32dev"
+    },
+    {
+      "id": 1,
+      "custom": 0,
+      "name": "Sound Reactive",
+      "githubusername": "atuline",
+      "githubreponame": "WLED",
+      "recommendedbranch": "dev",
+      "recommended_esp8266": "",
+      "recommended_esp32": "esp32_4MB_S"
+    },
+    {
+      "id": 2,
+      "custom": 0,
+      "name": "MoonModules Fork",
+      "githubusername": "moonmodules",
+      "githubreponame": "WLED-MM",
+      "recommendedbranch": "mdev",
+      "recommended_esp8266": "nodemcuv2",
+      "recommended_esp32": "esp32_4MB_S"
+    },
+    {
+      "id": 3,
+      "custom": 1,
+      "name": "Your own Fork/Repository",
+      "githubusername": "",
+      "githubreponame": "",
+      "recommendedbranch": ""
+    }
+  ],
+  "details": [
+    {
+      "name": "Redefine board type (List of boards <a target='_blank' href='https://docs.platformio.org/en/latest/boards/index.html#espressif-32'>here</a>)",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "tooltip": "Newest boards may not be supported",
+      "line": "board = ",
+      "id": 100
+    },
+    {
+      "name": "Redefine flash mode type",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "dout": "Dual Output, 2 pins used for data, approx. 50% slower than qio",
+        "dio": "Dual I/O, 2 pins used for address & data, approx. 45% slower than qio",
+        "qout": "Quad Output, 4 pins used for data, approx. 15% slower than qio",
+        "qio": "Quad I/O, 4 pins used for address & data, fastest"
+      },
+      "line": "board_build.flash_mode = ",
+      "id": 200
+    },
+    {
+      "name": "Redefine flash frequency",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "40000000L": "40 MHz - typical value ",
+        "20000000L": "20 MHz",
+        "26000000L": "26 MHz",
+        "80000000L": "80 MHz"
+      },
+      "line": "board_build.f_flash = ",
+      "id": 300
+    },
+    {
+      "name": "Redefine flash size",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "1MB": "some very cheap ESP8266 boards",
+        "2MB": "some cheap ESP8266 or ESP32-C3 boards",
+        "4MB": "typical value",
+        "8MB": "some ESP32(-xx) boards",
+        "16MB": "some ESP32(-xx) boards"
+      },
+      "line": "board_upload.flash_size = ",
+      "id": 400
+    },
+    {
+      "name": "Redefine MCU type",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "esp8266": "ESP8266",
+        "esp32": "ESP32 - classic",
+        "esp32c3": "ESP32-C3",
+        "esp32s2": "ESP32-S2",
+        "esp32s3": "ESP32-S3",
+        "esp32c6": "ESP32-C6"
+      },
+      "line": "board_build.mcu = ",
+      "id": 500
+    },
+    {
+      "name": "Redefine CPU frequency",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "80000000L": "80 MHz - typical value for ESP8266",
+        "160000000L": "160 MHz - typical value for ESP32-C3 and -C6",
+        "240000000L": "240 MHz - typical for ESP32, ESP32-S2, ESP32-S3",
+        "40000000L": "40 MHz"
+      },
+      "line": "board_build.f_cpu = ",
+      "id": 600
+    },
+    {
+      "name": "Redefine PSRAM type",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "qspi": "Quad SPI PSRAM (usually 2 and 4 MB)",
+        "opi": "Octal SPI PSRAM"
+      },
+      "line": "board_build.psram_type = ",
+      "id": 700
+    },
+    {
+      "name": "Redefine memory type (Flash & PSRAM, must fit to flash mode and PSRAM type def.)",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "dio_qspi": "Dual I/O flash, Quad SPI PSRAM",
+        "dout_qspi": "Dual Output flash, Quad SPI PSRAM",
+        "dio_opi": "Dual I/O flash, Octal SPI PSRAM",
+        "qio_qspi": "Quad I/O flash, Quad SPI PSRAM",
+        "qout_qspi": "Quad Output flash, Quad SPI PSRAM",
+        "qio_opi": "Quad I/O flash, Octal SPI PSRAM",
+        "opi_qspi": "Octal I/O flash, Quad SPI PSRAM",
+        "opi_opi": "Octal I/O flash, Octal SPI PSRAM"
+      },
+      "line": "board_build.arduino.memory_type = ",
+      "id": 800
+    },
+    {
+      "name": "Redefine memory partitions (ESP32-xx only, WLED >= 0.15.x & MoonMod)",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "value_list": {
+        "${esp32.tiny_partitions}": "2 MB Flash, 384 KB for FS, 1x 1.5 MB for program (no OTA)",
+        "${esp32.default_partitions}": "4 MB Flash: 1 MB for FS, 2x 1.5 MB for program",
+        "${esp32.extended_partitions}": "4 MB Flash: 700KB for FS, 2x 1.625 MB for program",
+        "${esp32.big_partitions}": "4 MB Flash: 256 KB for FS, 2x 1.8125 MB for program",
+        "${esp32.large_partitions}": "8 MB Flash: 3.875 MB for FS, 2x 2 MB for program",
+        "${esp32.extreme_partitions}": "16 MB Flash: 9.875 MB for FS, 2x 3 MB for program"
+      },
+      "line": "board_build.partitions = ",
+      "id": 900
+    }
+  ],
+  "hacks": [
+    {
+      "id": 0,
+      "name": "Increase number of 2-pin LED busses from 1 to 4 [WLED >=0.15.x, hack to settings_leds.htm]",
+      "tooltip": "This does not work correctly with some GPIOs",
+      "changes": [
+        {
+          "file": "wled00/data/settings_leds.htm",
+          "search": "twopinB >= 1",
+          "replace": "twopinB >= 4"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "To be used with DMX_OUTPUT option for ESP32: use GPIO32 instead of GPIO2 as DMX output pin",
+      "tooltip": "",
+      "changes": [
+        {
+          "file": "wled00/src/dependencies/dmx/SparkFunDMX.cpp",
+          "search": "int txPin = 2",
+          "replace": "int txPin = 32"
+        },
+        {
+          "file": "wled00/xml.cpp",
+          "search": "settingsScript.print(2)",
+          "replace": "settingsScript.print(32)"
+        },
+        {
+          "file": "wled00/wled.cpp",
+          "search": "allocatePin(2, true, PinOwner::DMX)",
+          "replace": "allocatePin(32, true, PinOwner::DMX)"
+        },
+        {
+          "file": "wled00/xml.cpp",
+          "search": "oappend(SET_F(\",2\"));",
+          "replace": "oappend(SET_F(\",32\"));"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "name": "Include Debug flags",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "${common.debug_flags}",
+      "lib_deps": "",
+      "id": 100
+    },
+    {
+      "name": "Include sound reactive debug flags",
+      "sources": [1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D SR_DEBUG",
+      "lib_deps": "",
+      "id": 200
+    },
+    {
+      "name": "Enable microphone logger",
+      "sources": [1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D MIC_LOGGER",
+      "lib_deps": "",
+      "id": 300
+    },
+    {
+      "name": "Disable ESP-NOW Interface",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_ESPNOW",
+      "lib_deps": "",
+      "id": 400
+    },
+    {
+      "name": "Disable brownout detection",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_BROWNOUT_DET",
+      "lib_deps": "",
+      "id": 500
+    },
+    {
+      "name": "Disable OTA",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_OTA",
+      "lib_deps": "",
+      "id": 600
+    },
+    {
+      "name": "Enable WiFi fix for boards like Lolin C3 mini",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D LOLIN_WIFI_FIX",
+      "lib_deps": "",
+      "id": 700
+    },
+    {
+      "name": "Add some delay (in ms) at boot before startup (WLED>=0.15 or moonmod version)",
+      "sources": [0, 2, 3],
+      "type": "number",
+      "tooltip": "Helps stabilize voltage for some not well designed boards",
+      "build_flags": "-D WLED_BOOTUPDELAY=",
+      "lib_deps": "",
+      "id": 800
+    },
+    {
+      "name": "Enable DMX support (hardware: MAX485 on TX Pin needed, ATTENTION: Does not compile/work togeter with AudioRective WLED, use AR disable option if required)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_DMX",
+      "lib_deps": "",
+      "id": 900
+    },
+    {
+      "name": "Enable Ethernet support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_USE_ETHERNET",
+      "lib_deps": "",
+      "id": 1000
+    },
+    {
+      "name": "Enable adds the MAC address to the WLED AP SSID",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_AP_SSID_UNIQUE",
+      "lib_deps": "",
+      "id": 1100
+    },
+    {
+      "name": "Enable debug messages to serial console (WLED_DEBUG)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DEBUG",
+      "lib_deps": "",
+      "id": 1200
+    },
+    {
+      "name": "Define host for NET debug (for example an IP like 192.168.1.20, )",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "tooltip": "FQDN is also possible",
+      "minnumber": 0,
+      "build_flags": "-D WLED_DEBUG_HOST=",
+      "lib_deps": "",
+      "id": 1300
+    },
+    {
+      "name": "Define port for NET debug (WLED_DEBUG_PORT, default: 7868)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D WLED_DEBUG_PORT=",
+      "lib_deps": "",
+      "id": 1400
+    },
+    {
+      "name": "Enable NTP debug",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DEBUG_NTP",
+      "lib_deps": "",
+      "id": 1500
+    },
+    {
+      "name": "Enable debug improv serial",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DEBUG_IMPROV",
+      "lib_deps": "",
+      "id": 1600
+    },
+    {
+      "name": "Enable simplified UI (User Interface)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_SIMPLE_UI",
+      "lib_deps": "",
+      "id": 1700
+    },
+    {
+      "name": "Enable MQTT",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_MQTT",
+      "lib_deps": "",
+      "id": 1800
+    },
+    {
+      "name": "Disable MQTT",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_MQTT",
+      "lib_deps": "",
+      "id": 1900
+    },
+    {
+      "name": "Enable Loxone support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_LOXONE",
+      "lib_deps": "",
+      "id": 2000
+    },
+    {
+      "name": "Disable Loxone support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_LOXONE",
+      "lib_deps": "",
+      "id": 2100
+    },
+    {
+      "name": "Enable websockets support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_WEBSOCKETS",
+      "lib_deps": "",
+      "id": 2200
+    },
+    {
+      "name": "Disable websockets support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_WEBSOCKETS",
+      "lib_deps": "",
+      "id": 2300
+    },
+    {
+      "name": "Enable Adalight support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_ADALIGHT",
+      "lib_deps": "",
+      "id": 2400
+    },
+    {
+      "name": "Enable Pixart",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_ENABLE_PIXART",
+      "lib_deps": "",
+      "id": 2500
+    },
+    {
+      "name": "Disable Alexa support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_ALEXA",
+      "lib_deps": "",
+      "id": 2600
+    },
+    {
+      "name": "Disable Philips Hue support",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_HUESYNC",
+      "lib_deps": "",
+      "id": 2700
+    },
+    {
+      "name": "Disable 2D features",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D WLED_DISABLE_2D",
+      "lib_deps": "",
+      "id": 2800
+    },
+    {
+      "name": "Set default LED pin GPIO number(s) (one or more numbers separated by commas) ",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "build_flags": "-D DATA_PINS=",
+      "lib_deps": "",
+      "id": 2900
+    },
+    {
+      "name": "Set default button pin GPIO number: ",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D BTNPIN=",
+      "lib_deps": "",
+      "id": 3000
+    },
+    {
+      "name": "Set default relay pin GPIO number: ",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D RLYPIN=",
+      "lib_deps": "",
+      "id": 3100
+    },
+    {
+      "name": "Set default relay mode: 1=active high, 0=active low (default: 1)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D RLYMDE=",
+      "lib_deps": "",
+      "id": 3200
+    },
+    {
+      "name": "Set default infrared pin GPIO number: ",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D IRPIN=",
+      "lib_deps": "",
+      "id": 3300
+    },
+    {
+      "name": "Set default audio pin GPIO number: ",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D AUDIOPIN=",
+      "lib_deps": "",
+      "id": 3400
+    },
+    {
+      "name": "Define microfone type:",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "build_flags": "-D SR_DMTYPE=",
+      "lib_deps": "",
+      "value_list": {
+        "0": "analog",
+        "1": "generic I2S",
+        "2": "ES7243 I2S",
+        "3": "SPH0645 I2S",
+        "4": "generic I2S with master clock",
+        "5": "PDM I2S"
+      },
+      "id": 3500
+    },
+    {
+      "name": "Define I2S SD pin number: ",
+      "sources": [1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_SDPIN=",
+      "lib_deps": "",
+      "id": 3600
+    },
+    {
+      "name": "Define I2S WS pin number: ",
+      "sources": [1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_WSPIN=",
+      "lib_deps": "",
+      "id": 3700
+    },
+    {
+      "name": "Define I2S SCK pin number: ",
+      "sources": [1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_CKPIN=",
+      "lib_deps": "",
+      "id": 3800
+    },
+    {
+      "name": "Define max number of buttons (default: 2 for ESP8266, 4 for ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D WLED_MAX_BUTTONS=",
+      "lib_deps": "",
+      "id": 3900
+    },
+    {
+      "name": "Define max number of usermods (default: 4 for ESP8266, 6 for ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D WLED_MAX_USERMODS=",
+      "lib_deps": "",
+      "id": 4000
+    },
+    {
+      "name": "Define max number of LED busses (defaults: 4 on ESP8266 and on ESP32C3, 20 on ESP32, 6 on ESP32S3, 7 on ESP32S2)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D WLED_MAX_BUSSES=",
+      "lib_deps": "",
+      "id": 4100
+    },
+    {
+      "name": "Define default number of LEDs (default: 30)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D PIXEL_COUNTS=",
+      "lib_deps": "",
+      "id": 4200
+    },
+    {
+      "name": "Define default value for automatic brightness limiter (ABL) in mA (default: 850, enter 0 to disable ABL, minimum: 250)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D ABL_MILLIAMPS_DEFAULT=",
+      "lib_deps": "",
+      "id": 4300
+    },
+    {
+      "name": "Define default LED type (defalt: TYPE_WS2812_RGB, see wled00/const.h for possible values)",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "minnumber": 0,
+      "build_flags": "-D LED_TYPES=",
+      "lib_deps": "",
+      "id": 4400
+    },
+    {
+      "name": "Define default LED color order (defalt: COL_ORDER_GRB, see wled00/const.h for possible values)",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "minnumber": 0,
+      "build_flags": "-D DEFAULT_LED_COLOR_ORDER=",
+      "lib_deps": "",
+      "id": 4500
+    },
+    {
+      "name": "Define number of LEDMAPs (default: 10 on ESP8266, 156 on ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D WLED_MAX_LEDMAPS=",
+      "lib_deps": "",
+      "id": 4600
+    },
+    {
+      "name": "Define max number of LEDs (default: 1664 on ESP8266, 8192 on ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D MAX_LEDS=",
+      "lib_deps": "",
+      "id": 4700
+    },
+    {
+      "name": "Define max number of LEDs per bus (default: 2048)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D MAX_LEDS_PER_BUS=",
+      "lib_deps": "",
+      "id": 4800
+    },
+    {
+      "name": "Define max LEDs memory (default: 4000 on ESP8266, 32000 on ESP32C3 and ESP32S2, 64000 on ESP32 and ESP32S3)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D MAX_LED_MEMORY=",
+      "lib_deps": "",
+      "id": 4900
+    },
+    {
+      "name": "Define WLED PWM frequency (default: 880 on ESP8266, 19531 on ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D WLED_PWM_FREQ=",
+      "lib_deps": "",
+      "id": 5000
+    },
+    {
+      "name": "Define the default WiFi SSID",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "minnumber": 0,
+      "build_flags": "-D CLIENT_SSID=",
+      "lib_deps": "",
+      "id": 5100
+    },
+    {
+      "name": "Define the default WiFi password",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "minnumber": 0,
+      "build_flags": "-D CLIENT_PASS=",
+      "lib_deps": "",
+      "id": 5200
+    },
+    {
+      "name": "Define the name of the internal WiFI Access Point (default: WLED-AP)",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "minnumber": 0,
+      "build_flags": "-D WLED_AP_SSID=",
+      "lib_deps": "",
+      "id": 5300
+    },
+    {
+      "name": "Define the password for the internal WiFI Access Point (default: wled1234, you must also define WiFi AP name - see option above)",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "minnumber": 0,
+      "build_flags": "-D WLED_AP_PASS=",
+      "lib_deps": "",
+      "id": 5400
+    },
+    {
+      "name": "Define the watchdog tiemout in milliseconds (default: 0 (deactivated))",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "minnumber": 0,
+      "build_flags": "-D WLED_WATCHDOG_TIMEOUT=",
+      "lib_deps": "",
+      "id": 5500
+    },
+    {
+      "name": "Define PSRAM enable settings (BOARD_HAS_PSRAM, moonmod also: WLED_USE_PSRAM, WLED_USE_PSRAM_JSON, ALL_JSON_TO_PSRAM)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D BOARD_HAS_PSRAM -D WLED_USE_PSRAM -D WLED_USE_PSRAM_JSON -D ALL_JSON_TO_PSRAM",
+      "lib_deps": "",
+      "id": 5610
+    },
+    {
+      "name": "Undefine PSRAM enable settings (BOARD_HAS_PSRAM, moonmod also: WLED_USE_PSRAM, WLED_USE_PSRAM_JSON, ALL_JSON_TO_PSRAM)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "",
+      "lib_deps": "",
+      "build_unflags": "-D BOARD_HAS_PSRAM -D WLED_USE_PSRAM -D WLED_USE_PSRAM_JSON -D ALL_JSON_TO_PSRAM",
+      "id": 5600
+    },
+    {
+      "name": "Define Ethernet board/adapter type:",
+      "sources": [0, 1, 2, 3],
+      "type": "defparam",
+      "build_flags": "-D WLED_ETH_DEFAULT=",
+      "lib_deps": "",
+      "value_list": {
+        "0": "none",
+        "9": "ABC! WLED V43/V47/V57 & compatible",
+        "1": "WT32-ETH01",
+        "2": "ESP32-POE",
+        "3": "WESP32",
+        "4": "QuinLED-ESP32",
+        "5": "TwilightLord-ESP32",
+        "6": "ESP32Deux/RGB2Go Tetra",
+        "7": "KIT-VE",
+        "8": "QuinLED-Dig-Octa & T-ETH-POE",
+        "10": "Serg74-ETH32",
+        "11": "ESP32-POE-WROVER",
+        "12": "LILYGO T-POE Pro"
+      },
+      "id": 5700
+    },
+    {
+      "name": "Audio Reactive Usermod: enable",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D UM_AUDIOREACTIVE_ENABLE",
+      "lib_deps": "",
+      "build_unflags": "",
+      "id": 5800
+    },
+    {
+      "name": "Audio Reactive Usermod: disable dynamic limiter",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "build_flags": "-D UM_AUDIOREACTIVE_DYNAMICS_LIMITER_OFF",
+      "lib_deps": "",
+      "build_unflags": "",
+      "id": 5900
+    },
+    {
+      "name": "Audio Reactive Usermod: define I2S SD pin",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_SDPIN=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": -1,
+      "id": 6000
+    },
+    {
+      "name": "Audio Reactive Usermod: define I2S WS pin",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_WSPIN=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": -1,
+      "id": 6100
+    },
+    {
+      "name": "Audio Reactive Usermod: define I2S SCK pin",
+      "sources": [0, 1, 2, 3],
+      "type": "number",
+      "build_flags": "-D I2S_CKPIN=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": -1,
+      "id": 6200
+    },
+    {
+      "name": "Define repository as source of WLED (WLED_REPO)",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "build_flags": "-D WLED_REPO=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": 0,
+      "id": 6300
+    },
+    {
+      "name": "Define product name (WLED_PRODUCT_NAME)",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "build_flags": "-D WLED_PRODUCT_NAME=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": 0,
+      "id": 6400
+    },
+    {
+      "name": "Define brand name (WLED_BRAND) (default: WLED). Will affect DEFAULT_AP_SSID, if not defined separately.",
+      "sources": [0, 1, 2, 3],
+      "type": "string",
+      "build_flags": "-D WLED_BRAND=",
+      "lib_deps": "",
+      "build_unflags": "",
+      "minnumber": 0,
+      "id": 6500
+    }
+  ],
+  "usermods": [
+    {
+      "name": "Audio Reactive (for use with >=0.15.x WLED versions)",
+      "sources": [0],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/audioreactive/readme.md",
+      "build_flags": "${esp32.AR_build_flags}",
+      "lib_deps": "${esp32.AR_lib_deps}",
+      "id": 100
+    },
+    {
+      "name": "Audio Reactive (for use with some older Aircoookie WLED (<0.14.1))",
+      "sources": [0],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/audioreactive/readme.md",
+      "build_flags": "-D USERMOD_AUDIOREACTIVE",
+      "lib_deps": "https://github.com/blazoncek/arduinoFFT.git",
+      "id": 200
+    },
+    {
+      "name": "Remove Audio Reactive Usermod if included per default in Version 0.15.x (only)",
+      "sources": [0],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/audioreactive/readme.md",
+      "build_flags": "",
+      "lib_deps": "",
+      "build_unflags": "-D USERMOD_AUDIOREACTIVE",
+      "id": 300
+    },
+    {
+      "name": "Remove Audio Reactive Usermod if included per default in Version >=0.16.x",
+      "sources": [0],
+      "type": "checkbox",
+      "emptyusermodlist": true,
+      "build_flags": "",
+      "lib_deps": "",
+      "build_unflags": "",
+      "id": 350
+    },
+    {
+      "name": "DS18B20 Temperatursensor",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/Temperature/readme.md",
+      "build_flags": "-D USERMOD_DALLASTEMPERATURE",
+      "lib_deps": "paulstoffregen/OneWire @ ~2.3.8",
+      "id": 400,
+      "options": [
+        {
+          "name": "number of milliseconds between measurements, defaults to 60000 ms (60s)",
+          "type": "number",
+          "minnumber": 1000,
+          "build_flags": "-D USERMOD_DALLASTEMPERATURE_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 401
+        }
+      ]
+    },
+    {
+      "name": "DHT22 and DHT11 humidity and temperature sensors",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/DHT/readme.md",
+      "build_flags": "-D USERMOD_DHT",
+      "lib_deps": "https://github.com/alwynallan/DHT_nonblocking",
+      "id": 500,
+      "options": [
+        {
+          "name": "DHT model (default DHT 22)",
+          "type": "defparam",
+          "build_flags": "-D USERMOD_DHT_DHTTYPE=",
+          "lib_deps": "",
+          "id": 501,
+          "value_list": {
+            "11": "DHT 11",
+            "21": "DHT 21",
+            "22": "DHT 22"
+          }
+        },
+        {
+          "name": "Pin to which DHT is connected",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_DHT_PIN=",
+          "lib_deps": "",
+          "id": 502
+        },
+        {
+          "name": "Report temperatures in degrees Celsius, otherwise Fahrenheit will be reported",
+          "type": "checkbox",
+          "build_flags": "-D USERMOD_DHT_CELSIUS",
+          "lib_deps": "",
+          "id": 503
+        },
+        {
+          "name": "The number of milliseconds between measurements, defaults to 60000 ms",
+          "type": "number",
+          "minnumber": 1000,
+          "build_flags": "-D USERMOD_DHT_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 504
+        },
+        {
+          "name": "The number of milliseconds after boot to take first measurement, defaults to 90000 ms",
+          "type": "number",
+          "minnumber": 1000,
+          "build_flags": "-D USERMOD_DHT_FIRST_MEASUREMENT_AT=",
+          "lib_deps": "",
+          "id": 505
+        },
+        {
+          "name": "Publish measurements to an MQTT broker",
+          "type": "checkbox",
+          "build_flags": "-D USERMOD_DHT_MQTT",
+          "lib_deps": "",
+          "id": 506
+        },
+        {
+          "name": "For debug, report delay stats",
+          "type": "checkbox",
+          "build_flags": "-D USERMOD_DHT_STATS",
+          "lib_deps": "",
+          "id": 507
+        }
+      ]
+    },
+    {
+      "name": "BH1750 ambient light sensor",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/BH1750_v2/readme.md",
+      "build_flags": "-D USERMOD_BH1750",
+      "lib_deps": "claws/BH1750 @ ^1.2.0",
+      "id": 600,
+      "options": [
+        {
+          "name": "The max number of milliseconds between measurements, defaults to 10000 ms",
+          "type": "number",
+          "minnumber": 1000,
+          "build_flags": "-D USERMOD_BH1750_MAX_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 601
+        },
+        {
+          "name": "The min number of milliseconds between measurements, defaults to 500 ms",
+          "type": "number",
+          "minnumber": 10,
+          "build_flags": "-D USERMOD_BH1750_MIN_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 602
+        },
+        {
+          "name": "The offset value to report on, defaults to 1",
+          "type": "number",
+          "minnumber": 1,
+          "build_flags": "-D USERMOD_BH1750_OFFSET_VALUE=",
+          "lib_deps": "",
+          "id": 603
+        },
+        {
+          "name": "The number of milliseconds after boot to take first measurement, defaults to 10000 ms",
+          "type": "number",
+          "minnumber": 1000,
+          "build_flags": "-D USERMOD_BH1750_FIRST_MEASUREMENT_AT=",
+          "lib_deps": "",
+          "id": 604
+        }
+      ]
+    },
+    {
+      "name": "Autosave (automatically save settings to preset and load at startup)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_auto_save/readme.md",
+      "build_flags": "-D USERMOD_AUTO_SAVE",
+      "lib_deps": "",
+      "id": 700,
+      "options": [
+        {
+          "name": "Delay time after the settings auto-saving routine should be executed",
+          "type": "number",
+          "minnumber": 1,
+          "build_flags": "-D AUTOSAVE_AFTER_SEC=",
+          "lib_deps": "",
+          "id": 701
+        },
+        {
+          "name": "Preset number used by autosave usermod",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D AUTOSAVE_PRESET_NUM=",
+          "lib_deps": "",
+          "id": 702
+        },
+        {
+          "name": "Select if autosave should be enabled on boot",
+          "type": "checkbox",
+          "build_flags": "-D USERMOD_AUTO_SAVE_ON_BOOT",
+          "lib_deps": "",
+          "id": 703
+        }
+      ]
+    },
+    {
+      "name": "Four line display (old WLED versions only, <0.15.x, for new versions use 'I2C/SPI 4 Line Display Usermod ALTernative')",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_four_line_display/readme.md",
+      "build_flags": "-D USERMOD_FOUR_LINE_DISPLAY",
+      "lib_deps": "olikraus/U8g2 @ ^2.28.8",
+      "id": 800
+    },
+    {
+      "name": "Ping pong clock",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_ping_pong_clock/readme.md",
+      "build_flags": "-D USERMOD_PING_PONG_CLOCK",
+      "lib_deps": "",
+      "id": 900
+    },
+    {
+      "name": "Word clock",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_word_clock/readme.md",
+      "build_flags": "-D USERMOD_WORDCLOCK",
+      "lib_deps": "",
+      "id": 1000
+    },
+    {
+      "name": "Analog clock",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/tree/main/usermods/Analog_Clock/",
+      "build_flags": "-D USERMOD_ANALOG_CLOCK",
+      "lib_deps": "",
+      "id": 1100
+    },
+    {
+      "name": "Rotary encoder UI (Old, WLED < 0.15.x)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/0_13/usermods/usermod_v2_rotary_encoder_ui/readme.md",
+      "build_flags": "-D USERMOD_ROTARY_ENCODER_UI",
+      "lib_deps": "olikraus/U8g2 @ ^2.28.8\n  Wire",
+      "id": 1200,
+      "options": [
+        {
+          "name": "Define DT pin (default: 18)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_DT_PIN=",
+          "lib_deps": "",
+          "id": 1201
+        },
+        {
+          "name": "Define CLK pin (default: 5)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_CLK_PIN=",
+          "lib_deps": "",
+          "id": 1202
+        },
+        {
+          "name": "Define SW pin (default: 19)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_SW_PIN=",
+          "lib_deps": "",
+          "id": 1203
+        },
+        {
+          "name": "GPIO functionality",
+          "type": "defparam",
+          "build_flags": "-D USERMOD_ROTARY_ENCODER_GPIO=",
+          "lib_deps": "",
+          "id": 1204,
+          "value_list": {
+            "INPUT_PULLUP": "Use uC internal pull-up",
+            "INPUT": "Use pull-up on the PCB"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rotary encoder UI ALT (alternative, includes USERMOD_FOUR_LINE_DISPLAY)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_rotary_encoder_ui_ALT/readme.md",
+      "build_flags": "-D USERMOD_ROTARY_ENCODER_UI -D USERMOD_FOUR_LINE_DISPLAY",
+      "lib_deps": "olikraus/U8g2@~2.34.4\n  Wire",
+      "id": 1300,
+      "options": [
+        {
+          "name": "Define DT pin (default: 18)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_DT_PIN=",
+          "lib_deps": "",
+          "id": 1301
+        },
+        {
+          "name": "Define CLK pin (default: 5)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_CLK_PIN=",
+          "lib_deps": "",
+          "id": 1302
+        },
+        {
+          "name": "Define SW pin (default: 19)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D ENCODER_SW_PIN=",
+          "lib_deps": "",
+          "id": 1303
+        },
+        {
+          "name": "GPIO functionality",
+          "type": "defparam",
+          "build_flags": "-D USERMOD_ROTARY_ENCODER_GPIO=",
+          "lib_deps": "",
+          "id": 1304,
+          "value_list": {
+            "INPUT_PULLUP": "Use uC internal pull-up",
+            "INPUT": "Use pull-up on the PCB"
+          }
+        }
+      ]
+    },
+    {
+      "name": "I2C/SPI 4 Line Display Usermod ALTernative (New)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_four_line_display_ALT/readme.md",
+      "build_flags": "-D USERMOD_FOUR_LINE_DISPLAY",
+      "lib_deps": "olikraus/U8g2@~2.34.4\n  Wire",
+      "id": 1400
+    },
+    {
+      "name": "Animated staircase",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/Animated_Staircase/README.md",
+      "build_flags": "-D USERMOD_ANIMATED_STAIRCASE",
+      "lib_deps": "",
+      "id": 1500
+    },
+    {
+      "name": "Multirelay",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/multi_relay/readme.md",
+      "build_flags": "-D USERMOD_MULTI_RELAY",
+      "lib_deps": "",
+      "id": 1600,
+      "options": [
+        {
+          "name": "Maximum number of relays (default: 4)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D MULTI_RELAY_MAX_RELAYS=",
+          "lib_deps": "",
+          "id": 1601
+        },
+        {
+          "name": "Enable or disable HA discovery for externally controlled relays",
+          "type": "defparam",
+          "build_flags": "-D MULTI_RELAY_HA_DISCOVERY=",
+          "lib_deps": "",
+          "id": 1602,
+          "value_list": {
+            "true": "Enable",
+            "false": "Disable"
+          }
+        },
+        {
+          "name": "Define default pins for relays (for exampe enter <b>12,14,18,22</b>)",
+          "type": "string",
+          "build_flags": "-D MULTI_RELAY_PINS=",
+          "lib_deps": "",
+          "id": 1603
+        },
+        {
+          "name": "Define delay in seconds after on/off command is received for all relays (for exampe enter <b>0,0,5,5</b>)",
+          "type": "string",
+          "build_flags": "-D MULTI_RELAY_DELAYS=",
+          "lib_deps": "",
+          "id": 1604
+        },
+        {
+          "name": "Define if WLED does not control relay and it can only be triggered by an external command (MQTT, HTTP, JSON or button) for al relays (for exampe enter <b>false,false,true,true</b>)",
+          "type": "string",
+          "build_flags": "-D MULTI_RELAY_EXTERNALS=",
+          "lib_deps": "",
+          "id": 1605
+        }
+      ]
+    },
+    {
+      "name": "Battery",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/Battery/readme.md",
+      "build_flags": "-D USERMOD_BATTERY",
+      "lib_deps": "",
+      "id": 1700,
+      "options": [
+        {
+          "name": "Select if you use LiPo rechargeables (1S)",
+          "type": "checkbox",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_USE_LIPO",
+          "lib_deps": "",
+          "id": 1701
+        },
+        {
+          "name": "Define pin for measurement",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_MEASUREMENT_PIN=",
+          "lib_deps": "",
+          "id": 1702
+        },
+        {
+          "name": "Battery check interval in ms, defaults to 30000 ms",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 1703
+        },
+        {
+          "name": "Minimum battery voltage in Volts, default is 2.6 (18650 battery standard)",
+          "type": "number_float",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_MIN_VOLTAGE=",
+          "lib_deps": "",
+          "id": 1704
+        },
+        {
+          "name": "Maximum battery voltage in Volts, default is 4.2 (18650 battery standard)",
+          "type": "number_float",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_MAX_VOLTAGE=",
+          "lib_deps": "",
+          "id": 1705
+        },
+        {
+          "name": "The capacity of all cells in parallel summed up in mAh",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_TOTAL_CAPACITY=",
+          "lib_deps": "",
+          "id": 1706
+        },
+        {
+          "name": "Offset / calibration number, fine tune the measured voltage by the microcontroller",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_CALIBRATION=",
+          "lib_deps": "",
+          "id": 1707
+        },
+        {
+          "name": "Enables auto-off. Please enter <b>true</b> to enable, <b>false</b> to disable",
+          "type": "defparam",
+          "build_flags": "-D USERMOD_BATTERY_AUTO_OFF_ENABLED=",
+          "lib_deps": "",
+          "id": 1708
+        },
+        {
+          "name": "When this threshold (in %, 0 to 100) is reached master power turns off",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_AUTO_OFF_THRESHOLD=",
+          "lib_deps": "",
+          "id": 1709
+        },
+        {
+          "name": "Disable / enable low power indication",
+          "type": "defparam",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_LOW_POWER_INDICATOR_ENABLED=",
+          "lib_deps": "",
+          "id": 1710,
+          "value_list": {
+            "true": "Enable",
+            "false": "Disable"
+          }
+        },
+        {
+          "name": "When low power is detected then use this preset ID to indicate low power",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_LOW_POWER_INDICATOR_PRESET=",
+          "lib_deps": "",
+          "id": 1711
+        },
+        {
+          "name": "When this threshold (in %, 0 to 100) is reached low power gets indicated",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_LOW_POWER_INDICATOR_THRESHOLD=",
+          "lib_deps": "",
+          "id": 1712
+        },
+        {
+          "name": "For this duration (in seconds) the configured preset is played",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_BATTERY_LOW_POWER_INDICATOR_DURATION=",
+          "lib_deps": "",
+          "id": 1713
+        }
+      ]
+    },
+    {
+      "name": "Sensors to MQTT (BMP280, CCS811 and Si7021 measurements to Home Assistant via MQTT)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/sensors_to_mqtt/readme.md",
+      "build_flags": "-D USERMOD_SENSORSTOMQTT",
+      "lib_deps": "adafruit/Adafruit BMP280 Library @ 2.6.8\n  adafruit/Adafruit CCS811 Library @ 1.1.3\n  adafruit/Adafruit Si7021 Library @ 1.5.3\n  adafruit/Adafruit Unified Sensor\n  adafruit/Adafruit BusIO @ 1.9.6",
+      "id": 1800
+    },
+    {
+      "name": "PIR sensor switch",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/PIR_sensor_switch/readme.md",
+      "build_flags": "-D USERMOD_PIRSWITCH",
+      "lib_deps": "",
+      "id": 1900,
+      "options": [
+        {
+          "name": "Define number of PIR sensors",
+          "type": "number",
+          "minnumber": 1,
+          "build_flags": "-D PIR_SENSOR_MAX_SENSORS=",
+          "lib_deps": "",
+          "id": 1901
+        }
+      ]
+    },
+    {
+      "name": "BME280 or BMP280 Sensor",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/BME280_v2/README.md",
+      "build_flags": "-D USERMOD_BME280",
+      "lib_deps": "BME280@~3.0.0\n  Wire",
+      "id": 2000
+    },
+    {
+      "name": "RTC usermod",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/RTC/readme.md",
+      "build_flags": "-D USERMOD_RTC",
+      "lib_deps": "",
+      "id": 2100
+    },
+    {
+      "name": "RGB rotary encoder",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/rgb-rotary-encoder/readme.md",
+      "build_flags": "-D RGB_ROTARY_ENCODER",
+      "lib_deps": "lennarthennigs/ESP Rotary@^2.1.1",
+      "id": 2200
+    },
+    {
+      "name": "PWM Fan (please include also usermod DS18B20 Temperatursensor)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/PWM_fan/readme.md",
+      "build_flags": "-D USERMOD_PWM_FAN",
+      "lib_deps": "",
+      "id": 2300,
+      "options": [
+        {
+          "name": "Define PWM output pin",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D PWM_PIN=",
+          "lib_deps": "",
+          "id": 2301
+        },
+        {
+          "name": "Define tachometer input pin",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D TACHO_PIN=",
+          "lib_deps": "",
+          "id": 2302
+        }
+      ]
+    },
+    {
+      "name": "PWM Outputs (ESP32 only)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/pwm_outputs/readme.md",
+      "build_flags": "-D USERMOD_PWM_OUTPUTS",
+      "lib_deps": "",
+      "id": 2400,
+      "options": [
+        {
+          "name": "Define number of PWM outputs (default: 3)",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_PWM_OUTPUT_PINS=",
+          "lib_deps": "",
+          "id": 2401
+        }
+      ]
+    },
+    {
+      "name": "ADS1115 16-Bit ADC with four inputs",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/ADS1115_v2/readme.md",
+      "build_flags": "-D USERMOD_ADS1115",
+      "lib_deps": "adafruit/Adafruit BusIO @ 1.13.2\n  adafruit/Adafruit ADS1X15 @ 2.4.0\n  adafruit/Adafruit Unified Sensor",
+      "id": 2500
+    },
+    {
+      "name": "Seven segment display",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/seven_segment_display/readme.md",
+      "build_flags": "-D USERMOD_SEVEN_SEGMENT",
+      "lib_deps": "",
+      "id": 2600
+    },
+    {
+      "name": "Seven segment display reloaded",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/seven_segment_display_reloaded/readme.md",
+      "build_flags": "-D USERMOD_SSDR",
+      "lib_deps": "",
+      "id": 2700
+    },
+    {
+      "name": "SN photoresistor (like the KY-018)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/SN_Photoresistor/readme.md",
+      "build_flags": "-D USERMOD_SN_PHOTORESISTOR",
+      "lib_deps": "",
+      "id": 2800,
+      "options": [
+        {
+          "name": "Number of milliseconds between measurements. Defaults to 60000 ms",
+          "type": "number",
+          "minnumber": 100,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_MEASUREMENT_INTERVAL=",
+          "lib_deps": "",
+          "id": 2801
+        },
+        {
+          "name": "Number of milliseconds after boot to take first measurement. Defaults to 20000 ms",
+          "type": "number",
+          "minnumber": 100,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_FIRST_MEASUREMENT_AT=",
+          "lib_deps": "",
+          "id": 2802
+        },
+        {
+          "name": "Voltage supplied to the sensor in Volts. Defaults to 5 V",
+          "type": "number_float",
+          "minnumber": 100,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_REFERENCE_VOLTAGE=",
+          "lib_deps": "",
+          "id": 2803
+        },
+        {
+          "name": "ADC precision. Defaults to 10 bits",
+          "type": "number",
+          "minnumber": 8,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_ADC_PRECISION=",
+          "lib_deps": "",
+          "id": 2804
+        },
+        {
+          "name": "Resistor size in Ohm, defaults to 10000.0 (10K Ohms)",
+          "type": "number_float",
+          "minnumber": 1,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_RESISTOR_VALUE=",
+          "lib_deps": "",
+          "id": 2805
+        },
+        {
+          "name": "Offset value to report on. Defaults to 25",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D USERMOD_SN_PHOTORESISTOR_ADC_PRECISION=",
+          "lib_deps": "",
+          "id": 2806
+        }
+      ]
+    },
+    {
+      "name": "WireGuard VPN",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/wireguard/readme.md",
+      "build_flags": "-D USERMOD_WIREGUARD",
+      "lib_deps": "https://github.com/kienvu58/WireGuard-ESP32-Arduino.git",
+      "id": 2900
+    },
+    {
+      "name": "Internal Temperature",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/Internal_Temperature_v2/readme.md",
+      "build_flags": "-D USERMOD_INTERNAL_TEMPERATURE",
+      "lib_deps": "",
+      "id": 3000
+    },
+    {
+      "name": "Support various SHT i2c sensors like the SHT30, SHT31, SHT35 and SHT85",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/sht/readme.md",
+      "build_flags": "-D USERMOD_SHT",
+      "lib_deps": "robtillaart/SHT85@~0.3.3",
+      "id": 3100
+    },
+    {
+      "name": "Mode sort: provides data about modes and palettes to other usermods",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_mode_sort/readme.md",
+      "build_flags": "-D USERMOD_MODE_SORT",
+      "lib_deps": "",
+      "id": 3200
+    },
+    {
+      "name": "Controlling Wiz lights that are part of the same network as the WLED controller",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/wizlights/readme.md",
+      "build_flags": "-D USERMOD_WIZLIGHTS",
+      "lib_deps": "",
+      "id": 3300
+    },
+    {
+      "name": "[WLED>=0.15.x] BME680/BME68X sensors",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/BME68X_v2/README.md",
+      "build_flags": "-D USERMOD_BME68X",
+      "lib_deps": "boschsensortec/BSEC Software Library @ ^1.8.1492",
+      "id": 3400
+    },
+    {
+      "name": "[WLED>=0.15.x] Support of simple hand gestures via a VL53L0X sensor: on/off and brightness adjustment",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/VL53L0X_gestures/readme.md",
+      "build_flags": "-D USERMOD_VL53L0X_GESTURES",
+      "lib_deps": "pololu/VL53L0X @ ^1.3.0",
+      "id": 3500
+    },
+    {
+      "name": "[WLED>=0.15.x] Support AHT10, AHT15 or AHT20 sensors (Temperature, Humidity)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/AHT10_v2/README.md",
+      "build_flags": "-D USERMOD_AHT10",
+      "lib_deps": "enjoyneering/AHT10@~1.1.0\n  Wire",
+      "id": 3600
+    },
+    {
+      "name": "[WLED>=0.15.x] Read from a LD2410 movement/presence sensor (requires second UART, ESP32)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/LD2410_v2/readme.md",
+      "build_flags": "-D USERMOD_LD2410",
+      "lib_deps": "ncmreynolds/ld2410@^0.1.3",
+      "id": 3700
+    },
+    {
+      "name": "[WLED>=0.15.x] Stairway wipe basic",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/stairway_wipe_basic/readme.md",
+      "build_flags": "-D USERMOD_STAIRCASE_WIPE",
+      "lib_deps": "",
+      "id": 3800,
+      "options": [
+        {
+          "name": "Have the LEDs wipe off instead of fading out",
+          "type": "checkbox",
+          "build_flags": "-D STAIRCASE_WIPE_OFF",
+          "lib_deps": "",
+          "id": 3801
+        }
+      ]
+    },
+    {
+      "name": "[WLED>=0.15.x] Read from a Light Dependent Resistor (LDR) and turn on/off specific presets",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/LDR_Dusk_Dawn_v2/README.md",
+      "build_flags": "-D USERMOD_LDR_DUSK_DAWN",
+      "lib_deps": "",
+      "id": 3900
+    },
+    {
+      "name": "[WLED>=0.15.x] Http Pull Light Control (not for ESP8266)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/usermod_v2_HttpPullLightControl/readme.md",
+      "build_flags": "-D USERMOD_HTTP_PULL_LIGHT_CONTROL",
+      "lib_deps": "",
+      "id": 4000,
+      "options": [
+        {
+          "name": "URL which will be requested all the time to set the lights/effects (like http://mydomain.com/json-response.php)",
+          "type": "string",
+          "build_flags": "-D HTTP_PULL_LIGHT_CONTROL_URL=",
+          "lib_deps": "",
+          "id": 4001
+        },
+        {
+          "name": "A secret SALT which will help by making the ID more safe (like my_very-S3cret_C0de)",
+          "type": "string",
+          "build_flags": "-D HTTP_PULL_LIGHT_CONTROL_SALT=",
+          "lib_deps": "",
+          "id": 4002
+        },
+        {
+          "name": "Interval at which the URL is requested, in seconds",
+          "type": "number",
+          "minnumber": 1,
+          "build_flags": "-D HTTP_PULL_LIGHT_CONTROL_INTERVAL=",
+          "lib_deps": "",
+          "id": 4003
+        },
+        {
+          "name": "Hide the SALT in the User Interface",
+          "type": "checkbox",
+          "build_flags": "-D HTTP_PULL_LIGHT_CONTROL_HIDE_SALT",
+          "lib_deps": "",
+          "id": 4004
+        }
+      ]
+    },
+    {
+      "name": "[WLED>=0.15.x] POV Display usermod",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/tree/main/usermods/pov_display/README.md",
+      "build_flags": "-D USERMOD_POV_DISPLAY",
+      "lib_deps": "bitbank2/PNGdec@^1.0.1",
+      "id": 4100
+    },
+    {
+      "name": "[WLED>=0.15.x] Deep Sleep (not for ESP8266)",
+      "sources": [0, 1, 2, 3],
+      "type": "checkbox",
+      "readme": "https://github.com/wled/WLED/blob/main/usermods/deep_sleep/readme.md",
+      "build_flags": "-D USERMOD_DEEP_SLEEP",
+      "lib_deps": "",
+      "id": 4200,
+      "options": [
+        {
+          "name": "Define the pin to be used for wake-up, see list of useable pins in README. The pin can be used normally as a button pin in WLED",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D DEEPSLEEP_WAKEUPPIN=",
+          "lib_deps": "",
+          "id": 4201
+        },
+        {
+          "name": "Define number of seconds after which a wake-up happens automatically, sooner if button is pressed. 0 = never. accuracy is about 2%",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D DEEPSLEEP_WAKEUPINTERVAL=",
+          "lib_deps": "",
+          "id": 4202
+        },
+        {
+          "name": "Define delay between power-off and sleep in seconds, default =1",
+          "type": "number",
+          "minnumber": 0,
+          "build_flags": "-D DEEPSLEEP_DELAY=",
+          "lib_deps": "",
+          "id": 4203
+        },
+        {
+          "name": "If defined, wakes up when pin goes high (default is low)",
+          "type": "checkbox",
+          "build_flags": "-D DEEPSLEEP_WAKEWHENHIGH=1",
+          "lib_deps": "",
+          "id": 4204
+        },
+        {
+          "name": "If defined, internal pullup/pulldown is enabled in deep sleep (default is disabled)",
+          "type": "checkbox",
+          "build_flags": "-D DEEPSLEEP_DISABLEPULL=0",
+          "lib_deps": "",
+          "id": 4205
+        }
+      ]
+    }
+  ]
+}

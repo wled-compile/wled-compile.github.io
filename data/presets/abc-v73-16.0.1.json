@@ -1,0 +1,35 @@
+{
+  "format": "wled-compile-config",
+  "version": 2,
+  "source": "wled",
+  "ref": {
+    "type": "release",
+    "name": "v16.0.1"
+  },
+  "env": "esp32dev",
+  "options": {
+    "board_build.flash_mode": "qio",
+    "DATA_PINS": "16",
+    "BTNPIN": "0",
+    "RLYPIN": "-1"
+  },
+  "usermods": {
+    "audioreactive": {
+      "add": false,
+      "values": {
+        "AUDIOPIN": "-1",
+        "UM_AUDIOREACTIVE_ENABLE": true,
+        "UM_AUDIOREACTIVE_DYNAMICS_LIMITER_OFF": true,
+        "I2S_SDPIN": "32",
+        "I2S_WSPIN": "27",
+        "I2S_CKPIN": "14"
+      }
+    }
+  },
+  "removeUsermods": [],
+  "hacks": [],
+  "expert": {
+    "buildFlags": "",
+    "libDeps": ""
+  }
+}

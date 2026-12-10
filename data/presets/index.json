@@ -1,0 +1,20 @@
+{
+  "comment": "ABC! presets offered on the page, in this order (same choice as the legacy page). Maintained by hand (CMP-16); converted once from tests/fixtures/legacy/predefined/ with the legacy loader.",
+  "presets": [
+    {
+      "id": "abc-v43-16.0.1",
+      "label": { "de": "ABC! WLED V43 Controller (Release 16.0.1)", "en": "ABC! WLED V43 controller (release 16.0.1)" }
+    },
+    { "id": "abc-v43-main", "label": { "de": "ABC! WLED V43 Controller (Branch main)", "en": "ABC! WLED V43 controller (main branch)" } },
+    {
+      "id": "abc-v57-16.0.1",
+      "label": { "de": "ABC! WLED V57 Controller (Release 16.0.1)", "en": "ABC! WLED V57 controller (release 16.0.1)" }
+    },
+    { "id": "abc-v57-main", "label": { "de": "ABC! WLED V57 Controller (Branch main)", "en": "ABC! WLED V57 controller (main branch)" } },
+    {
+      "id": "abc-v73-16.0.1",
+      "label": { "de": "ABC! WLED V73 Controller (Release 16.0.1)", "en": "ABC! WLED V73 controller (release 16.0.1)" }
+    },
+    { "id": "abc-v73-main", "label": { "de": "ABC! WLED V73 Controller (Branch main)", "en": "ABC! WLED V73 controller (main branch)" } }
+  ]
+}

@@ -1,0 +1,4642 @@
+{
+ "generator": "pio project config --json-output, PlatformIO Core 6.2.0; [platformio] directory options (absolute paths of the machine) removed",
+ "config": [
+  [
+   "platformio",
+   [
+    [
+     "default_envs",
+     [
+      "nodemcuv2",
+      "esp8266_2m",
+      "esp01_1m_full",
+      "nodemcuv2_160",
+      "esp8266_2m_160",
+      "esp01_1m_full_160",
+      "nodemcuv2_compat",
+      "esp8266_2m_compat",
+      "esp01_1m_full_compat",
+      "esp32dev",
+      "esp32dev_debug",
+      "esp32_eth",
+      "esp32_wrover",
+      "lolin_s2_mini",
+      "esp32c3dev",
+      "esp32c3dev_qio",
+      "esp32S3_wroom2",
+      "esp32s3dev_16MB_opi",
+      "esp32s3dev_8MB_opi",
+      "esp32s3dev_8MB_qspi",
+      "esp32s3dev_8MB_none",
+      "esp32s3_4M_qspi",
+      "usermods"
+     ]
+    ],
+    [
+     "extra_configs",
+     [
+      "platformio_override.ini",
+      "platformio_release.ini"
+     ]
+    ]
+   ]
+  ],
+  [
+   "common",
+   [
+    [
+     "arduino_core_2_6_3",
+     "espressif8266@2.3.3"
+    ],
+    [
+     "arduino_core_2_7_4",
+     "espressif8266@2.6.2"
+    ],
+    [
+     "arduino_core_3_0_0",
+     "espressif8266@3.0.0"
+    ],
+    [
+     "arduino_core_3_0_2",
+     "espressif8266@3.2.0"
+    ],
+    [
+     "arduino_core_3_1_0",
+     "espressif8266@4.1.0"
+    ],
+    [
+     "arduino_core_3_1_2",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "arduino_core_develop",
+     "https://github.com/platformio/platform-espressif8266#develop"
+    ],
+    [
+     "arduino_core_git",
+     "https://github.com/platformio/platform-espressif8266#feature/stage"
+    ],
+    [
+     "platform_wled_default",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     "platformio/toolchain-xtensa @ ~2.100300.220621\nplatformio/tool-esptool\nplatformio/tool-esptoolpy"
+    ],
+    [
+     "debug_flags",
+     "-D DEBUG=1 -D WLED_DEBUG\n-DDEBUG_ESP_WIFI -DDEBUG_ESP_HTTP_CLIENT -DDEBUG_ESP_HTTP_UPDATE -DDEBUG_ESP_HTTP_SERVER -DDEBUG_ESP_UPDATER -DDEBUG_ESP_OTA -DDEBUG_TLS_MEM"
+    ],
+    [
+     "build_flags",
+     "\n-DMQTT_MAX_PACKET_SIZE=1024\n-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL\n-DBEARSSL_SSL_BASIC\n-D CORE_DEBUG_LEVEL=0\n-D NDEBUG\n-Wno-attributes\n-D _IR_ENABLE_DEFAULT_=false\n-D DECODE_HASH=true\n-D DECODE_NEC=true\n-D DECODE_SONY=true\n-D DECODE_SAMSUNG=true\n-D DECODE_LG=true\n-DWLED_USE_MY_CONFIG\n-D WLED_PS_DONT_REPLACE_FX"
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "ldscript_1m128k",
+     "eagle.flash.1m128.ld"
+    ],
+    [
+     "ldscript_2m512k",
+     "eagle.flash.2m512.ld"
+    ],
+    [
+     "ldscript_2m1m",
+     "eagle.flash.2m1m.ld"
+    ],
+    [
+     "ldscript_4m1m",
+     "eagle.flash.4m1m.ld"
+    ]
+   ]
+  ],
+  [
+   "scripts_defaults",
+   [
+    [
+     "extra_scripts",
+     "\npre:pio-scripts/set_metadata.py\npost:pio-scripts/output_bins.py\npost:pio-scripts/strip-floats.py\npost:pio-scripts/dynarray.py\npre:pio-scripts/user_config_copy.py\npre:pio-scripts/load_usermods.py\npre:pio-scripts/build_ui.py\npost:pio-scripts/validate_modules.py"
+    ]
+   ]
+  ],
+  [
+   "env",
+   [
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "lib_deps",
+     [
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "esp8266",
+   [
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "custom_usermods",
+     ""
+    ],
+    [
+     "build_flags",
+     "\n-DESP8266\n-DFP_IN_IROM\n-Wno-misleading-indentation\n-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703\n-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH\n-DVTABLES_IN_FLASH\n-DMIMETYPE_MINIMAL\n-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48\n-D NON32XFER_HANDLER"
+    ],
+    [
+     "lib_deps",
+     "\nESPAsyncTCP @ 1.2.2\nESPAsyncUDP\nESP8266PWM\nhttps://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ],
+    [
+     "build_flags_compat",
+     "\n-DESP8266\n-DFP_IN_IROM\n-Wno-misleading-indentation\n-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703\n-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH\n-DVTABLES_IN_FLASH\n-DMIMETYPE_MINIMAL\n-DWLED_SAVE_IRAM"
+    ],
+    [
+     "platform_compat",
+     "espressif8266@4.2.0"
+    ],
+    [
+     "platform_packages_compat",
+     "\nplatformio/toolchain-xtensa @ ~2.100300.220621\nplatformio/tool-esptool\nplatformio/tool-esptoolpy"
+    ],
+    [
+     "lib_deps_compat",
+     "\nESPAsyncTCP @ 1.2.2\nESPAsyncUDP\nESP8266PWM\nIRremoteESP8266 @ 2.8.2\nmakuna/NeoPixelBus @ 2.7.9\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug\nhttps://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.0"
+    ]
+   ]
+  ],
+  [
+   "esp32_all_variants",
+   [
+    [
+     "lib_deps",
+     "\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e"
+    ],
+    [
+     "build_flags",
+     "\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF"
+    ]
+   ]
+  ],
+  [
+   "esp32",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     ""
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "build_flags",
+     "-g\n-Wshadow=compatible-local\n-DARDUINO_ARCH_ESP32 -DESP32\n\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF\n-D WLED_ENABLE_DMX_INPUT"
+    ],
+    [
+     "lib_deps",
+     "\n\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e\nhttps://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ],
+    [
+     "tiny_partitions",
+     "tools/WLED_ESP32_2MB_noOTA.csv"
+    ],
+    [
+     "default_partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "extended_partitions",
+     "tools/WLED_ESP32_4MB_700k_FS.csv"
+    ],
+    [
+     "big_partitions",
+     "tools/WLED_ESP32_4MB_256KB_FS.csv"
+    ],
+    [
+     "large_partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "extreme_partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "ar_build_flags",
+     ""
+    ],
+    [
+     "ar_lib_deps",
+     ""
+    ]
+   ]
+  ],
+  [
+   "esp32_idf_V4",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     ""
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "build_flags",
+     "-g\n-Wshadow=compatible-local\n-DARDUINO_ARCH_ESP32 -DESP32\n\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF\n-D WLED_ENABLE_DMX_INPUT"
+    ],
+    [
+     "lib_deps",
+     "\n\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e\nhttps://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ]
+   ]
+  ],
+  [
+   "esp32s2",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     ""
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "build_flags",
+     "-g\n-DARDUINO_ARCH_ESP32\n-DARDUINO_ARCH_ESP32S2\n-DCONFIG_IDF_TARGET_ESP32S2=1\n-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_USB_DFU_ON_BOOT=0\n-DCO\n-DARDUINO_USB_MODE=0\n-g\n-Wshadow=compatible-local\n-DARDUINO_ARCH_ESP32 -DESP32\n\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF\n-D WLED_ENABLE_DMX_INPUT"
+    ],
+    [
+     "lib_deps",
+     "\n\n\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e\nhttps://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ]
+   ]
+  ],
+  [
+   "esp32c3",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     ""
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "build_flags",
+     "-g\n-DARDUINO_ARCH_ESP32\n-DARDUINO_ARCH_ESP32C3\n-DCONFIG_IDF_TARGET_ESP32C3=1\n-DCO\n-DARDUINO_USB_MODE=1\n-g\n-Wshadow=compatible-local\n-DARDUINO_ARCH_ESP32 -DESP32\n\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF\n-D WLED_ENABLE_DMX_INPUT"
+    ],
+    [
+     "lib_deps",
+     "\n\n\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e\nhttps://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ]
+   ]
+  ],
+  [
+   "esp32s3",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     ""
+    ],
+    [
+     "build_unflags",
+     ""
+    ],
+    [
+     "build_flags",
+     "-g\n-DESP32\n-DARDUINO_ARCH_ESP32\n-DARDUINO_ARCH_ESP32S3\n-DCONFIG_IDF_TARGET_ESP32S3=1\n-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0\n-DCO\n-g\n-Wshadow=compatible-local\n-DARDUINO_ARCH_ESP32 -DESP32\n\n-D CONFIG_ASYNC_TCP_USE_WDT=0\n-D CONFIG_ASYNC_TCP_STACK_SIZE=8192\n-D WLED_ENABLE_GIF\n-D WLED_ENABLE_DMX_INPUT"
+    ],
+    [
+     "lib_deps",
+     "\n\n\nesp32async/AsyncTCP @ 3.4.7\nbitbank2/AnimatedGIF@^1.4.7\nhttps://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e\nhttps://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0\nIRremoteESP8266 @ 2.8.2\nhttps://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc\nhttps://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2\nmarvinroger/AsyncMqttClient @ 0.9.0\nhttps://github.com/blazoncek/QuickESPNow.git#optional-debug"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ]
+   ]
+  ],
+  [
+   "env:nodemcuv2",
+   [
+    [
+     "board",
+     "nodemcuv2"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.4m1m.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP8266\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp8266_exception_decoder"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:nodemcuv2_compat",
+   [
+    [
+     "extends",
+     [
+      "env:nodemcuv2"
+     ]
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.0"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-DWLED_SAVE_IRAM -D WLED_RELEASE_NAME=\\\"ESP8266_compat\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "board",
+     "nodemcuv2"
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.4m1m.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp8266_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:nodemcuv2_160",
+   [
+    [
+     "extends",
+     [
+      "env:nodemcuv2"
+     ]
+    ],
+    [
+     "board_build.f_cpu",
+     "160000000L"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP8266_160\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "board",
+     "nodemcuv2"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.4m1m.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp8266_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp8266_2m",
+   [
+    [
+     "board",
+     "esp_wroom_02"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.2m512.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP02\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp8266_2m_compat",
+   [
+    [
+     "extends",
+     [
+      "env:esp8266_2m"
+     ]
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.0"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-DWLED_SAVE_IRAM -D WLED_RELEASE_NAME=\\\"ESP02_compat\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "board",
+     "esp_wroom_02"
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.2m512.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp8266_2m_160",
+   [
+    [
+     "extends",
+     [
+      "env:esp8266_2m"
+     ]
+    ],
+    [
+     "board_build.f_cpu",
+     "160000000L"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP02_160\\\"",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "board",
+     "esp_wroom_02"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.2m512.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp8266_2m_min",
+   [
+    [
+     "extends",
+     [
+      "env:esp8266_2m"
+     ]
+    ],
+    [
+     "board",
+     "esp_wroom_02"
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.2m512.ld"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP02_min\\\"",
+      "-D WLED_DISABLE_ALEXA",
+      "-D WLED_DISABLE_HUESYNC",
+      "-D WLED_DISABLE_INFRARED",
+      "-D WLED_DISABLE_MQTT",
+      "-D WLED_DISABLE_ADALIGHT",
+      "-D WLED_DISABLE_LOXONE",
+      "-D WLED_DISABLE_WEBSOCKETS",
+      "-D WLED_DISABLE_ESPNOW",
+      "-D WLED_DISABLE_2D",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D",
+      "-D WLED_DISABLE_PIXELFORGE",
+      "-D WLED_DISABLE_IMPROV_WIFISCAN"
+     ]
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp01_1m_full",
+   [
+    [
+     "board",
+     "esp01_1m"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.1m128.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP01\\\" -D WLED_DISABLE_OTA",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D",
+      "-D WLED_DISABLE_PIXELFORGE"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp01_1m_full_compat",
+   [
+    [
+     "extends",
+     [
+      "env:esp01_1m_full"
+     ]
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.0"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-DWLED_SAVE_IRAM -D WLED_RELEASE_NAME=\\\"ESP01_compat\\\" -D WLED_DISABLE_OTA",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D",
+      "-D WLED_DISABLE_PIXELFORGE"
+     ]
+    ],
+    [
+     "board",
+     "esp01_1m"
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.1m128.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp01_1m_full_160",
+   [
+    [
+     "extends",
+     [
+      "env:esp01_1m_full"
+     ]
+    ],
+    [
+     "board_build.f_cpu",
+     "160000000L"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX",
+      "-DESP8266",
+      "-DFP_IN_IROM",
+      "-Wno-misleading-indentation",
+      "-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703",
+      "-DPIO_FRAMEWORK_ARDUINO_LWIP_HIGHER_BANDWIDTH",
+      "-DVTABLES_IN_FLASH",
+      "-DMIMETYPE_MINIMAL",
+      "-D PIO_FRAMEWORK_ARDUINO_MMU_CACHE16_IRAM48",
+      "-D NON32XFER_HANDLER -D WLED_RELEASE_NAME=\\\"ESP01_160\\\" -D WLED_DISABLE_OTA",
+      "-D WLED_DISABLE_PARTICLESYSTEM1D",
+      "-D WLED_DISABLE_PARTICLESYSTEM2D",
+      "-D WLED_DISABLE_PIXELFORGE"
+     ]
+    ],
+    [
+     "board",
+     "esp01_1m"
+    ],
+    [
+     "platform",
+     "espressif8266@4.2.1"
+    ],
+    [
+     "platform_packages",
+     [
+      "platformio/toolchain-xtensa @ ~2.100300.220621",
+      "platformio/tool-esptool",
+      "platformio/tool-esptoolpy"
+     ]
+    ],
+    [
+     "board_build.ldscript",
+     "eagle.flash.1m128.ld"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "ESPAsyncTCP @ 1.2.2",
+      "ESPAsyncUDP",
+      "ESP8266PWM",
+      "https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev",
+   [
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=0"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev_debug",
+   [
+    [
+     "extends",
+     [
+      "env:esp32dev"
+     ]
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_DEBUG",
+      "-D WLED_RELEASE_NAME=\\\"ESP32_DEBUG\\\""
+     ]
+    ],
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev_8M",
+   [
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32_8M\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=0"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "8MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "8388608"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev_16M",
+   [
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32_16M\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=0"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "16MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "16777216"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32_eth",
+   [
+    [
+     "board",
+     "esp32-poe"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32_Ethernet\\\" -D RLYPIN=-1 -D WLED_USE_ETHERNET -D BTNPIN=-1",
+      "-D SR_DMTYPE=-1 -D AUDIOPIN=-1 -D I2S_SDPIN=-1 -D I2S_WSPIN=-1 -D I2S_CKPIN=-1 -D MCLK_PIN=-1",
+      "-D DATA_PINS=4",
+      "-DARDUINO_USB_CDC_ON_BOOT=0"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32_wrover",
+   [
+    [
+     "extends",
+     [
+      "esp32_idf_V4"
+     ]
+    ],
+    [
+     "board",
+     "ttgo-t7-v14-mini32"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_700k_FS.csv"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32_WROVER\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=0",
+      "-DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue",
+      "-D DATA_PINS=25"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32c3dev",
+   [
+    [
+     "extends",
+     [
+      "esp32c3"
+     ]
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board",
+     "esp32-c3-devkitm-1"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32C3",
+      "-DCONFIG_IDF_TARGET_ESP32C3=1",
+      "-DCO",
+      "-DARDUINO_USB_MODE=1",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-C3\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-DLOLIN_WIFI_FIX",
+      "-DARDUINO_USB_CDC_ON_BOOT=1"
+     ]
+    ],
+    [
+     "upload_speed",
+     460800
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32c3dev_qio",
+   [
+    [
+     "extends",
+     [
+      "env:esp32c3dev"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32C3",
+      "-DCONFIG_IDF_TARGET_ESP32C3=1",
+      "-DCO",
+      "-DARDUINO_USB_MODE=1",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-C3-QIO\\\""
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board",
+     "esp32-c3-devkitm-1"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "upload_speed",
+     460800
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_16MB_opi",
+   [
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_opi"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_16MB_opi\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "16MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "16777216"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_8MB_opi",
+   [
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_opi"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_8MB_opi\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_8MB_qspi",
+   [
+    [
+     "extends",
+     [
+      "env:esp32s3dev_8MB_opi"
+     ]
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_qspi"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_8MB_qspi\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_8MB_none",
+   [
+    [
+     "extends",
+     [
+      "esp32s3"
+     ]
+    ],
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     [
+      "-DBOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_8MB_none\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=1"
+     ]
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32S3_wroom2",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "board",
+     "esp32s3camlcd"
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "opi_opi"
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_WROOM-2\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=0",
+      "-DBOARD_HAS_PSRAM",
+      "-D LEDPIN=38 -D DATA_PINS=38",
+      "-D BTNPIN=0 -D RLYPIN=16 -D IRPIN=17 -D AUDIOPIN=-1",
+      "-D SR_DMTYPE=1 -D I2S_SDPIN=13 -D I2S_CKPIN=14 -D I2S_WSPIN=15 -D MCLK_PIN=4"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "16MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "16777216"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32S3_wroom2_32MB",
+   [
+    [
+     "extends",
+     [
+      "env:esp32S3_wroom2"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_WROOM-2_32MB\\\"",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D ARDUINO_USB_CDC_ON_BOOT=0",
+      "-DBOARD_HAS_PSRAM",
+      "-D LEDPIN=38 -D DATA_PINS=38",
+      "-D BTNPIN=0 -D RLYPIN=16 -D IRPIN=17 -D AUDIOPIN=-1",
+      "-D SR_DMTYPE=1 -D I2S_SDPIN=13 -D I2S_CKPIN=14 -D I2S_WSPIN=15 -D MCLK_PIN=4"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_32MB.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "32MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "33554432"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "board",
+     "esp32s3camlcd"
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "opi_opi"
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3_4M_qspi",
+   [
+    [
+     "board",
+     "lolin_s3_mini"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_4M_qspi\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3_4M_none",
+   [
+    [
+     "extends",
+     [
+      "esp32s3"
+     ]
+    ],
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     [
+      "-D BOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S3_4M_none\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:lolin_s2_mini",
+   [
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "board",
+     "lolin_s2_mini"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S2",
+      "-DCONFIG_IDF_TARGET_ESP32S2=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_USB_DFU_ON_BOOT=0",
+      "-DCO",
+      "-DARDUINO_USB_MODE=0",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32-S2\\\"",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0",
+      "-DARDUINO_USB_DFU_ON_BOOT=0",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D DATA_PINS=16",
+      "-D HW_PIN_SCL=35",
+      "-D HW_PIN_SDA=33",
+      "-D HW_PIN_CLOCKSPI=7",
+      "-D HW_PIN_DATASPI=11",
+      "-D HW_PIN_MISOSPI=9"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:usermods",
+   [
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT -D WLED_RELEASE_NAME=\\\"ESP32_USERMODS\\\"",
+      "-DTOUCH_CS=9"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "custom_usermods",
+     "*"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "upload_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "hub75",
+   [
+    [
+     "build_flags",
+     "\n-D WLED_ENABLE_HUB75MATRIX -D NO_GFX\n-D NO_CIE1931\n-D WLED_DEBUG_BUS\n-D LED_TYPES=TYPE_HUB75MATRIX_HS"
+    ],
+    [
+     "i2s_disable_flags",
+     "-D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1"
+    ],
+    [
+     "lib_deps",
+     "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+    ],
+    [
+     "s3_build_flags",
+     "\n-DARDUINO_USB_CDC_ON_BOOT=1\n-DBOARD_HAS_PSRAM\n-DLOLIN_WIFI_FIX\n-D WLED_WATCHDOG_TIMEOUT=0\n-D S3_LCD_DIV_NUM=20"
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev_hub75",
+   [
+    [
+     "extends",
+     [
+      "env:esp32dev"
+     ]
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS -D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1",
+      "-DARDUINO_USB_CDC_ON_BOOT=0",
+      "-D WLED_RELEASE_NAME=\\\"ESP32_HUB75\\\""
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32dev_hub75_forum_pinout",
+   [
+    [
+     "extends",
+     [
+      "env:esp32dev_hub75"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS -D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1",
+      "-DARDUINO_USB_CDC_ON_BOOT=0",
+      "-D WLED_RELEASE_NAME=\\\"ESP32_HUB75_forum_pinout\\\"",
+      "-D ESP32_FORUM_PINOUT"
+     ]
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board",
+     "esp32dev"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_1MB_FS.csv"
+    ],
+    [
+     "board_build.flash_mode",
+     "dio"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_4MB_qspi_hub75",
+   [
+    [
+     "extends",
+     [
+      "env:esp32s3dev_8MB_qspi"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_4MB_700k_FS.csv"
+    ],
+    [
+     "build_unflags",
+     [
+      "-DBOARD_HAS_PSRAM"
+     ]
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D S3_LCD_DIV_NUM=20 -D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1",
+      "-D WLED_RELEASE_NAME=\\\"ESP32-S3_HD-WF2\\\"",
+      "-D HD_WF2_PINOUT"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_qspi"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "board",
+     "esp32-s3-devkitc-1"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:adafruit_matrixportal_esp32s3",
+   [
+    [
+     "extends",
+     [
+      "env:esp32s3dev_8MB_qspi"
+     ]
+    ],
+    [
+     "board",
+     "adafruit_matrixportal_esp32s3_wled"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D S3_LCD_DIV_NUM=20 -D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1",
+      "-D WLED_RELEASE_NAME=\\\"ESP32-S3_Adafruit_Matrixportal\\\"",
+      "-D ARDUINO_ADAFRUIT_MATRIXPORTAL_ESP32S3"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_qspi"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_8MB.csv"
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:waveshare_esp32s3_32MB_hub75",
+   [
+    [
+     "extends",
+     [
+      "env:esp32S3_wroom2_32MB"
+     ]
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "build_unflags",
+     [
+      "-D WLED_RELEASE_NAME=\\\"ESP32-S3_WROOM-2_32MB\\\""
+     ]
+    ],
+    [
+     "custom_usermods",
+     "\nInternal_Temperature\naudioreactive = https://github.com/MoonModules/WLED-AudioReactive-Usermod#171c0bbc2bc47e2c11ae203dd00beed82865df2b"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D S3_LCD_DIV_NUM=20",
+      "-D WLED_RELEASE_NAME=\\\"ESP32-S3_Waveshare_HUB75\\\"",
+      "-D WAVESHARE_S3_PINOUT",
+      "-D BTNPIN=0",
+      "-D I2CSDAPIN=47 -D I2CSCLPIN=48",
+      "-D SR_DMTYPE=9 -D I2S_SDPIN=39 -D I2S_CKPIN=43 -D I2S_WSPIN=38 -D MCLK_PIN=12",
+      "-D UM_SD_SELECT=14 -D UM_SD_CLOCK=1 -D UM_SD_POCI=17 -D UM_SD_PICO=44",
+      "-D WLED_USE_SD_SPI",
+      "-D SD_PRINT_HOME_DIR"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_32MB.csv"
+    ],
+    [
+     "board_upload.flash_size",
+     "32MB"
+    ],
+    [
+     "board_upload.maximum_size",
+     "33554432"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "board",
+     "esp32s3camlcd"
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "opi_opi"
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "board_build.flash_mode",
+     "dout"
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ],
+  [
+   "env:esp32s3dev_16MB_opi_hub75",
+   [
+    [
+     "extends",
+     [
+      "env:esp32s3dev_8MB_opi"
+     ]
+    ],
+    [
+     "board",
+     "lilygo-t7-s3"
+    ],
+    [
+     "board_build.partitions",
+     "tools/WLED_ESP32_16MB_9MB_FS.csv"
+    ],
+    [
+     "build_flags",
+     [
+      "-DMQTT_MAX_PACKET_SIZE=1024",
+      "-DSECURE_CLIENT=SECURE_CLIENT_BEARSSL",
+      "-DBEARSSL_SSL_BASIC",
+      "-D CORE_DEBUG_LEVEL=0",
+      "-D NDEBUG",
+      "-Wno-attributes",
+      "-D _IR_ENABLE_DEFAULT_=false",
+      "-D DECODE_HASH=true",
+      "-D DECODE_NEC=true",
+      "-D DECODE_SONY=true",
+      "-D DECODE_SAMSUNG=true",
+      "-D DECODE_LG=true",
+      "-DWLED_USE_MY_CONFIG",
+      "-D WLED_PS_DONT_REPLACE_FX -g",
+      "-DESP32",
+      "-DARDUINO_ARCH_ESP32",
+      "-DARDUINO_ARCH_ESP32S3",
+      "-DCONFIG_IDF_TARGET_ESP32S3=1",
+      "-DARDUINO_USB_MSC_ON_BOOT=0 -DARDUINO_DFU_ON_BOOT=0",
+      "-DCO",
+      "-g",
+      "-Wshadow=compatible-local",
+      "-DARDUINO_ARCH_ESP32 -DESP32",
+      "-D CONFIG_ASYNC_TCP_USE_WDT=0",
+      "-D CONFIG_ASYNC_TCP_STACK_SIZE=8192",
+      "-D WLED_ENABLE_GIF",
+      "-D WLED_ENABLE_DMX_INPUT",
+      "-D WLED_ENABLE_HUB75MATRIX -D NO_GFX",
+      "-D NO_CIE1931",
+      "-D WLED_DEBUG_BUS",
+      "-D LED_TYPES=TYPE_HUB75MATRIX_HS",
+      "-DARDUINO_USB_CDC_ON_BOOT=1",
+      "-DBOARD_HAS_PSRAM",
+      "-DLOLIN_WIFI_FIX",
+      "-D WLED_WATCHDOG_TIMEOUT=0",
+      "-D S3_LCD_DIV_NUM=20",
+      "-D WLED_RELEASE_NAME=\\\"ESP32-S3_16MB_opi_HUB75\\\"",
+      "-D MOONHUB_S3_PINOUT",
+      "-D LEDPIN=14 -D BTNPIN=0 -D RLYPIN=15 -D IRPIN=-1 -D AUDIOPIN=-1",
+      "-D SR_DMTYPE=1 -D I2S_SDPIN=10 -D I2S_CKPIN=11 -D I2S_WSPIN=12 -D MCLK_PIN=-1"
+     ]
+    ],
+    [
+     "lib_deps",
+     [
+      "esp32async/AsyncTCP @ 3.4.7",
+      "bitbank2/AnimatedGIF@^1.4.7",
+      "https://github.com/Aircoookie/GifDecoder.git#bc3af189b6b1e06946569f6b4287f0b79a860f8e",
+      "https://github.com/someweisguy/esp_dmx.git#47db25d8c515e76fabcf5fc5ab0b786f98eeade0",
+      "IRremoteESP8266 @ 2.8.2",
+      "https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc",
+      "https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2",
+      "marvinroger/AsyncMqttClient @ 0.9.0",
+      "https://github.com/blazoncek/QuickESPNow.git#optional-debug",
+      "https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7"
+     ]
+    ],
+    [
+     "board_build.arduino.memory_type",
+     "qio_opi"
+    ],
+    [
+     "platform",
+     "https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip"
+    ],
+    [
+     "platform_packages",
+     []
+    ],
+    [
+     "upload_speed",
+     921600
+    ],
+    [
+     "custom_usermods",
+     "audioreactive"
+    ],
+    [
+     "build_unflags",
+     []
+    ],
+    [
+     "board_build.f_flash",
+     "80000000L"
+    ],
+    [
+     "board_build.flash_mode",
+     "qio"
+    ],
+    [
+     "monitor_filters",
+     [
+      "esp32_exception_decoder"
+     ]
+    ],
+    [
+     "framework",
+     [
+      "arduino"
+     ]
+    ],
+    [
+     "monitor_speed",
+     115200
+    ],
+    [
+     "lib_compat_mode",
+     "strict"
+    ],
+    [
+     "extra_scripts",
+     [
+      "pre:pio-scripts/set_metadata.py",
+      "post:pio-scripts/output_bins.py",
+      "post:pio-scripts/strip-floats.py",
+      "post:pio-scripts/dynarray.py",
+      "pre:pio-scripts/user_config_copy.py",
+      "pre:pio-scripts/load_usermods.py",
+      "pre:pio-scripts/build_ui.py",
+      "post:pio-scripts/validate_modules.py"
+     ]
+    ]
+   ]
+  ]
+ ]
+}

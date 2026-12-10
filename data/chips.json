@@ -1,0 +1,14 @@
+{
+  "source": "Espressif datasheets (GPIO summary): ESP32 v4.x, ESP32-S2 v1.x, ESP32-S3 v1.x, ESP32-C3 v1.x, ESP8266EX v7.x",
+  "chips": {
+    "esp32": { "label": "ESP32", "gpio": "0-19,21-23,25-27,32-39", "flash": "6-11", "inputOnly": "34-39" },
+    "esp32s2": { "label": "ESP32-S2", "gpio": "0-21,26-46", "flash": "26-32", "inputOnly": "46" },
+    "esp32s3": { "label": "ESP32-S3", "gpio": "0-21,26-48", "flash": "26-32" },
+    "esp32c3": { "label": "ESP32-C3", "gpio": "0-21", "flash": "12-17" },
+    "esp32c5": { "label": "ESP32-C5" },
+    "esp32c6": { "label": "ESP32-C6" },
+    "esp32h2": { "label": "ESP32-H2" },
+    "esp32p4": { "label": "ESP32-P4" },
+    "esp8266": { "label": "ESP8266", "gpio": "0-16", "flash": "6-11" }
+  }
+}

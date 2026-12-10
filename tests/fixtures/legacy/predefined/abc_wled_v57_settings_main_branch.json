@@ -1,0 +1,97 @@
+{
+  "source_id": "0",
+  "branch": {
+    "bname": "main",
+    "type": "branch"
+  },
+  "details": [
+    {
+      "id": 200,
+      "name": "Redefine flash mode type",
+      "stringval": "qio"
+    },
+    {
+      "id": 400,
+      "name": "Redefine flash size",
+      "stringval": "8MB"
+    },
+    {
+      "id": 700,
+      "name": "Redefine PSRAM type",
+      "stringval": "qspi"
+    },
+    {
+      "id": 900,
+      "name": "Redefine memory partitions (ESP32-xx only, WLED >= 0.15.x & MoonMod)",
+      "stringval": "${esp32.large_partitions}"
+    }
+  ],
+  "enviroment": "esp32_eth",
+  "hacks": [],
+  "reponame": "WLED",
+  "settings": [
+    {
+      "id": 400,
+      "name": "Disable ESP-NOW Interface"
+    },
+    {
+      "id": 2900,
+      "name": "Set default LED pin GPIO number(s) (one or more numbers separated by commas) ",
+      "stringval": "32"
+    },
+    {
+      "id": 3000,
+      "name": "Set default button pin GPIO number: ",
+      "numval": "-1"
+    },
+    {
+      "id": 3100,
+      "name": "Set default relay pin GPIO number: ",
+      "numval": "4"
+    },
+    {
+      "id": 3400,
+      "name": "Set default audio pin GPIO number: ",
+      "numval": "-1"
+    },
+    {
+      "id": 3500,
+      "name": "Define microfone type:",
+      "stringval": "1"
+    },
+    {
+      "id": 5700,
+      "name": "Define Ethernet board/adapter type:",
+      "stringval": "9"
+    },
+    {
+      "id": 5800,
+      "name": "Audio Reactive Usermod: enable"
+    },
+    {
+      "id": 5900,
+      "name": "Audio Reactive Usermod: disable dynamic limiter"
+    },
+    {
+      "id": 6000,
+      "name": "Audio Reactive Usermod: define I2S SD pin",
+      "numval": "35"
+    },
+    {
+      "id": 6100,
+      "name": "Audio Reactive Usermod: define I2S WS pin",
+      "numval": "15"
+    },
+    {
+      "id": 6200,
+      "name": "Audio Reactive Usermod: define I2S SCK pin",
+      "numval": "14"
+    },
+    {
+      "id": 5610,
+      "name": "Define PSRAM enable settings (BOARD_HAS_PSRAM, moonmod also: WLED_USE_PSRAM, WLED_USE_PSRAM_JSON, ALL_JSON_TO_PSRAM)"
+    }
+  ],
+  "usermods": [],
+  "username": "wled"
+}

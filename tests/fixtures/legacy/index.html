@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="&copy; 2023 Wladislaw Waag" />
+  <title>WLED Online compiler</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="index.css">
+  <style>
+    #spinnerOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1050;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<div id="spinnerOverlay">
+  <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+    <span class="visually-hidden" id="L58">Lade... Bitte warten...</span>
+  </div>
+</div>
+<div class="container">
+<h3 style="font-weight: bold;"><span style="color:red">W</span><span style="color:orange">L</span><span style="color:darkblue">E</span><span style="color:lightpink">D</span><span style="color:mediumblue"> o</span><span style="color:brown">n</span><span style="color:hotpink">l</span><span style="color:lightcoral">i</span><span style="color:red">n</span><span style="color:seagreen">e</span><span style="color:crimson"> c</span><span style="color:darkgreen">o</span><span style="color:darkmagemnta">m</span><span style="color:darkblue">p</span><span style="color:red">i</span><span style="color:darksalmon">l</span><span style="color:lightpink">e</span><span style="color:red">r</span></h3>
+	<div class="form-floating mb-1">
+	  <select id="lang" onchange="LangChangedByUser();" class="form-select" aria-label="" style="min-width: 200px; width:auto;">
+			<option value="0">Deutsch</option>
+			<option value="1">English</option>
+	  </select>
+	  <label for="lang">Language/Sprache:</label>
+	</div>
+	<div class="form-floating mb-1">
+		<h4 id="L07">Kompiliere Dir eigene WLED Software online mit nur wenigen Klicks!</h4>
+		<p><span id="L25">(alter compile helper hier: </span><a href="./index1.html">old compile helper</a>)</p>
+	</div>
+	<div id="PrivateModeMSG" class="form-floating mb-1 p-1 border border-success border-2 rounded" style="background-color:white;display: none;">
+		<b><p id="L45" class="m-0 p-0">Privater Modus: Ihre Daten werden durch Kompilieren auf privaten Servern geschützt.</p></b>
+		<div id="PrivateModeMSG_validating" style="display: none;"> 
+			<span id="L41" class="text-warning">Ihre Abonnement-Daten (Login, Passwort) werden geprüft ... </span>
+			<div class="spinner-border spinner-border-sm text-warning" role="status" id="validate_spinner"></div>
+		</div>
+		<div id="PrivateModeMSG_expired" style="display: none;"> 
+			<span id="L42" class="text-danger">Achtung: Ihr Abonnement ist <b>abgelaufen</b>! Bitte bestellen Sie hier ein neues.</span>
+		</div>
+		<div id="PrivateModeMSG_error" style="display: none;"> 
+			<span id="L43"  class="text-danger">Achtung: Ihr Abonnement ist <b>nicht korrekt</b>! Bitte bestellen Sie hier eine neues oder wenden Sie sich an support via Email info@myhome-control.de</span>
+		</div>
+		<div id="PrivateModeMSG_valid" style="display: none;"> 
+			<span id="L44"  class="text-success">Ihr Abonnement ist erfolgreich geprüft und ist <b>gültig</b>!</span>
+		</div>
+		<div id="PrivateModeMSG_servererror" style="display: none;"> 
+			<span id="L47"  class="text-danger">Ein <b>Fehler</b> des Servers! Bitte versuchen Sie es etwas später erneut. Bei erneuten Fehlern wenden Sie sich an support via Email <a href="mailto:info@myhome-control.de">info@myhome-control.de</a></span>
+		</div>
+
+	</div>
+	<div id="AttentionMSG" class="form-floating mb-1 p-1 border border-danger border-2 rounded" style="background-color:white">
+		<span id="L35" style="color:red">Achtung: Bitte geben Sie bei der Konfiguration der WLED SW keine personenbezogenen Daten (Name etc.) und keine geheimen Informationen (Passwörter etc.) ein! Das kompilieren erfolgt auf öffentlich zugänglichen Servern, so dass jeder die von Ihnen eingegebenen Informationen einsehen kann! Gegen eine kleine Gebühr können wir auch in einem geschützen Bereich kompilieren. Kaufen Sie dazu ein <a href="https://myhome-control.de" target="_blank">Ticket in unserem Shop</a>.</span>
+	</div>
+	<div class="d-inline-flex align-items-center gap-2">
+		<button type="button" class="btn btn-primary" onclick="ClickSaveConfig()" style="margin: 3px"><span span id="L52">Konfiguration speichern (Datei)</span></button>
+		<button type="button" class="btn btn-primary" onclick="ClickLoadConfig()" style="margin: 3px"><span span id="L53">Konfiguration laden (Datei)</span></button>
+		<select id="selectPredefined" class="form-select btn-select btn-select-primary w-auto" autocomplete="off" onChange="ClickLoadPredefined();">
+			<option value=''>.. or load predefined settings for:</option>
+			<option value='./predefined/abc_wled_v43_settings_release_16.0.1.json'> ABC! WLED V43 Controller (release 16.0.1)</option>
+			<option value='./predefined/abc_wled_v43_settings_main_branch.json'> ABC! WLED V43 Controller (main branch)</option>
+			<option value='./predefined/abc_wled_v57_settings_release_16.0.1.json'> ABC! WLED V57 Controller (release 16.0.1)</option>
+			<option value='./predefined/abc_wled_v57_settings_main_branch.json'> ABC! WLED V57 Controller (main branch)</option>
+			<option value='./predefined/abc_wled_v73_settings_release_16.0.1.json'> ABC! WLED V73 Controller (release 16.0.1)</option>
+			<option value='./predefined/abc_wled_v73_settings_main_branch.json'> ABC! WLED V73 Controller (main branch)</option>
+		</select>
+	</div>
+	<div class="accordion accordion-flush" id="MainAccordion">
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails1">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1" aria-expanded="true" aria-controls="collapseOne1">
+		<span id="L30" style="color:blue;text-decoration: underline;">Schritt 1: WLED Software / Release / Controller-Typ auswählen</span>
+	  </button>
+	</h2>
+	<div id="collapseOne1" class="accordion-collapse collapse" aria-labelledby="headingMainDetails1" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div class="row row-cols-auto">
+		<div class="col mb-1">
+		  <div class="form-floating">
+			<select id="select-sources" onchange="SourceChanged();" class="form-select" aria-label="" style="min-width: 20em; width:auto;"></select>
+			<label for="select-sources"><span id="L01">Quelle der WLED SW auswählen (Abzweigung):</span></label>
+		  </div>
+		</div>
+		<div class="col mb-1">
+		  <div class="form-floating">
+			<select id="select-branches" onchange="BranchChanged();" class="form-select" aria-label="" style="min-width: 20em; width:auto;"></select>
+			<label for="select-branches"><span id="L02">Branch / Release auswählen</span></label>
+		  </div>
+		</div>
+		<div class="col mb-1">
+		  <div class="form-floating">
+			<select id="select-enviroments" onchange="EnvChanged();" class="form-select" aria-label="" style="min-width: 20em; width:auto;" ></select>
+			<label for="select-enviroments"><span id="L03">Mikrocontroller Typ auswählen:</span></label>
+		  </div>
+		</div>
+	</div>
+	<div class="row row-cols-auto" id="UserInputRow">
+		<div class="col mb-1">
+		  <div class="form-floating">
+			<input id="input-username" onchange="UserRepoChanged();" class="form-control" aria-label="" style="min-width: 20em; width:auto;"></select>
+			<label for="input-username"><span id="L26">Your GitHub user name:</span></label>
+		  </div>
+		</div>
+		<div class="col mb-1">
+		  <div class="form-floating">
+			<input id="input-reponame" onchange="UserRepoChanged();" class="form-control" aria-label="" style="min-width: 20em; width:auto;"></select>
+			<label for="input-reponame"><span id="L27">Your GitHub repository:</span></label>
+		  </div>
+		</div>
+	</div>
+	
+	<div class="accordion accordion-flush border border-secondary" id="SecAcc"><div class="accordion-item">
+	
+	<h2 class="accordion-header" id="headingSecDetails1">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSec1" aria-expanded="true" aria-controls="collapseSec1">
+		<span id="L39" style="color:blue;text-decoration: underline;">Information about the selected controller type definitions:</span>
+	  </button>
+	</h2>
+	<div id="collapseSec1" class="accordion-collapse collapse" aria-labelledby="headingSecDetails1" data-bs-parent="#SecAcc">
+	<div class="accordion-body">
+	<div class="row"><div class="col">
+		<div id="PioEnvInfoText"></div>
+	</div></div>
+	</div></div>
+	</div>
+	</div>
+	
+	</div>
+	</div>
+	</div>
+	
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails1a">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1a" aria-expanded="true" aria-controls="collapseOne1a">
+		<span id="L30a" style="color:blue;text-decoration: underline;"> Schritt 1a (optional, für Fortgeschrittene): ändere Compiler/Builder Details</span>
+	  </button>
+	</h2>
+	<div id="collapseOne1a" class="accordion-collapse collapse" aria-labelledby="headingMainDetails1a" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div id="div-details">
+		
+	</div>
+	</div>
+	</div>
+	</div>
+	
+	
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails1b">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1b" aria-expanded="true" aria-controls="collapseOne1b">
+		<span id="L30b" style="color:blue;text-decoration: underline;"> Schritt 1b (optional, für Fortgeschrittene): verwende spezielle hacks/tweaks</span>
+	  </button>
+	</h2>
+	<div id="collapseOne1b" class="accordion-collapse collapse" aria-labelledby="headingMainDetails1b" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<p><span id="L40" style="color:red">Achtung: diese Hacks/Tweaks funktionieren evtl. nicht immer bzw. ggf. nur unter bestimmten Bedienungen.</p>
+	<div id="div-hacks">
+		
+	</div>
+	</div>
+	</div>
+	</div>
+	
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails2">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne2" aria-expanded="true" aria-controls="collapseOne2">
+		<span id="L31" style="color:blue;text-decoration: underline;"> Schritt 2: Optionen wählen</span>
+	  </button>
+	</h2>
+	<div id="collapseOne2" class="accordion-collapse collapse" aria-labelledby="headingMainDetails2" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div id="div-options">
+		
+	</div>
+	</div>
+	</div>
+	</div>
+	
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails3">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne3" aria-expanded="true" aria-controls="collapseOne3">
+		<span id="L32" style="color:blue;text-decoration: underline;"> Schritt 3: UserMods auswählen</span>
+	  </button>
+	</h2>
+	<div id="collapseOne3" class="accordion-collapse collapse" aria-labelledby="headingMainDetails3" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div style="color:red;" id="L51">Attention:</div><br>
+	<div id="div-usermods">
+		
+	</div>
+	</div>
+	</div>
+	</div>
+	
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails4">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne4" aria-expanded="true" aria-controls="collapseOne4">
+		<span id="L06" style="color:blue;text-decoration: underline;"> Schritt 4: Prüfe generierte Konfiguration (ignoriere, wenn Du nicht weiss was das ist)</span>
+	  </button>
+	</h2>
+	<div id="collapseOne4" class="accordion-collapse collapse" aria-labelledby="headingMainDetails4" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div class="input-group">
+	  <span class="input-group-text"></span>
+	  <textarea class="form-control" rows="5" id="env-text"></textarea>
+	</div>
+	</div>
+	</div>
+	</div>
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails5">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne5" aria-expanded="true" aria-controls="collapseOne5">
+		<span id="L33" style="color:blue;text-decoration: underline;"> Schritt 5: Kompilieren starten und nach Abschluss SW herunterladen</span>
+	  </button>
+	</h2>
+	<div id="collapseOne5" class="accordion-collapse collapse" aria-labelledby="headingMainDetails5" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div class="container m-0 p-2">
+	<button type="button" class="btn btn-primary" onclick="ClickBuildOnline()"><span span id="L22">Kompilieren starten</span><span span id="L46">Kompilieren auf einem privaten Server starten</span></button>
+	<a id="downloadLinkYAML" href="" download="wled_compile.yaml" style="display: none;"></a>
+	
+	<div class="container m-0 p-2">
+	<div class="row row-cols-auto">
+	  <div class="col mb-1">
+		<h5><span id="L34">Ergebnisse</span></h5>
+	  </div>
+	  <div class="col mb-1">
+		<div class="spinner-border text-primary" role="status" id="spinner"></div>
+	  </div>
+	</div>
+	<p id="result_line1"></p>
+	<p id="result_line2"></p>
+	<p id="result_line3"></p>
+	<div><small id="L36">Diese Software ist open source und wird kostenfrei zur Verfügung gestellt. Es werden keine bestimmten Eigenschaften der Software zugesichert. Der Inhaber dieser Webseite haftet nur für Vorsatz und grobe Fahrlässigkeit. Gewährleistungspflichten treffen ihn nur, wenn er Mängel der Software arglistig verschwiegen hat.</small></div>
+    <div><small id="L37">Bitte beachten Sie die Software Lizenzen: <a href="https://wled-install.github.io/WLED_Software_Lizenzen.pdf">WLED licenses</a></small></div>
+	</div>
+	
+    </div>
+	</div>
+	</div>
+	</div>
+	
+
+	<div class="accordion-item">
+	<h2 class="accordion-header" id="headingMainDetails6">
+	  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne6" aria-expanded="true" aria-controls="collapseOne6">
+		<span id="L38" style="color:blue;text-decoration: underline;">Schritt 6: Kompilierte SW direkt über USB installieren (optional)</span>
+	  </button>
+	</h2>
+	<div id="collapseOne6" class="accordion-collapse collapse" aria-labelledby="headingMainDetails6" data-bs-parent="#MainAccordion">
+	<div class="accordion-body">
+	<div class="container m-0 p-2">
+	<div id="InstallNoteContainer">	
+	</div>
+	<div id="InstallContainer">
+	<h5 id="L23x">Vorgehensweise:</h5>
+      <ol>
+          <li><span id="L01x">Schliessen Sie Ihr ESP8266 / ESP32 / ESP32-xy Board an USB an.</span></li>
+          <div></div>
+          <li><span id="L03x">Klicken Sie auf "Installieren" und wählen dann den korrekten COM-Port aus. </span><u><a onclick="NoComPortHelp()" class="btn btn-secondary btn-sm"><span id="L04x">Kein Board wurde gefunden?</span></a></u></li>
+          <div id="comporthelp"></div>
+          <li><span id="L05x">Klicken Sie auf "Install WLED". Die Installation beginnt. Sollte nach einiger Zeit die Installation beim "Wrapping Up" stehen bleiben, können es es unterbrechen. Die SW ist dann trotzdem i.O. installiert.</span></li>
+      	  <li><span id="L27x">Wichtige Hinweise zu neuen Controller-Typen: </span><u><a onclick="NewTypesHelp()" class="btn btn-secondary btn-sm"><span>ESP32-C3, ESP32-S2, ESP32-S3, ESP32-C6 etc.</span></a></u></li>
+          <div id="newtypeshelp"></div>
+	  <li><span id="L28x">ESP32-S2: aktuell nicht möglich. </span></li>
+          <div id="newtypeshelp"></div>
+      </ol>
+	   <div id="ButtonContainer">
+		<div class="container inst-button">
+          <esp-web-install-button id="install_btn" manifest="manifest_file.json" >
+            <button class="btn btn-primary" slot="activate" id="InstallButton"><span id="L09x">Installieren</span></button>
+          </esp-web-install-button>
+		</div>
+	   </div>
+	</div>
+    </div>
+	</div>
+	</div>
+	</div>
+
+	
+	</div>
+	
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+  </symbol>
+</svg>
+
+<div class="modal fade" id="WarnPublicData" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="WarnPublicDataLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header alert alert-danger">
+		<svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+        <h5 class="modal-title" id="WarnPublicDataLabel">Achtung: Sicherheit Ihrer Daten!</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="L50"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal" id="L48">Abbrechen</button>
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="L49" onClick="StartBuildOnline(false);">Ignorieren und kompilieren starten</button>
+      </div>
+    </div>
+  </div>
+</div>
+	
+<div class="modal fade" id="ChooseLoadEnv" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="L54" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header alert alert-info">
+        <h5 class="modal-title" id="L54">Bitte wählen:</h5>
+      </div>
+      <div class="modal-body" id="L55">[env:custom_build] basierend auf Daten neu regenerieren (empfohlen) oder aus der Datei laden (empfohlen, wenn Sie diese vorher manuell angepasst haben)?</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="L56" onClick="ChooseLoadEnvResult(true);">Regenerieren</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="L57" onClick="ChooseLoadEnvResult(false);">Aus der Datei laden</button>
+      </div>
+    </div>
+  </div>
+</div>
+	
+<hr>
+    <div class="container">
+	   <div class="row">
+		<div class="col-md">
+				<h5 id="L14">Nützliche Informationen:</h5>
+				<ul>
+				  <li><span id="L14a">Offizielle WLED Wiki (Englisch):</span> <a href="https://kno.wled.ge">https://kno.wled.ge</a></li>
+				  <li><span id="L14f">WLED FAQ: <a href="https://wled-faq.github.io">https://wled-faq.github.io</a></span></li>
+				  <li><span id="L14c">Professionelle WLED Controller: <a href="https://shop.myhome-control.de">MyHome-Control Shop</a></span></li>
+				  <li><span id="L14d">WEB-basierter WLED software Installer:</span> <a href="https://wled-install.github.io">WLED-INSTALL</a></li>
+				  <li><span id="L14e">WLED power calculator: </span><a href="https://wled-calculator.github.io">https://wled-calculator.github.io</a></li>
+				  <li><span>WLED Wiring Designer: </span><a href="https://wled-wiring.github.io">https://wled-wiring.github.io</a></li>
+				</ul>
+		</div>
+	   <div class="col-md">
+			<div id="carousel1_title"><span style="color: blue;"><b>Would you like to become a distributor of our products?</b> <a href="mailto:info@myhome-control.de">Contact us!</a></span></div>
+			<div id="carousel1" class="carousel carousel-dark slide img-fluid" data-bs-ride="carousel" data-bs-interval="10000">
+			  <div class="carousel-indicators">
+				<button type="button" data-bs-target="#carousel1" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+				<button type="button" data-bs-target="#carousel1" data-bs-slide-to="1" aria-label="Slide 2"></button>
+				<button type="button" data-bs-target="#carousel1" data-bs-slide-to="2" aria-label="Slide 3"></button>
+				<button type="button" data-bs-target="#carousel1" data-bs-slide-to="3" aria-label="Slide 4"></button>
+				<button type="button" data-bs-target="#carousel1" data-bs-slide-to="4" aria-label="Slide 5"></button>
+			  </div>
+			  <div class="carousel-inner">
+				<div class="carousel-item active">
+				 <a target="_blank" href="https://shop.myhome-control.de">
+				  <img src="pictures/werbung1.jpg" class="d-block w-100" alt="WLED Controller Board V43">
+				 </a> 
+				</div>
+				<div class="carousel-item">
+				  <a target="_blank" href="https://shop.myhome-control.de">
+				  <img src="pictures/werbung2.jpg" class="d-block w-100" alt="WLED Controller Board mini V73">
+				 </a> 
+				</div>
+				<div class="carousel-item">
+				  <a target="_blank" href="https://shop.myhome-control.de">
+				  <img src="pictures/werbung3.jpg" class="d-block w-100" alt="WLED LineIn-to-I2S Adapter">
+				 </a> 
+				</div>
+				<div class="carousel-item">
+				  <a target="_blank" href="https://shop.myhome-control.de">
+				  <img src="pictures/werbung4.jpg" class="d-block w-100" alt="WLED Ethernet Adapter for WLED Controller V43">
+				 </a> 
+				</div>
+				<div class="carousel-item">
+				  <a target="_blank" href="https://shop.myhome-control.de">
+				  <img src="pictures/werbung5.jpg" class="d-block w-100" alt="WLED RS485/DMX adapter">
+				 </a> 
+				</div>
+			  </div>
+			  <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Previous</span>
+			  </button>
+			  <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Next</span>
+			  </button>
+			</div>
+	   
+	   </div>
+	  </div>
+    </div>
+	  
+<div class="container">
+   <div class="accordion accordion-flush bottompart" id="accordionBottom">
+		<div class="accordion-item">
+			<h4 class="accordion-header" id="headingImprint">
+			  <button class="accordion-button collapsed bottompart" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImprint" aria-expanded="true" aria-controls="collapseOne">
+				<span id="L18" style="color:blue;text-decoration: underline;">Impressum</span>
+			  </button>
+			</h4>
+			<div id="collapseImprint" class="accordion-collapse collapse bottompart" aria-labelledby="headingImprint" data-bs-parent="#accordionBottom">
+			  <div class="accordion-body bottompart">
+				<small><span id="L19"><br><h3>Impressum</h3>Verantwortlicher: Wladislaw Waag<br>Adresse: Wasserburger Landstr. 29, 81825 München, Deutschland<br>Kontakt: +49 (0) 176 47 11 5206, info@myhome-control.de<br><br>Verbraucherstreitbeilegung/Universalschlichtungsstelle: Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</span></small>
+			  </div>
+			</div>
+		</div>
+		
+		<div class="accordion-item bottompart">
+			<h4 class="accordion-header bottompart" id="headingPrivacy">
+			  <button class="accordion-button collapsed bottompart" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrivacy" aria-expanded="true" aria-controls="collapseOne">
+				<span id="L20" style="color:blue;text-decoration: underline;">Datenschutzerklärung</span>
+			  </button>
+			</h4>
+			<div id="collapsePrivacy" class="accordion-collapse collapse bottompart" aria-labelledby="headingPrivacy" data-bs-parent="#accordionBottom">
+			  <div class="accordion-body bottompart">
+				<small><span id="L21"><br><h3>Datenschutzerklärung</h3> Diese Seite wird im Rahmen von 'Github Pages' gehostet und betrieben. Es ist möglich und wahrscheinlich, dass Github Ihre personenbezogenen Daten sammelt und verarbeitet. Das betrifft dann auch die Besucher der Webseite wled-compile.github.io. Wir haben aber keinerlei Einfluss darauf. Bitte lesen Sie dazu die Datenschutzerklärung von Github: <a href='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>https://docs.github.com/en/github/site-policy/github-privacy-statement</a><br><br>Außerdem sobald Sie mit Kompilieren starten, werden Ihre IP Adresse sowie alle von Ihnen eingegebenen Daten an https://myhome-control.de weitergeleitet. Das ist für die Ausführung des Auftrags zwingend notwendig. Die Datenschutzerklärung dazu finden Sie unter <a href=‘https://shop.myhome-control.de/Information/Datenschutz/‘>https://shop.myhome-control.de/Information/Datenschutz/</a><br><br>Unsere Webseite enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr und keine Haftung übernehmen. Für die Inhalte der verlinkten Seiten ist immer der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren dabei nicht erkennbar. Sollten uns Rechtsverletzungen bekannt werden, werden wir die entsprechende Verlinkung umgehend entfernen.</span></small>
+			  </div>
+			</div>
+		</div>
+	  </div>
+</div>
+</div>
+<script>
+(() => {
+    const key = "visit_counted";
+    if (localStorage.getItem(key)) {return;}
+    localStorage.setItem(key, "1");
+    fetch("https://wled-api.myhome-control.de/counter-api/counter.php", {
+        method: "GET",
+        mode: "no-cors",
+        keepalive: true
+    }).catch(() => {});
+})();
+var dataset;
+var selected_ini_lines="";
+var PrivateModeState="off";
+const TicketShopLinkEN="https://shop.myhome-control.de/en/Ticket-for-WLED-COMPILE-Web-Service-on-a-protected-server-NO-auto-renewal/SW10004";
+const TicketShopLinkDE="https://shop.myhome-control.de/Ticket-fuer-WLED-COMPILE-Web-Service-auf-einem-geschuetzten-Server-KEINE-autom.-Verlaengerung/SW10004";
+
+var jsonConfig={};
+
+function ClickSaveConfig() {
+
+	jsonConfig["hacks"]=[]
+	for(var i = 0; i < dataset.hacks.length; i++) {
+		if(document.getElementById('checkbox-setHack'+String(i)).checked) {
+			jsonConfig["hacks"].push({id: dataset.hacks[i].id});
+		}
+	}
+		
+	//console.log(jsonConfig);
+  var json_string = JSON.stringify(jsonConfig);
+  var filename = 'WLED_compile_' + new Date().toLocaleString().replace(/\./g,'_').replace(/,/g,'_').replace(/ /g,'_') + '.json';
+  var link = document.createElement('a');
+  link.style.display = 'none';
+  link.setAttribute('target', '_blank');
+  link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(json_string));
+  link.setAttribute('download', filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+branchesLoaded=false;
+
+function LoadSetString(jsonString){
+	jsonConfLoaded=JSON.parse(jsonString);
+	//console.log(jsonConfLoaded);
+	const source_index=dataset.sources.findIndex((source)=> (source.id===jsonConfLoaded.source_id) || (String(source.id)===jsonConfLoaded.source_id));
+	//console.log(source_index);
+	if(source_index===-1) {
+		document.getElementById('spinnerOverlay').style.display = 'none';
+		alert("Saved source ID can not be found. Please check the source. Try to load the rest.");
+	} else {
+		var SS = document.getElementById('select-sources');
+		SS.selectedIndex=source_index;
+		SourceChanged();
+		branchesLoaded=false;		
+	}
+	LoadSetStringAfterBranchesLoaded(jsonConfLoaded);
+}
+
+envsLoaded=false;
+
+function LoadSetStringAfterBranchesLoaded(jsonConfLoaded) {
+	if(branchesLoaded===false) {
+		setTimeout(()=>LoadSetStringAfterBranchesLoaded(jsonConfLoaded), 500);
+		return;
+	}
+	var SB = document.getElementById('select-branches');
+	//console.log(SB.options);
+	let NoBranchFound=true;
+	for(let option of SB.options) {
+		//console.log(option.attributes.value, String(option.getAttribute("type")), String(option.getAttribute("bname")));
+		if(String(option.getAttribute("type")) === jsonConfLoaded.branch.type && String(option.getAttribute("bname"))===jsonConfLoaded.branch.bname) {
+			//console.log(option.attributes.value, String(option.getAttribute("type")), String(option.getAttribute("bname")));
+			SB.value=option.getAttribute("value");
+			BranchChanged();
+			NoBranchFound=false;
+			envsLoaded=false;
+		}
+	}
+	if(NoBranchFound) alert("The SW branch/release cannot be found. Please check manually.");
+	LoadSetStringAfterEnvsLoaded(jsonConfLoaded);
+}
+
+function isNorthAmericaVisitor() {
+  // Browser language (e.g. "en-US", "fr-CA", "es-MX")
+  const language = (navigator.language || "").toUpperCase();
+
+  if (
+    language.endsWith("-US") ||
+    language.endsWith("-CA") ||
+    language.endsWith("-MX")
+  ) {
+    return true;
+  }
+
+  // Time zone (e.g. "America/New_York")
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+
+  const northAmericanTimeZones = [
+    "America/New_York",
+    "America/Detroit",
+    "America/Kentucky/Louisville",
+    "America/Kentucky/Monticello",
+    "America/Indiana/Indianapolis",
+    "America/Indiana/Vincennes",
+    "America/Indiana/Winamac",
+    "America/Indiana/Marengo",
+    "America/Indiana/Petersburg",
+    "America/Indiana/Vevay",
+    "America/Chicago",
+    "America/Indiana/Tell_City",
+    "America/Indiana/Knox",
+    "America/Menominee",
+    "America/North_Dakota/Center",
+    "America/North_Dakota/New_Salem",
+    "America/North_Dakota/Beulah",
+    "America/Denver",
+    "America/Boise",
+    "America/Phoenix",
+    "America/Los_Angeles",
+    "America/Anchorage",
+    "America/Juneau",
+    "America/Sitka",
+    "America/Metlakatla",
+    "America/Yakutat",
+    "America/Nome",
+    "America/Adak",
+    "Pacific/Honolulu",
+
+    "America/Toronto",
+    "America/Vancouver",
+    "America/Edmonton",
+    "America/Winnipeg",
+    "America/Halifax",
+    "America/St_Johns",
+    "America/Regina",
+    "America/Whitehorse",
+    "America/Iqaluit",
+    "America/Moncton",
+
+    "America/Mexico_City",
+    "America/Cancun",
+    "America/Merida",
+    "America/Monterrey",
+    "America/Matamoros",
+    "America/Chihuahua",
+    "America/Mazatlan",
+    "America/Hermosillo",
+    "America/Tijuana",
+    "America/Bahia_Banderas",
+    "America/Ojinaga"
+  ];
+
+  return northAmericanTimeZones.includes(timeZone);
+}
+
+var jsonConfLoadedGlobal="";
+
+function LoadSetStringAfterEnvsLoaded(jsonConfLoaded) {
+	jsonConfLoadedGlobal=jsonConfLoaded;
+	if(envsLoaded===false) {
+		setTimeout(()=>LoadSetStringAfterEnvsLoaded(jsonConfLoaded), 500);
+		return;
+	}
+	var SE = document.getElementById('select-enviroments');
+	for(let option of SE.options) {
+		//console.log(option.attributes.value, String(option.getAttribute("env")));
+		if(String(option.getAttribute("env")) === jsonConfLoaded.enviroment) {
+			//console.log(option.attributes.value, String(option.getAttribute("type")), String(option.getAttribute("bname")));
+			SE.value=option.getAttribute("value");
+			EnvChanged();
+			let SomethinNotFound=false;
+			// Set details etc. from jsonConfLoaded
+			if("details" in jsonConfLoaded) {
+				for(let detail of jsonConfLoaded.details) {
+					// detail.id, detail.numval, detail.stringval
+					// search for id in dataset
+					const det_index = dataset.details.findIndex(det=>det.id===detail.id);
+					if(det_index>-1) {
+						//console.log(det_index);
+						CB=document.getElementById('checkbox-setDet'+String(det_index));
+						//console.log(CB);
+						if(CB !== null) {
+							CB.checked=true;
+							if("numval" in detail) {
+								IN=document.getElementById('input-number-Det'+String(det_index));
+								if(IN !== null) {
+									IN.value=detail.numval;
+								} else {
+									SomethinNotFound=true;
+								}
+							}
+							if("stringval" in detail) {
+								IN=document.getElementById('input-string-Det'+String(det_index));
+								if(IN !== null) {
+									IN.value=detail.stringval;
+								} else {
+									SomethinNotFound=true;
+								}
+							}
+							
+						} else {
+							SomethinNotFound=true;
+						}
+					}
+				}
+			}
+			// Set hacks from jsonConfLoaded
+			if("hacks" in jsonConfLoaded) {
+				for(let hack of jsonConfLoaded.hacks) {
+					// detail.id, detail.numval, detail.stringval
+					// search for id in dataset
+					const hack_index = dataset.hacks.findIndex(det=>det.id===hack.id);
+					if(hack_index>-1) {
+						//console.log(hack_index);
+						CB=document.getElementById('checkbox-setHack'+String(hack_index));
+						//console.log(CB);
+						if(CB !== null) {
+							CB.checked=true;						
+						} else {
+							SomethinNotFound=true;
+						}
+					}
+				}
+			}
+			// set settings from jsonConfLoaded
+			if("settings" in jsonConfLoaded) {
+				for(let setting of jsonConfLoaded.settings) {
+					// setting.id, setting.numval, setting.stringval
+					// search for id in dataset
+					const set_index = dataset.settings.findIndex(set=>set.id===setting.id);
+					if(set_index>-1) {
+						//console.log(set_index);
+						CB=document.getElementById('checkbox-set'+String(set_index));
+						//console.log(CB);
+						if(CB !== null) {
+							CB.checked=true;
+							if("numval" in setting) {
+								IN=document.getElementById('input-number-'+String(set_index));
+								if(IN !== null) {
+									IN.value=setting.numval;
+								} else {
+									SomethinNotFound=true;
+								}
+							}
+							if("stringval" in setting) {
+								IN=document.getElementById('input-string-'+String(set_index));
+								if(IN !== null) {
+									IN.value=setting.stringval;
+								} else {
+									SomethinNotFound=true;
+								}
+							}
+							
+						} else {
+							SomethinNotFound=true;
+						}
+					}
+				}
+			}
+			// set usermods from jsonConfLoaded
+			if("usermods" in jsonConfLoaded) {
+				for(let usermod of jsonConfLoaded.usermods) {
+					// usermod.id, usermod.options[{id, numval, stringval}]
+					// search for id in dataset
+					const um_index = dataset.usermods.findIndex(um=>um.id===usermod.id);
+					if(um_index>-1) {
+						//console.log(um_index);
+						CB=document.getElementById('checkbox-setum'+String(um_index));
+						//console.log(CB);
+						if(CB !== null) {
+							CB.checked=true;
+							ChangeVisibilityUsermodOptions(um_index);
+							for(let option of usermod.options) {
+								if("options" in dataset.usermods[um_index]) {
+									const opt_index = dataset.usermods[um_index].options.findIndex(opt=>opt.id===option.id);
+									//console.log(dataset.usermods[um_index].options, option.id);
+									if(opt_index>-1) {
+										OPT_CB=document.getElementById('checkbox-setUMopt'+String(um_index)+"_"+String(opt_index));
+										if(OPT_CB !== null) {
+											OPT_CB.checked=true;
+											if("numval" in option) {
+												IN=document.getElementById('input-number-UMopt'+String(um_index)+"_"+String(opt_index));
+												if(IN !== null) {
+													IN.value=option.numval;
+												} else {
+													SomethinNotFound=true;
+												}
+											}
+											if("stringval" in option) {
+												IN=document.getElementById('input-string-UMopt'+String(um_index)+"_"+String(opt_index));
+												if(IN !== null) {
+													IN.value=option.stringval;
+												} else {
+													SomethinNotFound=true;
+												}
+											}
+										}
+									} else {
+										SomethinNotFound=true;
+									}
+								} else {
+									SomethinNotFound=true;
+								}
+							}
+							
+						} else {
+							SomethinNotFound=true;
+						}
+					}
+				}
+			}
+			// alert if required
+			if(SomethinNotFound) alert("Not all settings were found in current configuration. Please check everything manually.");
+		}
+	}
+	document.getElementById('spinnerOverlay').style.display = 'none';
+	if("envtextfield" in jsonConfLoaded) {
+		var myModal = new bootstrap.Modal(document.getElementById('ChooseLoadEnv'), {});
+		myModal.show();
+	} else {
+		GenerateEnvText();
+	}
+}
+
+function ChooseLoadEnvResult(regenerate) {
+	if(!regenerate) {
+		if("envtextfield" in jsonConfLoadedGlobal) {
+			document.getElementById('env-text').value = jsonConfLoadedGlobal.envtextfield;
+		}
+	} else {
+		GenerateEnvText();
+	}
+}
+
+function pickFile({ accept = '' } = {}) {
+  return new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = accept;
+    input.style.display = 'none';
+
+    let settled = false;
+
+    input.addEventListener('change', () => {
+      if (settled) return;
+      settled = true;
+      resolve(input.files.length ? input.files[0] : null);
+      cleanup();
+    });
+
+    const onFocus = () => {
+      setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        resolve(null);
+        cleanup();
+      }, 100);
+    };
+
+    function cleanup() {
+      window.removeEventListener('focus', onFocus);
+      input.remove();
+    }
+
+    window.addEventListener('focus', onFocus);
+    document.body.appendChild(input);
+    input.click();
+  });
+}
+
+async function ClickLoadPredefined() {
+  select=document.getElementById('selectPredefined');
+  if (select.selectedIndex === 0) return;
+  document.getElementById('spinnerOverlay').style.display = 'flex';
+
+  try {
+    const url = select.value;
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error(response.statusText);
+    const text = await response.text();
+    LoadSetString(text);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    document.getElementById('spinnerOverlay').style.display = 'none';
+  }
+}
+
+
+async function ClickLoadConfig() {
+  const spinner = document.getElementById('spinnerOverlay');
+  spinner.style.display = 'flex';
+  try {
+    const file = await pickFile({ accept: '.json' });
+    if (!file) {
+      return;
+    }
+    const text = await file.text();
+    LoadSetString(text);
+  } catch (err) {
+    console.error(err);
+    alert('Error file load!');
+  } finally {
+    spinner.style.display = 'none';
+  }
+}
+
+function proceed_extends(obj) {
+	retval=false;
+	for(var key of Object.keys(obj)) {
+		if (typeof obj[key] === 'object' && !Array.isArray(obj[key]) && obj[key] !== null && ("extends" in obj[key]) && (((obj[key]["extends"] in obj) && !("extends" in obj[obj[key]["extends"]])) || (("env:"+obj[key]["extends"] in obj) && !("extends" in obj["env:"+obj[key]["extends"]]) )) ) {
+			// obj[key] uses extends
+			// obj[key]["extends"] is the referenced one
+			// console.log(key+ " USES " + obj[key]["extends"]);
+			retval=true;
+			ref="";
+			if("env:"+obj[key]["extends"] in obj) {
+				ref="env:"+obj[key]["extends"];
+			} else {
+				ref=obj[key]["extends"];
+			}
+			obj[key]["extends_proceeded"]=obj[key]["extends"];
+			//obj[key]["extends_proceeded"] = obj[key]["extends_proceeded"]+" -> "+ref;
+			
+			if("extends_proceeded" in obj[ref]) obj[key]["extends_proceeded"] = obj[key]["extends_proceeded"]+" -> "+obj[ref]["extends_proceeded"];
+			
+			// for each subobject in referenced object
+			for(var key1 of Object.keys(obj[ref])) {
+				// if not exist, copy from referenced one
+				if( !(key1 in obj[key])) {
+					obj[key][key1]=obj[ref][key1];
+				}
+			}
+			delete obj[key]["extends"];
+		}
+	}
+	//console.log("ONE TURN ###############################################");
+	//console.log(obj);
+	return retval;
+}
+
+function proceed_dollar_includes(obj) {
+	retval=false;
+	for(var key of Object.keys(obj)) {
+		if (typeof obj[key] === 'object' && !Array.isArray(obj[key]) && obj[key] !== null) {
+			//
+			obj1=obj[key];
+			for(var key1 of Object.keys(obj1)) {
+				if (typeof obj1[key1] === 'string' || obj1[key1] instanceof String) {
+					regexp1=/\${[^}]*\.[^}]*}/g;
+					var match_arr = obj1[key1].match(regexp1);
+					if (match_arr!=null) {
+						for (const el of match_arr) {
+							regexp2=/\${([^}]*)\.([^}]*)}/;
+							match = el.match(regexp2);
+							// match[1], match[2]
+							if(match[1] in obj && match[2] in obj[match[1]]) {
+								retval=true;
+								//console.log("SBSTITUTE "+el+ " by "+obj[match[1]][match[2]])
+								obj[key][key1] = obj[key][key1].replace(el,obj[match[1]][match[2]]);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	//console.log(obj);
+	return retval;
+}
+
+function TestIni() {
+	//pioenvinfo=document.getElementById('PioEnvInfo');
+	//pioenvinfo.innerHTML="";
+	var value = {};
+	var regex = {
+		section: /^\s*\[\s*([^\]]*)\s*\]\s*.*$/,
+		param: /^\s*([\w\.\-\_]+)\s*=\s*(.*?)\s*$/,
+		comment: /^\s*[;#].*$/,
+		param_newline: /  (.*?)\s*$/,
+		start_with_minus: /^\s*-.*/
+	};
+	
+	if(selected_ini_lines.length>1) {
+		last="";
+		last_param="";
+		
+		var section = null;
+		lines=selected_ini_lines;
+		for(x=0;x<lines.length;x++) {
+			line=lines[x].split(';')[0]
+			if(regex.comment.test(lines[x])){
+				//other
+				//console.log(lines[x]);
+			}else if(regex.param.test(lines[x]) && !regex.start_with_minus.test(lines[x])){
+				var match = lines[x].match(regex.param);
+				if (last_param=="lib_deps" && ( match[2].trim().startsWith("symlink:") || match[2].trim().startsWith("https:") || match[2].trim().startsWith("http:") ) && regex.param_newline.test(lines[x])) {
+					
+					if(section){
+						value[section][last_param] = value[section][last_param] + " " + match[2].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+					}else{
+						value[last_param] = value[last_param] + " " +match[2].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+					}
+					
+				} else {
+					state="param";
+					if(section){
+						value[section][match[1]] = match[2].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+					}else{
+						value[match[1]] = match[2].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+					}
+					last_param=match[1].trim();
+				}
+			}else if(regex.section.test(lines[x])){
+				var match = lines[x].match(regex.section);
+				value[match[1]] = {};
+				section = match[1].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].trim();
+				last="section";
+				last_param="";
+			}else if(last_param!="" && regex.param_newline.test(lines[x])){
+				//console.log("EXT to "+last_param+": "+lines[x]);
+				
+				if(section){
+					value[section][last_param] = value[section][last_param] + " " + lines[x].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+				}else{
+					value[last_param] = value[last_param] + " " +lines[x].split(';')[0].split(' #')[0].split(/\s*#\s*-.*/)[0].replace(/\s*@\s*/,"@").trim();
+				}
+			}
+
+		}
+		while(proceed_dollar_includes(value));
+		while(proceed_extends(value));
+		//console.log(value);
+	}
+	return value;
+}
+
+function UserRepoChanged() {
+	var SS = document.getElementById('select-sources');
+	var SI=SS.selectedIndex;
+	if(SS.options[SI].getAttribute("custom")==="1") {
+		SS.options[SI].setAttribute("ghusername",document.getElementById('input-username').value);
+		SS.options[SI].setAttribute("ghreponame",document.getElementById('input-reponame').value);
+	}
+	SearchForBranchesAndReleases();
+}
+
+function SearchForBranchesAndReleases(){
+	sel=document.getElementById('select-branches');
+	while (sel.options.length > 0) {
+        sel.remove(0);
+    }
+	var opt = document.createElement('option');
+    opt.value = 0;
+    opt.innerHTML = 'Searching for branches ...';
+    sel.appendChild(opt);
+	
+	sel=document.getElementById('select-enviroments');
+	while (sel.options.length > 0) {
+        sel.remove(0);
+    }
+	var opt = document.createElement('option');
+    opt.value = 0;
+    opt.innerHTML = 'Searching for enviroments in platformio.ini ...';
+    sel.appendChild(opt);
+	
+	var SS = document.getElementById('select-sources');
+	var SI=SS.selectedIndex;
+	var mReq = new XMLHttpRequest();
+	mReq.open('GET', 'https://api.github.com/repos/'+SS.options[SI].getAttribute("ghusername")+'/'+SS.options[SI].getAttribute("ghreponame")+'/branches?per_page=100');
+	mReq.responseType = 'json';
+	mReq.onreadystatechange = function () {
+	  if (this.readyState == 4) {
+		if(mReq.status === 200) {
+			var SS = document.getElementById('select-sources');
+			var SI=SS.selectedIndex;
+			sel=document.getElementById('select-branches');
+			while (sel.options.length > 0) {
+				sel.remove(0);
+			}
+			var json=this.response;
+			for(let i = 0; i < json.length; i++) {
+				let obj = json[i];
+				var opt = document.createElement('option');
+				opt.value = i;
+				opt.setAttribute("type","branch");
+				opt.setAttribute("bname",obj.name);
+				opt.setAttribute("url",'https://github.com/' + SS.options[SI].getAttribute("ghusername") + '/' + SS.options[SI].getAttribute("ghreponame") + '/archive/refs/heads/'+obj.name+'.zip');
+				opt.setAttribute("pio_url",'https://raw.githubusercontent.com/' + SS.options[SI].getAttribute("ghusername") + '/' + SS.options[SI].getAttribute("ghreponame") + '/'+obj.name+'/platformio.ini');
+				opt.innerHTML = 'Branch: \"'+obj.name+'"';
+				if(SS.options[SI].getAttribute("recommendedbranch")===obj.name) {
+				opt.innerHTML = opt.innerHTML + ' (RECOMMENDED)';
+				
+				}
+				sel.appendChild(opt);
+			}
+			// set RECOMMENDED
+			for(i = 0; i < sel.options.length; i++) {
+			   if (sel.options[i].innerHTML.includes("(RECOMMENDED)")) {
+				   sel.value=sel.options[i].value;
+			   }
+			 }
+			
+			///////////////////////////////////
+			if(SS.options[SI].getAttribute("custom")==="0") {
+				var mReq1 = new XMLHttpRequest();
+				mReq1.open('GET', 'https://api.github.com/repos/'+SS.options[SI].getAttribute("ghusername")+'/'+SS.options[SI].getAttribute("ghreponame")+'/releases');
+				mReq1.responseType = 'json';
+				mReq1.onreadystatechange = function () {
+				  if (this.readyState == 4) {
+					if(mReq1.status === 200) {
+						var SS = document.getElementById('select-sources');
+						var SI=SS.selectedIndex;
+						sel=document.getElementById('select-branches');
+						NN=sel.length;
+						var json=this.response;
+						for(let i = 0; i < json.length; i++) {
+							let obj = json[i];
+							var opt = document.createElement('option');
+							opt.value = i+NN;
+							opt.setAttribute("type","release");
+							opt.setAttribute("bname",obj.tag_name);
+							opt.setAttribute("url",obj.zipball_url);
+							opt.setAttribute("pio_url",'https://raw.githubusercontent.com/' + SS.options[SI].getAttribute("ghusername") + '/' + SS.options[SI].getAttribute("ghreponame") + '/'+obj.tag_name+'/platformio.ini');
+							opt.innerHTML = 'Release: \"'+obj.tag_name+'"';
+							sel.appendChild(opt);
+						}
+						BranchChanged();
+					}
+				  }
+				}	
+				mReq1.send();
+			} else {
+				BranchChanged();
+			}
+			///////////////////////////////////
+			
+		}
+	  }
+	}	
+	mReq.send();
+}
+
+function SourceChanged() {
+	var SS = document.getElementById('select-sources');
+	var SI=SS.selectedIndex;
+	if(SS.options[SI].getAttribute("custom")==="0") {
+		document.getElementById('input-username').value = SS.options[SI].getAttribute("ghusername");
+		document.getElementById('input-reponame').value = SS.options[SI].getAttribute("ghreponame");
+		document.getElementById('input-username').disabled = true;
+		document.getElementById('input-reponame').disabled = true;
+	} else {
+		document.getElementById('input-username').value = "";
+		document.getElementById('input-reponame').value = "";
+		document.getElementById('input-username').disabled = false;
+		document.getElementById('input-reponame').disabled = false;
+	}
+	
+	SearchForBranchesAndReleases();
+}
+
+function BranchChanged() {
+	branchesLoaded=true;
+	var SB = document.getElementById('select-branches');
+	var SI=SB.selectedIndex;
+	
+	sel=document.getElementById('select-enviroments');
+	while (sel.options.length > 0) {
+        sel.remove(0);
+    }
+	selected_ini_lines="";			   
+	var opt = document.createElement('option');
+    opt.value = 0;
+    opt.innerHTML = 'Searching for enviroments in platformio.ini ...';
+    sel.appendChild(opt);
+
+	var mReq = new XMLHttpRequest();
+	mReq.open('GET', SB.options[SI].getAttribute("pio_url"));
+	mReq.responseType = 'plain/text';
+	mReq.onreadystatechange = function () {
+	  if (this.readyState == 4) {
+		if(mReq.status === 200) {
+			//console.log(this.response)
+			sel=document.getElementById('select-enviroments');
+			while (sel.options.length > 0) {
+				sel.remove(0);
+			}
+			splitted=this.response.replaceAll("\r\n","\n").replaceAll("\r","\n").split("\n");
+			selected_ini_lines=splitted;				   
+			var SS = document.getElementById('select-sources');
+			var SSI=SS.selectedIndex;
+			for (var i = 0; i < splitted.length; i++) {
+				if(splitted[i].replaceAll(" ","").replaceAll("\t","").startsWith("[env:")) {
+					envname1=splitted[i].replaceAll(" ","").replaceAll("\t","").replaceAll("[env:","");
+					envname=envname1.substr(0, envname1.indexOf(']'));
+					if(!(envname.toLowerCase().includes("codm") || envname.toLowerCase().includes("athom") || envname.toLowerCase().includes("travis") || envname.toLowerCase().includes("sp5") || envname.toLowerCase().includes("h803") || envname.toLowerCase().includes("heltec")  || envname.toLowerCase().includes("elekstube") || envname.toLowerCase().includes("anavi") || envname.toLowerCase().includes("my92"))) {
+						//console.log(envname);
+						var opt = document.createElement('option');
+						opt.value = i;
+						opt.innerHTML = envname;
+						if(envname===SS.options[SSI].getAttribute("recommended_esp8266")) opt.innerHTML = opt.innerHTML + " (RECOMMENDED for ESP8266)";
+						if(envname===SS.options[SSI].getAttribute("recommended_esp32")) opt.innerHTML = opt.innerHTML + " (RECOMMENDED for ESP32)";
+						opt.setAttribute("env",envname);
+						sel.appendChild(opt);
+					}
+				}
+			}
+			EnvChanged();
+		}
+	  }
+	}
+	mReq.send();
+}
+
+function GetSettingsHtml(setting, DoNotCheckSource, stri) {
+	retval="";
+	
+	var ttip="";
+		if("tooltip" in setting) {
+			ttip=setting.tooltip;
+		}
+	
+	var SS=parseInt(document.getElementById('select-sources').selectedIndex);
+	if("value_list" in setting && Object.keys(setting).length>0) {
+		retval='<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-set'+stri+'" name="option-set'+stri+'" value="something" onchange="GenerateEnvText();">  <label class="form-check-label"'+ (ttip!==""?(' data-bs-toggle="tooltip" data-bs-title="'+ttip+'"'):"")+'>'+setting.name+'</label></div></div><div class="col mb-1"><select id="input-string-'+stri+'" data-bind="value:input-string-'+stri+'" onchange="GenerateEnvText();" class="form-select" aria-label="" style="min-width: 20em; width:auto;">';
+		for(key of Object.keys(setting.value_list)) {
+			retval=retval+'<option value="'+key+'">'+key+' ('+setting.value_list[key]+')'+'</option>'
+		}		
+		retval=retval+'</select></div></div>';
+	} else {
+	
+		if(setting.type=="checkbox" && (DoNotCheckSource || setting.sources.includes(SS))) {
+			retval='<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-set'+stri+'" name="option-set'+stri+'" value="something" onchange="GenerateEnvText();">  <label class="form-check-label"'+ (ttip!==""?(' data-bs-toggle="tooltip" data-bs-title="'+ttip+'"'):"")+'>'+setting.name+'</label></div></div></div>';
+		}
+		if((setting.type=="number" || setting.type=="number_float") && (DoNotCheckSource || setting.sources.includes(SS))) {
+			retval='<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-set'+stri+'" name="option-set'+stri+'" value="something" onchange="GenerateEnvText();">  <label class="form-check-label"'+ (ttip!==""?(' data-bs-toggle="tooltip" data-bs-title="'+ttip+'"'):"")+'>'+setting.name+'</label></div></div><div class="col mb-1"><input id="input-number-'+stri+'" type="number" min="-1" data-bind="value:input-number-'+stri+'" onchange="GenerateEnvText();" class="form-control" aria-label="" style="width: 10em;"></div></div>';
+		}
+		if((setting.type=="string" || setting.type=="defparam") && (DoNotCheckSource || setting.sources.includes(SS))) {
+			retval='<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-set'+stri+'" name="option-set'+stri+'" value="something" onchange="GenerateEnvText();">  <label class="form-check-label"'+ (ttip!==""?(' data-bs-toggle="tooltip" data-bs-title="'+ttip+'"'):"")+'>'+setting.name+'</label></div></div><div class="col mb-1"><input id="input-string-'+stri+'" data-bind="value:input-string-'+stri+'" onchange="GenerateEnvText();" class="form-control" aria-label="" style="width: 30em;"></div></div>';
+		}
+	}
+	return retval;
+}
+
+function ChangeVisibilityUsermodOptions(i) {
+	options_div=document.getElementById('UMOptionsList'+String(i));
+	if(options_div) {
+		if(document.getElementById('checkbox-setum'+String(i)).checked) {
+			options_div.style.display = "inherit";
+		} else {
+			options_div.style.display = "none";
+		}
+	}
+}
+
+function EnvChanged() {
+	envsLoaded=true;
+	var SI=parseInt(document.getElementById('select-sources').selectedIndex);
+	
+	options_div=document.getElementById('div-options');
+	  options_div.innerHTML="";
+	  var SS=parseInt(document.getElementById('select-sources').selectedIndex);
+	  for(var i = 0; i < dataset.settings.length; i++) {
+		options_div.innerHTML=options_div.innerHTML+GetSettingsHtml(dataset.settings[i], false, String(i));
+      }
+	
+	options_div=document.getElementById('div-details');
+	options_div.innerHTML="";
+	for(var i = 0; i < dataset.details.length; i++) {
+		options_div.innerHTML=options_div.innerHTML+GetSettingsHtml(dataset.details[i], false, "Det"+String(i));
+      }
+	  
+	options_div=document.getElementById('div-hacks');
+	options_div.innerHTML="";
+	for(var i = 0; i < dataset.hacks.length; i++) {
+	
+		var stri="Hack"+String(i);
+		var setting = dataset.hacks[i];
+		var ttip="";
+		if("tooltip" in setting) {
+			ttip=setting.tooltip;
+		}
+		
+		var retval='<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-set'+stri+'" name="option-set'+stri+'" value="something" onchange="GenerateEnvText();">  <label class="form-check-label"'+ (ttip!==""?(' data-bs-toggle="tooltip" data-bs-title="'+ttip+'"'):"")+'>'+setting.name+'</label></div></div></div>';
+		
+		options_div.innerHTML=options_div.innerHTML+retval; //GetSettingsHtml(dataset.hacks[i], false, "Hack"+String(i));
+    }
+	
+	options_div=document.getElementById('div-usermods');
+	  options_div.innerHTML="";
+	  var SS=parseInt(document.getElementById('select-sources').selectedIndex);
+	  for(var i = 0; i < dataset.usermods.length; i++) {
+		if(dataset.usermods[i].type=="checkbox" && dataset.usermods[i].sources.includes(SS)) {
+			var ttip="";
+			if("tooltip" in dataset.usermods[i]) {
+				ttip=dataset.usermods[i].tooltip;
+			}
+			let readmelabeltext="";
+			if("readme" in dataset.usermods[i]) readmelabeltext='<a href='+dataset.usermods[i].readme+' target="_blank">README</a>'
+			prefix = '<div class="row row-cols-auto"><div class="col mb-1"><div class="form-check"><input class="form-check-input" type="checkbox" id="checkbox-setum'+String(i)+'" name="option-setum'+String(i)+'" value="something" onchange="ChangeVisibilityUsermodOptions('+String(i)+');GenerateEnvText();">  <label class="form-check-label-um"><span>'+dataset.usermods[i].name+'</span>  '+readmelabeltext+'</label><span style="color:red; display:none" id="usermod-na-text-'+String(i)+'">&nbsp;[currently might be broken for WLED >=0.16.x]</span><div id="UMOptionsList'+String(i)+'" style="display:none">';
+			middlepart='';
+			if("options" in dataset.usermods[i]) {
+				for(var j = 0; j < dataset.usermods[i].options.length; j++) {
+					middlepart=middlepart+GetSettingsHtml(dataset.usermods[i].options[j], true, 'UMopt'+String(i)+'_'+String(j))
+				}
+			}
+			postfix = '</div></div></div></div>';
+			options_div.innerHTML=options_div.innerHTML+prefix+middlepart+postfix;
+			const xhttp = new XMLHttpRequest();
+			xhttp.onreadystatechange = (function(i) {
+				return function() {
+					//console.log("FINISHED="+i)
+					if (this.status == 404) {
+						UI=document.getElementById('usermod-na-text-'+String(i));
+						UI.style.display="inline";
+					}
+				}
+			})(i);
+			  //https://raw.githubusercontent.com/
+			  if("readme" in dataset.usermods[i]) {
+				  const readmelist=dataset.usermods[i].readme.split("/");
+				  const usermodname=readmelist[readmelist.length-2];
+				  xhttp.open("GET", "https://raw.githubusercontent.com/wled/wled/main/usermods/"+usermodname+"/library.json");
+				  xhttp.send(); 
+			  }
+		}
+      }
+	var obj = TestIni();
+	//PioEnvInfo=document.getElementById('PioEnvInfo');
+	PioEnvInfoText=document.getElementById('PioEnvInfoText');
+	PioEnvInfoText.innerHTML="";
+	SE=document.getElementById('select-enviroments');
+	SEI=SE.selectedIndex;
+	for(var key of Object.keys(obj)) {
+		if (typeof obj[key] === 'object' && !Array.isArray(obj[key]) && obj[key] !== null && key=="env:"+SE.options[SEI].getAttribute("env")) {	
+			for(var key1 of Object.keys(obj[key])) {
+				//PioEnvInfo.innerHTML=PioEnvInfo.innerHTML+key1+" = " + String(obj[key][key1])+"\n";
+			}
+				if(obj[key].hasOwnProperty("board")) {
+					key1="board";
+					if(PioEnvInfoText.innerHTML!="") PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br>";
+					PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<b>Board definition</b> : "+String(obj[key][key1])+"&nbsp;&nbsp;(Definition ";
+					
+					if(obj[key].hasOwnProperty("build_flags") && obj[key]["build_flags"].includes("ARDUINO_ARCH_ESP32")) {
+						PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<a target='_blank' href='https://docs.platformio.org/en/latest/boards/espressif32/"+String(obj[key][key1])+".html'>here</a>)"
+					} else {
+						PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<a target='_blank' href='https://docs.platformio.org/en/latest/boards/espressif8266/"+String(obj[key][key1])+".html'>here</a>)"
+					}
+					board_ext="";
+					for(var key2 of Object.keys(obj[key])) {
+						//PioEnvInfo.innerHTML=PioEnvInfo.innerHTML+key1+" = " + String(obj[key][key1])+"\n";
+						if(key2.includes("board_build") || key2.includes("board_upload")) {
+							if(board_ext!="") board_ext=board_ext+"<br>";
+							board_ext=board_ext+"&nbsp;&nbsp;"+key2+" = "+obj[key][key2];
+						}
+					}
+					if(board_ext!="") PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br><b>Board modifications</b> :<br>"+board_ext;
+				}
+				if(obj[key].hasOwnProperty("build_flags")) {
+					key1="build_flags";
+					if(PioEnvInfoText.innerHTML!="") PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br>";
+					PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<b>Build flags/options</b> :"
+					str1=String(obj[key][key1]);
+					split1=str1.split(" -");
+					for (var s1 of split1) {
+						if(s1.substr(1).trim()!="" && s1.trim()[0]=="D") {
+							PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br>&nbsp;&nbsp;"+s1.substr(1).trim()+"";
+						}
+					}
+				}
+				if(obj[key].hasOwnProperty("lib_deps")) {
+					key1="lib_deps";
+					if(PioEnvInfoText.innerHTML!="") PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br>";
+					PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<b>Libraries included</b> :"
+					str1=String(obj[key][key1]);
+					split1=str1.split(" ");
+					for (var s1 of split1) {
+						if(s1.trim()!="") {
+							PioEnvInfoText.innerHTML=PioEnvInfoText.innerHTML+"<br>&nbsp;&nbsp;"+s1.trim()+"";
+						}
+					}
+				}
+		}
+	}
+	const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+	const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+	GenerateEnvText();
+}
+
+function LoadDataset() {
+  const xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      dataset = JSON.parse(this.responseText);
+	  sel=document.getElementById('select-sources');
+      for(var i = 0; i < dataset.sources.length; i++) {
+	    if(dataset.sources[i].custom==0) {
+			var opt = document.createElement('option');
+			opt.value = i;
+			opt.innerHTML = dataset.sources[i].name;
+			opt.setAttribute("ghusername",dataset.sources[i].githubusername);
+			opt.setAttribute("dataset_id",dataset.sources[i].id);
+			opt.setAttribute("ghreponame",dataset.sources[i].githubreponame);
+			opt.setAttribute("custom",dataset.sources[i].custom);
+			opt.setAttribute("recommendedbranch",dataset.sources[i].recommendedbranch);
+			opt.setAttribute("recommended_esp8266",dataset.sources[i].recommended_esp8266);
+			opt.setAttribute("recommended_esp32",dataset.sources[i].recommended_esp32);
+			sel.appendChild(opt);
+		}
+      }
+	  SourceChanged();	  
+    }
+  };
+  xhttp.open("GET", "dataset.json");
+  xhttp.send(); 
+}
+
+function GetFlagsAndDepsForSetting(setting, stri) {
+	var buildflags="";
+	var libdeps="";
+	var buildunflags="";
+	var confObj={}
+	
+	if(document.getElementById('checkbox-set'+stri).checked) {
+		confObj["id"]=setting.id;
+		confObj["name"]=setting.name;
+		
+		if(String(setting.build_flags).length>0) {
+		buildflags=buildflags+" "+setting.build_flags;
+			if(setting.type=="number" || setting.type=="number_float") {
+				numval=String(document.getElementById('input-number-'+stri).value);
+				confObj["numval"]=numval;
+				if(numval.length==0) {
+					numval="0";
+				}
+				if(setting.type=="number_float") {
+					if(numval.indexOf(".")>-1) {
+						numval=numval+"f";
+					} else {
+						numval=numval+".f";
+					}
+				}
+				buildflags=buildflags+numval;
+			}
+			if(setting.type=="string") {
+				stringval=String(document.getElementById('input-string-'+stri).value);
+				confObj["stringval"]=stringval;
+				buildflags=buildflags+"'\""+stringval+"\"'";
+			}
+			if(setting.type=="defparam") {
+				stringval=String(document.getElementById('input-string-'+stri).value);
+				confObj["stringval"]=stringval;
+				buildflags=buildflags+stringval;
+			}
+		}
+		if(String(setting.lib_deps).length>0) {
+			libdeps=libdeps+"\n  "+setting.lib_deps;
+		}
+		if("build_unflags" in setting && String(setting.build_unflags).length>0) {
+			buildunflags=buildunflags+" "+setting.build_unflags;
+		}
+	}
+	
+	return [buildflags, libdeps, buildunflags, confObj];
+}
+
+function GetLinesForDetail(setting, stri) {
+	var newline="";
+	var confObj={};
+	
+	if(document.getElementById('checkbox-set'+stri).checked) {
+	
+		newline="\n"+setting.line;
+		confObj["id"]=setting.id;
+		confObj["name"]=setting.name;
+		
+		if(setting.type=="number" || setting.type=="number_float") {
+			numval=String(document.getElementById('input-number-'+stri).value);
+			confObj["numval"] = numval;
+			
+			if(numval.length==0) {
+				numval="0";
+			}
+			if(setting.type=="number_float") numval=numval+"f";
+			newline=newline+numval;
+		}
+		if(setting.type=="string") {
+			stringval=String(document.getElementById('input-string-'+stri).value);
+			confObj["stringval"] = stringval;
+			
+			newline=newline+"'\""+stringval+"\"'";
+		}
+		if(setting.type=="defparam") {
+			stringval=String(document.getElementById('input-string-'+stri).value);
+			confObj["stringval"] = stringval;
+			
+			newline=newline+stringval;
+		}
+		
+		jsonConfig["details"].push(confObj);
+	}
+	
+	return newline;
+}
+
+// generate env and jsonConfig (to save in a file)
+function GenerateEnvText() {
+	envtextfield=document.getElementById('env-text');
+	SS=document.getElementById('select-sources');
+	SSI=SS.selectedIndex;
+	SE=document.getElementById('select-enviroments');
+	SEI=SE.selectedIndex;
+	SB=document.getElementById('select-branches');
+	SBI=SB.selectedIndex;
+
+	var value="[env:custom_build]\nextends = env:"+SE.options[SEI].getAttribute("env");
+	
+	jsonConfig["source_id"]=SS.options[SSI].getAttribute("dataset_id");
+	jsonConfig["branch"]={"type": SB.options[SBI].getAttribute("type"), "bname": SB.options[SBI].getAttribute("bname")};
+	jsonConfig["enviroment"]=SE.options[SEI].getAttribute("env");
+	jsonConfig["username"]=document.getElementById('input-username').value;
+	jsonConfig["reponame"]=document.getElementById('input-reponame').value;
+	jsonConfig["details"]=[];
+	
+
+	for(var i = 0; i < dataset.details.length; i++) {
+			if((dataset.details[i].type=="checkbox" || dataset.details[i].type=="number" || dataset.details[i].type=="number_float" || dataset.details[i].type=="string"  || dataset.details[i].type=="defparam") && dataset.details[i].sources.includes(SSI)) {
+			// ("value_list" in dataset.details[i] && Object.keys(dataset.details[i]).length>0)
+				newline = GetLinesForDetail(dataset.details[i], "Det"+String(i));
+				value=value+newline;
+			}
+
+		}
+
+	var buildflags="";
+	var libdeps="";
+	var buildunflags="";
+	var custom_usermods=""
+	
+	jsonConfig["settings"]=[];
+
+	for(var i = 0; i < dataset.settings.length; i++) {
+		if((dataset.settings[i].type=="checkbox" || dataset.settings[i].type=="number" || dataset.settings[i].type=="number_float" || dataset.settings[i].type=="string"  || dataset.settings[i].type=="defparam") && dataset.settings[i].sources.includes(SSI)) {
+			[buildflags_add, libdeps_add, buildunflags_add, confObj] = GetFlagsAndDepsForSetting(dataset.settings[i], String(i));
+			buildflags=buildflags+buildflags_add;
+			libdeps=libdeps+libdeps_add;
+			buildunflags=buildunflags+buildunflags_add;
+			if(Object.keys(confObj).length !== 0) jsonConfig["settings"].push(confObj);
+		}
+
+	}
+	
+	jsonConfig["usermods"]=[];
+	
+	let newUsermodHandling=false;
+	if(SS.value==0 && (SB.options[SBI].getAttribute("bname")=="main" || SB.options[SBI].getAttribute("bname")=="nightly" || SB.options[SBI].getAttribute("bname").includes("0.16") || SB.options[SBI].getAttribute("bname").includes("v16.") || SB.options[SBI].getAttribute("bname").includes("16_x") || SB.options[SBI].getAttribute("bname").includes("v17.") || SB.options[SBI].getAttribute("bname").includes("v18."))) {
+		newUsermodHandling=true;
+	}
+	
+	for(var i = 0; i < dataset.usermods.length; i++) {
+		if(dataset.usermods[i].type=="checkbox" && dataset.usermods[i].sources.includes(SSI)) {
+			if(document.getElementById('checkbox-setum'+String(i)).checked) {
+				var confObj={};
+				confObj["id"]=dataset.usermods[i].id;
+				confObj["name"]=dataset.usermods[i].name;
+				confObj["options"]=[];
+				
+				if(newUsermodHandling) {
+					let readmelist=[];
+					let usermodname="";
+					if("readme" in dataset.usermods[i]) {
+						readmelist=dataset.usermods[i].readme.split("/");
+					    usermodname=readmelist[readmelist.length-2];
+					}
+					if(("emptyusermodlist" in dataset.usermods[i]) && dataset.usermods[i].emptyusermodlist) {
+					   custom_usermods = custom_usermods+" ";
+					} else {
+					   custom_usermods = custom_usermods+" "+usermodname.replace("usermod_v2_","").replace("_v2","");
+					}
+					
+				} else {
+					if(String(dataset.usermods[i].build_flags).length>0) {
+						buildflags=buildflags+" "+dataset.usermods[i].build_flags;
+					}
+					if("build_unflags" in dataset.usermods[i] && String(dataset.usermods[i].build_unflags).length>0) {
+						buildunflags=buildunflags+" "+dataset.usermods[i].build_unflags;
+					}
+					if(String(dataset.usermods[i].lib_deps).length>0) {
+						libdeps=libdeps+"\n  "+dataset.usermods[i].lib_deps;
+					}
+				}
+				
+				if("options" in dataset.usermods[i]) {
+					for(var j = 0; j < dataset.usermods[i].options.length; j++) {
+						[buildflags_add, libdeps_add, buildunflags_add, confObjOpt] = GetFlagsAndDepsForSetting(dataset.usermods[i].options[j], 'UMopt'+String(i)+'_'+String(j));
+						buildflags=buildflags+buildflags_add;
+						libdeps=libdeps+libdeps_add;
+						buildunflags=buildunflags+buildunflags_add;
+						if(Object.keys(confObjOpt).length !== 0) confObj["options"].push(confObjOpt);
+					}
+				}
+				jsonConfig["usermods"].push(confObj);
+			}
+		}
+	}
+	
+	if(String(buildflags).length>0) {
+		value=value+"\nbuild_flags = ${env:"+SE.options[SEI].getAttribute("env")+".build_flags}"+buildflags;
+	}
+	if(String(buildunflags).length>0) {
+		value=value+"\nbuild_unflags = "+buildunflags;
+	}
+	if(String(libdeps).length>0) {
+		value=value+"\nlib_deps = \n  ${env:"+SE.options[SEI].getAttribute("env")+".lib_deps}"+libdeps;
+	}
+	
+	if(newUsermodHandling && String(custom_usermods).length>0) {
+		value=value+"\ncustom_usermods = "+custom_usermods;
+	}
+	
+	envtextfield.value=value;
+	jsonConfig["envtextfield"]=value;
+}
+
+function LangChangedByUser() {
+	url_params_object = new URLSearchParams( window.location.search );
+	if(document.getElementById('lang').selectedIndex==0) {
+		url_params_object.set( 'lang', 'de');
+	} else {
+		url_params_object.set( 'lang', 'en');
+	}
+	const url_params_string = url_params_object.toString();
+	const new_url           = window.location.origin + window.location.pathname + '?' + url_params_string;	
+	window.history.replaceState({}, document.getElementsByTagName("title")[0].innerHTML, new_url);
+	LangChanged();
+}
+
+function LangChanged() {
+	
+    if(document.getElementById('lang').selectedIndex==0) {
+		if(document.getElementById('L01')) document.getElementById('L01').innerHTML = "Quelle der WLED SW auswählen (Abzweigung):";
+		if(document.getElementById('L02')) document.getElementById('L02').innerHTML = "Branch / Release auswählen:";
+		if(document.getElementById('L03')) document.getElementById('L03').innerHTML = "Mikrocontroller Typ auswählen:";
+		if(document.getElementById('L04')) document.getElementById('L04').innerHTML = "Optionen:";
+		if(document.getElementById('L05')) document.getElementById('L05').innerHTML = "UserMods verwenden (ggf. max Anzahl von usermods oben in Optionen anpassen!):";
+		if(document.getElementById('L06')) document.getElementById('L06').innerHTML = "Schritt 4: Prüfe generierte Konfiguration (ignoriere, wenn Du nicht weiss was das ist):";
+		if(document.getElementById('L07')) document.getElementById('L07').innerHTML = 'Kompiliere Dir eigene WLED Software online mit nur wenigen Klicks!'
+		if(document.getElementById('L18')) document.getElementById('L18').innerHTML = 'Impressum';
+        if(document.getElementById('L20')) document.getElementById('L20').innerHTML = 'Datenschutzerklärung';
+		if(document.getElementById('L19')) document.getElementById('L19').innerHTML =  "<br><h3>Impressum</h3>Verantwortlicher: Wladislaw Waag<br>Adresse: Wasserburger Landstr. 29, 81825 München, Deutschland<br>Kontakt: +49 (0) 176 47 11 5206, info@myhome-control.de<br><br>Verbraucherstreitbeilegung/Universalschlichtungsstelle: Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.";
+		if(document.getElementById('L21')) document.getElementById('L21').innerHTML = "<br><h3>Datenschutzerklärung</h3> Diese Seite wird im Rahmen von 'Github Pages' gehostet und betrieben. Es ist möglich und wahrscheinlich, dass Github Ihre personenbezogenen Daten sammelt und verarbeitet. Das betrifft dann auch die Besucher der Webseite wled-compile.github.io. Wir haben aber keinerlei Einfluss darauf. Bitte lesen Sie dazu die Datenschutzerklärung von Github: <a href='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>https://docs.github.com/en/github/site-policy/github-privacy-statement</a><br><br>Außerdem sobald Sie mit Kompilieren starten, werden Ihre IP Adresse sowie alle von Ihnen eingegebenen Daten an https://myhome-control.de weitergeleitet. Das ist für die Ausführung des Auftrags zwingend notwendig. Die Datenschutzerklärung dazu finden Sie unter <a href='https://shop.myhome-control.de/Information/Datenschutz/'>https://shop.myhome-control.de/Information/Datenschutz/</a><br><br>Unsere Webseite enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr und keine Haftung übernehmen. Für die Inhalte der verlinkten Seiten ist immer der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren dabei nicht erkennbar. Sollten uns Rechtsverletzungen bekannt werden, werden wir die entsprechende Verlinkung umgehend entfernen.<br>Beim Aufruf der Webseite wird einmalig ein technischer Request an unseren Server gesendet, um die Anzahl der Seitenaufrufe zu zählen. Hierfür werden keine Cookies gesetzt. Zur Vermeidung mehrfacher Zählungen wird ein Eintrag im Local Storage des Browsers verwendet.";
+		if(document.getElementById('L14a')) document.getElementById('L14a').innerHTML = 'Offizielle WLED Wiki (Englisch): ';
+		if(document.getElementById('L14f')) document.getElementById('L14f').innerHTML = 'WLED FAQ: <a href="https://wled-faq.github.io">https://wled-faq.github.io</a>';
+		if(document.getElementById('L14b')) document.getElementById('L14b').innerHTML = 'DIY WLED Boards:';
+        if(document.getElementById('L14c')) document.getElementById('L14c').innerHTML = 'Professionelle WLED Controller: <a href="https://shop.myhome-control.de">MyHome-Control Shop</a>';
+        if(document.getElementById('L14d')) document.getElementById('L14d').innerHTML = 'WEB-basierter WLED Software Installer: ';
+		if(document.getElementById('L14e')) document.getElementById('L14e').innerHTML = 'WLED power calculator: ';
+		if(document.getElementById('L14')) document.getElementById('L14').innerHTML = "Nützliche Informationen:";
+		if(document.getElementById('L22')) document.getElementById('L22').innerHTML = "Kompilieren starten";
+		if(document.getElementById('L25')) document.getElementById('L25').innerHTML = '(alter compile helper hier: ';
+		if(document.getElementById('L26')) document.getElementById('L26').innerHTML = 'Deine GitHub Account Name';
+		if(document.getElementById('L27')) document.getElementById('L27').innerHTML = 'Deine GitHub Repository';
+		if(document.getElementById('L30')) document.getElementById('L30').innerHTML = 'Schritt 1: WLED Software / Release / Controller-Typ auswählen';
+		if(document.getElementById('L31')) document.getElementById('L31').innerHTML = 'Schritt 2: Optionen wählen';
+		if(document.getElementById('L32')) document.getElementById('L32').innerHTML = 'Schritt 3: UserMods auswählen';
+		if(document.getElementById('L33')) document.getElementById('L33').innerHTML = 'Schritt 5: Kompilieren starten und nach Abschluss SW herunterladen';
+		if(document.getElementById('L34')) document.getElementById('L34').innerHTML = 'Ergebnisse zum Herunterladen:';
+		if(document.getElementById('L35')) document.getElementById('L35').innerHTML = 'Achtung: Bitte geben Sie bei der Konfiguration der WLED SW keine personenbezogenen Daten (Name etc.) und keine geheimen Informationen (Passwörter etc.) ein! Das kompilieren erfolgt auf öffentlich zugänglichen Servern, so dass jeder die von Ihnen eingegebenen Informationen einsehen kann! Gegen eine kleine Gebühr können wir auch in einem geschützen Bereich kompilieren. Kaufen Sie dazu ein <a href="'+TicketShopLinkDE+'" target="_blank">Ticket in unserem Shop</a>.';
+		if(document.getElementById('L36')) document.getElementById('L36').innerHTML = 'Diese Software ist open source und wird kostenfrei zur Verfügung gestellt. Es werden keine bestimmten Eigenschaften der Software zugesichert. Der Inhaber dieser Webseite haftet nur für Vorsatz und grobe Fahrlässigkeit. Gewährleistungspflichten treffen ihn nur, wenn er Mängel der Software arglistig verschwiegen hat.';
+		if(document.getElementById('L37')) document.getElementById('L37').innerHTML = 'Bitte beachten Sie die Software Lizenzen: <a href="https://wled-install.github.io/WLED_Software_Lizenzen.pdf">WLED licenses</a>';
+		if(document.getElementById('L23x')) document.getElementById('L23x').innerHTML = 'Vorgehensweise:';
+		if(document.getElementById('L01x')) document.getElementById('L01x').innerHTML = "Schliessen Sie Ihr ESP8266 / ESP32 Board an USB an.";
+        if(document.getElementById('L03x')) document.getElementById('L03x').innerHTML = "Klicken Sie auf \"Installieren\" und wählen dann den korrekten COM-Port aus. ";
+        if(document.getElementById('L04x')) document.getElementById('L04x').innerHTML = "Kein Board wurde gefunden?";
+        if(document.getElementById('L05x')) document.getElementById('L05x').innerHTML = "Klicken Sie auf \"Install WLED\". Die Installation beginnt. Sollte nach einiger Zeit die Installation beim \"Wrapping Up\" stehen bleiben, können sie es unterbrechen. Die SW ist dann trotzdem i.O. installiert.";
+        if(document.getElementById('L09x')) document.getElementById('L09x').innerHTML = "Installieren";
+		if(document.getElementById('L38')) document.getElementById('L38').innerHTML = "Schritt 6: Kompilierte SW direkt über USB installieren (optional)";
+	    if(document.getElementById('L28x')) document.getElementById('L28x').innerHTML = "ESP32-S2 wie lolin_mini etc.: WEB installer funktioniert aktuell nicht";
+		if(document.getElementById('L30a')) document.getElementById('L30a').innerHTML = "Schritt 1a (optional, für Fortgeschrittene): ändere Compiler/Builder Details";
+		if(document.getElementById('L30b')) document.getElementById('L30b').innerHTML = "Schritt 1b (optional, für Fortgeschrittene): verwende spezielle hacks/tweaks";
+		if(document.getElementById('L39')) document.getElementById('L39').innerHTML = "Information über die Definitionen für das gewählte Controller Typ:";
+		if(document.getElementById('L40')) document.getElementById('L40').innerHTML = "Achtung: diese Hacks/Tweaks funktionieren evtl. nicht immer bzw. ggf. nur unter bestimmten Bedienungen.";
+		if(document.getElementById('L41')) document.getElementById('L41').innerHTML = "Ihre Abonnement-Daten (Login, Passwort) werden geprüft ... ";
+		if(document.getElementById('L42')) document.getElementById('L42').innerHTML = "Achtung: Ihr Abonnement ist <b>abgelaufen</b>! Bitte bestellen Sie <a href='"+TicketShopLinkDE+"' target='_blank'>hier</a> ein neues.";
+		if(document.getElementById('L43')) document.getElementById('L43').innerHTML = "Achtung: Ihr Abonnement ist <b>nicht korrekt</b>! Bitte bestellen Sie <a href='"+TicketShopLinkDE+"' target='_blank'>hier</a> eine neues oder wenden Sie sich an support via Email <a href='mailto:info@myhome-control.de'>info@myhome-control.de</a>";
+		if(document.getElementById('L44')) document.getElementById('L44').innerHTML = "Ihr Abonnement ist erfolgreich geprüft und ist <b>gültig</b>!";
+		if(document.getElementById('L45')) document.getElementById('L45').innerHTML = "Privater Modus: Ihre Daten werden durch Kompilieren auf privaten Servern geschützt.";
+		if(document.getElementById('L46')) document.getElementById('L46').innerHTML = "Kompilieren auf einem privaten Server starten";
+		if(document.getElementById('L47')) document.getElementById('L47').innerHTML = "Ein <b>Fehler</b> des Servers! Bitte versuchen Sie es etwas später erneut. Bei erneuten Fehlern wenden Sie sich an support via Email <a href='mailto:info@myhome-control.de'>info@myhome-control.de</a>";
+		if(document.getElementById('WarnPublicDataLabel')) document.getElementById('WarnPublicDataLabel').innerHTML = "Achtung: Sicherheit Ihrer Daten!";
+		if(document.getElementById('L48')) document.getElementById('L48').innerHTML = "Abbrechen";
+		if(document.getElementById('L49')) document.getElementById('L49').innerHTML = "Ignorieren und kompilieren starten";
+		if(document.getElementById('L50')) document.getElementById('L50').innerHTML = 'Sie kompilieren auf einem öffentlichen Server, wo jeder Ihre Daten einsehen kann. Sie haben aber Ihre persönlichen Daten (WiFi SSID und/oder Password) definiert. Jeder kann diese einsehen! Gegen eine kleine Gebühr können wir auch in einem geschützen Bereich kompilieren. Kaufen Sie dazu ein <a href="'+TicketShopLinkDE+'" target="_blank">Ticket in unserem Shop</a>';
+		if(document.getElementById('L51')) document.getElementById('L51').innerHTML = "Achtung: in WLED version 0.16.x (inkl. aktuell main branch) wurde die Vorgehensweise geändert, wie UserMods hinzugefügt werden. Es kann aktuell mit einigen UserMods nicht funktionieren.";
+		if(document.getElementById('L52')) document.getElementById('L52').innerHTML = "Konfiguration in einer Datei speichern";
+		if(document.getElementById('L53')) document.getElementById('L53').innerHTML = "Konfiguration aus einer Datei laden";
+		if(document.getElementById('L54')) document.getElementById('L54').innerHTML = "Bitte wählen:";
+		if(document.getElementById('L55')) document.getElementById('L55').innerHTML = "[env:custom_build] basierend auf Daten neu regenerieren (empfohlen) oder aus der Datei laden (empfohlen, wenn Sie diese vorher manuell angepasst haben)?";
+		if(document.getElementById('L56')) document.getElementById('L56').innerHTML = "Regenerieren";
+		if(document.getElementById('L57')) document.getElementById('L57').innerHTML = "Aus der Datei laden";
+		if(document.getElementById('L58')) document.getElementById('L58').innerHTML = "Lade ... bitte warten ...";
+		let select = document.getElementById('selectPredefined');
+		select.options[0].text = ".. oder eine vordefinierte Konfig laden für:";
+			
+	} else {
+		if(document.getElementById('L01')) document.getElementById('L01').innerHTML = "Select WLED source (fork):";
+		if(document.getElementById('L02')) document.getElementById('L02').innerHTML = "Select branch/release:";
+		if(document.getElementById('L03')) document.getElementById('L03').innerHTML = "Select microcontroller type:";
+		if(document.getElementById('L04')) document.getElementById('L04').innerHTML = "Options:";
+		if(document.getElementById('L05')) document.getElementById('L05').innerHTML = "Include usermods (please eventually change max. number of usermods under Options above):";
+		if(document.getElementById('L06')) document.getElementById('L06').innerHTML = "Step 4: check generated configuration (ignore if you don't know what this is):";
+		if(document.getElementById('L07')) document.getElementById('L07').innerHTML = 'Compile your own WLED software online with just few clicks!';
+	    if(document.getElementById('L18')) document.getElementById('L18').innerHTML = 'Legal notice';
+        if(document.getElementById('L20')) document.getElementById('L20').innerHTML = 'Data privacy';
+		if(document.getElementById('L19')) document.getElementById('L19').innerHTML =  "<br><h3>Legal notice</h3>Responsible: Wladislaw Waag<br>Address: Wasserburger Landstr. 29, 81825 Munich, Germany<br>Contact: +49 176 47 11 5206, info@myhome-control.de<br><br>Consumer dispute settlement / universal arbitration board: We are neither willing nor obliged to participate in dispute settlement proceedings before a consumer arbitration board.";
+		if(document.getElementById('L21')) document.getElementById('L21').innerHTML = "<br><h3>Data privacy</h3>This page is hosted and operated as part of 'Github Pages'. It is possible and probable that Github collects and processes personal data, which then also affects visitors of the wled-compile.github.io web page. We have, however, no influence on it. Please read the Github privacy statement: <a href='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>https://docs.github.com/en/github/site-policy/github-privacy-statement</a><br><br>In addition, as soon as you start compiling, your IP address and all the data you entered forwarded to https://myhome-control.de. This is absolutely necessary for the execution of the order. The data protection declaration can be found at <a href='https://shop.myhome-control.de/en/Information/Data-privacy/'> https://shop.myhome-control.de/en/Information/Data-privacy/</a><br><br>Our website contains links to external websites over which we have no control. We cannot accept any liability for this third-party content. The respective provider or operator of the pages is always responsible for the content of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at that time. If we become aware of any legal violations, we will remove the relevant link immediately.<br>When you visit our website, a one-time technical request is sent to our server for the purpose of counting page views. No cookies are used in connection with this process. To avoid multiple counts, a record is stored in the browser's local storage.";
+		if(document.getElementById('L14a')) document.getElementById('L14a').innerHTML = 'Official WLED Wiki: ';
+		if(document.getElementById('L14f')) document.getElementById('L14f').innerHTML = 'WLED FAQ: <a href="https://wled-faq.github.io">https://wled-faq.github.io</a>';
+		if(document.getElementById('L14b')) document.getElementById('L14b').innerHTML = 'DIY WLED Boards:';
+		if(isNorthAmericaVisitor()) {
+			if(document.getElementById('L14c')) document.getElementById('L14c').innerHTML = 'Professional WLED controllers: <a href="https://www.amazon.com/s?me=A2DSSUJJJHGC0W">Amazon Shop (US, Canada)</a> or <a href="https://shop.myhome-control.de">MyHome-Control Shop (Germany)</a>';
+		} else {
+			if(document.getElementById('L14c')) document.getElementById('L14c').innerHTML = 'Professional WLED controllers: <a href="https://wled.shop">WLED Shop (worldwide)</a> or <a href="https://shop.myhome-control.de">MyHome-Control Shop (Germany)</a>';
+		}
+        if(document.getElementById('L14d')) document.getElementById('L14d').innerHTML = 'WEB-based WLED software installer: ';
+		if(document.getElementById('L14e')) document.getElementById('L14e').innerHTML = 'WLED power calculator: ';
+		if(document.getElementById('L14')) document.getElementById('L14').innerHTML = "Useful links: ";
+		if(document.getElementById('L22')) document.getElementById('L22').innerHTML = "Start compile/build";
+
+		if(document.getElementById('L25')) document.getElementById('L25').innerHTML = '(old compile helper here: ';
+		if(document.getElementById('L26')) document.getElementById('L26').innerHTML = 'Your GitHub account name';
+		if(document.getElementById('L27')) document.getElementById('L27').innerHTML = 'Your GitHub repository';
+		if(document.getElementById('L30')) document.getElementById('L30').innerHTML = 'Step 1: select WLED software / release / controller type';
+		if(document.getElementById('L31')) document.getElementById('L31').innerHTML = 'Step 2: select options';
+		if(document.getElementById('L32')) document.getElementById('L32').innerHTML = 'Step 3: select usermods';
+		if(document.getElementById('L33')) document.getElementById('L33').innerHTML = 'Step 5: start compiling and download SW when finished';
+		if(document.getElementById('L34')) document.getElementById('L34').innerHTML = 'Results to download:';
+		if(document.getElementById('L35')) document.getElementById('L35').innerHTML = 'Attention: Please do not enter any personal data (name etc.) or secret information (passwords etc.) when configuring the WLED SW! Compiling takes place on publicly accessible servers so that everyone can see the information you enter! For a small fee we can also compile in a protected area. To do this, please purchase a <a href="'+TicketShopLinkEN+'" target="_blank">ticket in our shop</a>.';
+		if(document.getElementById('L36')) document.getElementById('L36').innerHTML = 'This is open source software and is provided for free. It is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the owner of this web page be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software. The exeption are cases defined by the law. In case German law should be applied, the German version of this disclaimer must be used (please select German language above).';
+		if(document.getElementById('L37')) document.getElementById('L37').innerHTML = 'Bitte beachten Sie die Software Lizenzen: <a href="https://wled-install.github.io/WLED_Software_Lizenzen.pdf">WLED licenses</a>';
+		if(document.getElementById('L23x')) document.getElementById('L23x').innerHTML = 'Steps:';
+		if(document.getElementById('L01x')) document.getElementById('L01x').innerHTML = "Connect your ESP8266 / ESP32 board via USB port.";
+        if(document.getElementById('L03x')) document.getElementById('L03x').innerHTML = "Click on \"Install\" and select the correct COM port. ";
+        if(document.getElementById('L04x')) document.getElementById('L04x').innerHTML = "No board found?";
+        if(document.getElementById('L05x')) document.getElementById('L05x').innerHTML = "Click on \"Install WLED\". If after some time the installation stops at \"wrapping up\", you can interrupt it. The SW is then already installed correctly.";
+        if(document.getElementById('L09x')) document.getElementById('L09x').innerHTML = "Install";
+		if(document.getElementById('L38')) document.getElementById('L38').innerHTML = "Step 6: install compiled SW directly via USB (optionally)";
+	    if(document.getElementById('L28x')) document.getElementById('L28x').innerHTML = "ESP32-S2 such as lolin_mini etc.: WEB installer presently does not work";
+		if(document.getElementById('L30a')) document.getElementById('L30a').innerHTML = "Step 1a (optionally, for advanced users): change compile/build details";
+		if(document.getElementById('L30b')) document.getElementById('L30b').innerHTML = "Step 1b (optionally, for advanced users): apply special hacks/tweaks";
+		if(document.getElementById('L39')) document.getElementById('L39').innerHTML = "Information about the selected controller type definitions:";
+		if(document.getElementById('L40')) document.getElementById('L40').innerHTML = "Attention: these hacks do not always work or only under certain circumstances. No support for them.";
+		if(document.getElementById('L41')) document.getElementById('L41').innerHTML = "Your subscription details (login, password) are being validated ...";
+		if(document.getElementById('L42')) document.getElementById('L42').innerHTML = "Attention: Your subscription has <b>expired</b>! Please order a new one <a href='"+TicketShopLinkEN+"' target='_blank'>here</a>.";
+		if(document.getElementById('L43')) document.getElementById('L43').innerHTML = "Attention: Your subscription is <b>incorrect</b>! Please order a new one <a href='"+TicketShopLinkEN+"' target='_blank'>here</a> or contact support via email <a href='mailto:info@myhome-control.de'>info@myhome-control.de</a>";
+		
+		if(document.getElementById('L44')) document.getElementById('L44').innerHTML = "Your subscription has been successfully verified and is <b>valid</b>!";
+		if(document.getElementById('L45')) document.getElementById('L45').innerHTML = "Private Mode: Your data is protected by compiling on private servers.";
+		if(document.getElementById('L46')) document.getElementById('L46').innerHTML = "Start compile/build on private server";
+		if(document.getElementById('L47')) document.getElementById('L47').innerHTML = "An <b>Error</b> of the server! Please try again a little later. If errors occur again, contact support via email <a href='mailto:info@myhome-control.de'>info@myhome-control.de</a>";
+		if(document.getElementById('WarnPublicDataLabel')) document.getElementById('WarnPublicDataLabel').innerHTML = "Attention: Security of your data!";
+		if(document.getElementById('L48')) document.getElementById('L48').innerHTML = "Cancel";
+		if(document.getElementById('L49')) document.getElementById('L49').innerHTML = "Ignore and start compiling";
+		if(document.getElementById('L50')) document.getElementById('L50').innerHTML = 'You compile on a public server where anyone can see your data. However, you have defined your personal data (WiFi SSID and/or password). Anyone can see these! For a small fee we can also compile in a protected area. To do this, purchase a <a href="'+TicketShopLinkEN+'" target="_blank">ticket in our shop</a>';
+		if(document.getElementById('L51')) document.getElementById('L51').innerHTML = "Attention: In WLED version 0.16.x (including actual main branch), the procedure for adding usermods has been changed. It may currently not work with some usermods.";
+		if(document.getElementById('L52')) document.getElementById('L52').innerHTML = "Save configuration to a file";
+		if(document.getElementById('L53')) document.getElementById('L53').innerHTML = "Load configuration from a file";
+		if(document.getElementById('L54')) document.getElementById('L54').innerHTML = "Please choose:";
+		if(document.getElementById('L55')) document.getElementById('L55').innerHTML = "Regenerate [env:custom_build] based on file data (recommended) or load from file (recommended if you have previously modified it manually)?";
+		if(document.getElementById('L56')) document.getElementById('L56').innerHTML = "Regenerate";
+		if(document.getElementById('L57')) document.getElementById('L57').innerHTML = "Load from file";
+		if(document.getElementById('L58')) document.getElementById('L58').innerHTML = "Loading ... please wait ...";
+		let select = document.getElementById('selectPredefined');
+		select.options[0].text = ".. or load predefined config for:";
+	}
+    if(document.getElementById('lang').selectedIndex==0) {
+		document.getElementById('result_line1').innerHTML='Status: <span style="color:green">noch nicht gestartet</span>';
+		document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:green">noch kein</span>';
+		document.getElementById("carousel1_title").style.display = "none";
+	} else {
+		document.getElementById('result_line1').innerHTML='State: <span style="color:green">not started yet</span>';
+		document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:green">nothing yet</span>';
+		document.getElementById("carousel1_title").style.display = "block";
+	}
+	if(document.getElementById('comporthelp')) {
+		if(document.getElementById('comporthelp').innerHTML!="") NoComPortHelp();
+	}
+	if(document.getElementById('newtypeshelp')) {
+		if(document.getElementById('newtypeshelp').innerHTML!="") NewTypesHelp();
+	}
+
+}
+
+var generator_state='waiting';
+var idreturned='';
+var datereturned='';
+var wait_cycle_counter=0;
+var wait_counter=0;
+
+const base_url_gate='https://wled-api.myhome-control.de/';
+const base_url_gate_private='https://wled-api.myhome-control.de/cs-api/';
+//const base_url_gate='https://10.254.3.100';
+
+const base_url_repo='https://raw.githubusercontent.com/wled-compile1/myrepo1/refs/heads/main/';
+const base_url_repo_private=base_url_gate_private;
+
+
+function GeneratorJob(PrivateMode) {
+
+	if(generator_state=='start') {
+		SS=document.getElementById('select-sources');
+		SSI=SS.selectedIndex;
+		SB=document.getElementById('select-branches');
+		SBI=SB.selectedIndex;
+		
+		var hacks="";
+		for(var i = 0; i < dataset.hacks.length; i++) {
+			if(document.getElementById('checkbox-setHack'+String(i)).checked) {
+				if(hacks!="") {
+					hacks=hacks+";";
+				}
+				hacks=hacks+String(dataset.hacks[i].id);
+			}
+		}
+		
+		if(hacks!="") {
+			hacks="&hacks="+encodeURIComponent(hacks);
+		}
+		
+		var mReq = new XMLHttpRequest();
+		//console.log(encodeURIComponent(SB.options[SBI].getAttribute("url")));
+		url_gate="";
+		
+		if(PrivateMode) {
+			const searchParams = new URLSearchParams(window.location.search);
+			url_gate=base_url_gate_private+'gate_post2.php?'+searchParams.toString()+'&';
+		} else {
+			url_gate=base_url_gate+'gate_post2.php?';
+		}
+		mReq.open('POST', url_gate +'repo='+encodeURIComponent(SB.options[SBI].getAttribute("url").replace("https://","").replace("http://",""))+hacks);
+		mReq.setRequestHeader('Content-type', 'text/plain');
+		mReq.onreadystatechange = function () { 
+		  if (mReq.readyState === 4 && this.status == 200 && generator_state=='waitforid') {
+			var resp=mReq.responseText;
+			if(resp.length!=14+10+1+8 && resp.length!=99) {
+			  //alert("Error returned!");
+			  idreturned='';
+			  datereturned='';
+			  generator_state='interrupted';
+			  if(document.getElementById('lang').selectedIndex==0) {
+					document.getElementById('result_line1').innerHTML='Status: <span style="color:red">Abgebrochen! versuchen Sie erneut!</span>';
+					document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:red">kein</span>';
+				} else {
+					document.getElementById('result_line1').innerHTML='State: <span style="color:red">Interrupted!... please try again!</span>';
+					document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:red">nothing</span>';
+				}
+			  document.getElementById("spinner").style.visibility = "hidden";
+			} else {
+				//alert("ID returned: "+resp);
+				
+				datereturned=resp.split(";")[0];
+				idreturned=resp.split(";")[1];
+				wait_cycle_counter=0;
+				generator_state='waitforbuildfinish';
+				if(document.getElementById('lang').selectedIndex==0) {
+					document.getElementById('result_line1').innerHTML='Status: <span style="color:orange">job wird ausgeführt ... bitte warten und die Seite NICHT neu laden ... es dauert gewöhnlich 5 bis 10 Minuten</span>';
+					document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:orange">noch kein</span>';
+				} else {
+					document.getElementById('result_line1').innerHTML='State: <span style="color:orange">job is being executed... please wait and DO NOT reload this page ... it takes 5 to 10 minutes usually</span>';
+					document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:orange">nothing yet</span>';
+				}
+			}
+			
+		  }
+		};
+		generator_state='waitforid';
+		if(document.getElementById('lang').selectedIndex==0) {
+			document.getElementById('result_line1').innerHTML='Status: <span style="color:orange">job wird angefragt ... bitte warten und die Seite NICHT neu laden ... es dauert gewöhnlich 5 bis 10 Minuten</span>';
+			document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:orange">noch kein</span>';
+		} else {
+			document.getElementById('result_line1').innerHTML='State: <span style="color:orange">job is requested ... please wait and DO NOT reload this page ... it takes 5 to 10 minutes usually</span>';
+			document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:orange">nothing yet</span>';
+		}
+		mReq.send(document.getElementById('env-text').value.replaceAll("\n","\\n"));
+	}
+	if(generator_state=='waitforbuildfinish') {
+		if(wait_counter>=30) {
+			wait_cycle_counter=wait_cycle_counter+1;
+			if(wait_cycle_counter>40) {
+				generator_state='interrupted';
+				if(document.getElementById('lang').selectedIndex==0) {
+					document.getElementById('result_line1').innerHTML='Status: <span style="color:red">Abgebrochen wegen Timeout! Versuchen Sie erneut!</span>';
+					document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:red">kein</span>';
+				} else {
+					document.getElementById('result_line1').innerHTML='State: <span style="color:red">Interrupted / timeout!... please try again!</span>';
+					document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:red">nothing</span>';
+				}
+				document.getElementById("spinner").style.visibility = "hidden";
+			} else {
+				var mReq = new XMLHttpRequest();
+				
+				linktofile="";
+				if(PrivateMode) {
+					linktofile=base_url_repo_private+'log.txt?resultdate='+datereturned+'&resultid='+idreturned;
+				} else {
+					linktofile=base_url_repo+datereturned+'/'+idreturned+'/log.txt';
+				}
+				mReq.open('GET', linktofile);
+				mReq.onreadystatechange = function () { 
+				  if (mReq.readyState === 4 && this.status == 200 && generator_state=='waitforbuildfinish') {
+					generator_state='buildfinished';
+					
+					linktofile="";
+					if(PrivateMode) {
+						linktofile=base_url_repo_private+'log.txt?resultdate='+datereturned+'&resultid='+idreturned;
+					} else {
+						linktofile=base_url_repo+datereturned+'/'+idreturned+'/log.txt';
+					}
+					
+					if(document.getElementById('lang').selectedIndex==0) {
+						document.getElementById('result_line1').innerHTML='Status: <span style="color:green">Abgeschlossen!</span>';
+						document.getElementById('result_line2').innerHTML='Bin-Datei: <span style="color:green">... wird generiert ...</span>';
+						document.getElementById('result_line3').innerHTML='Download-Link zu Log-Datei: <a href="'+linktofile+'" target="_blank">log.txt</a>';
+					} else {
+						document.getElementById('result_line1').innerHTML='State: <span style="color:green">Completed!</span>';
+						document.getElementById('result_line2').innerHTML='Bin file: <span style="color:green">... being generated ...</span>';
+						document.getElementById('result_line3').innerHTML='Download link for the logging file: <a href="'+linktofile+'" target="_blank">log.txt</a>';
+					}
+					var mReq1 = new XMLHttpRequest();
+					
+					linktofile="";
+					if(PrivateMode) {
+						linktofile=base_url_repo_private+'wled.bin?resultdate='+datereturned+'&resultid='+idreturned;
+					} else {
+						linktofile=base_url_repo+datereturned+'/'+idreturned+'/wled.bin';
+					}
+					
+					mReq1.open('GET', linktofile);
+					mReq1.onreadystatechange = function () { 
+						if (mReq.readyState === 4 && this.status == 200 && generator_state=='buildfinished') {
+							generator_state='finished';
+							
+							linktofile="";
+							if(PrivateMode) {
+								linktofile=base_url_repo_private+'wled.bin?resultdate='+datereturned+'&resultid='+idreturned;
+							} else {
+								linktofile=base_url_repo+datereturned+'/'+idreturned+'/wled.bin';
+							}
+							
+							if(document.getElementById('lang').selectedIndex==0) {
+								document.getElementById('result_line2').innerHTML='Bin-Datei: <a href="'+linktofile+'" download>wled.bin</a>';
+							} else {
+								document.getElementById('result_line2').innerHTML='Bin file: <a href="'+linktofile+'" download>wled.bin</a>';
+							}
+							document.getElementById("spinner").style.visibility = "hidden";
+							
+							manifest_file="";
+							if(PrivateMode) {
+								manifest_file=base_url_repo_private+'manifest_file.json?resultdate='+datereturned+'&resultid='+idreturned;
+							} else {
+								manifest_file = base_url_repo+datereturned+'/'+idreturned+'/manifest_file.json';
+							}
+							
+							if(document.getElementById('install_btn')) document.getElementById('install_btn').setAttribute('manifest',manifest_file);
+							if(document.getElementById("InstallButton")) document.getElementById("InstallButton").disabled = false;
+						}
+						if (mReq.readyState === 4 && this.status == 404 && generator_state=='buildfinished') {
+							generator_state='interrupted';
+							if(document.getElementById('lang').selectedIndex==0) {
+								document.getElementById('result_line2').innerHTML='Bin-Datei: <span style="color:red">Fehler! Siehe Log Datei</span>';
+							} else {
+								document.getElementById('result_line2').innerHTML='Bin file: <span style="color:red">Error! Please check log file</span>';
+							}
+							document.getElementById("spinner").style.visibility = "hidden";
+						}
+					};
+					mReq1.send();
+				  }
+				};
+				mReq.send();
+				
+			}
+			wait_counter=0;
+		} else {
+			wait_counter=wait_counter+1;
+		}
+	}
+
+}
+
+PrivateBuild=false;
+
+function ClickBuildOnline() {
+	if(document.getElementById('L46').style.display === "none") {
+		//public build
+		if(CheckPrivateDataUsed()) {
+			var myModal = new bootstrap.Modal(document.getElementById('WarnPublicData'), {});
+			myModal.show();
+		} else {
+			StartBuildOnline(false);
+		}
+	} else {
+		//privateBuild
+		StartBuildOnline(true);
+	}
+
+}
+
+function CheckPrivateDataUsed() {
+	envstr=document.getElementById('env-text').value.toString();
+	if(envstr.includes("CLIENT_SSID") || envstr.includes("CLIENT_PASS") || envstr.includes("WLED_AP_SSID") || envstr.includes("WLED_AP_PASS")) {
+		return true;
+	} else {
+		return false;
+	}
+
+}
+
+function StartBuildOnline(PrivateMode) {
+	if(generator_state=='waiting' || generator_state=='interrupted' || generator_state=='finished') {
+		// start
+		generator_state='start';
+		if(document.getElementById("InstallButton")) document.getElementById("InstallButton").disabled = true;
+		if(document.getElementById('lang').selectedIndex==0) {
+			document.getElementById('result_line1').innerHTML='Status: <span style="color:orange">gestartet ... bitte warten und die Seite NICHT neu laden ... es dauert gewöhnlich 5 is 10 Minuten</span>';
+			document.getElementById('result_line2').innerHTML='Download-Link zum Ergebnis: <span style="color:orange">noch kein</span>';
+		} else {
+			document.getElementById('result_line1').innerHTML='State: <span style="color:orange">started ... please wait and DO NOT reload this page ... it takes 5 to 10 minutes usually</span>';
+			document.getElementById('result_line2').innerHTML='Download link for the result: <span style="color:orange">nothing yet</span>';
+		}
+		document.getElementById('result_line3').innerHTML='';
+		var interval = setInterval(GeneratorJob, 1000, PrivateMode);
+		document.getElementById("spinner").style.visibility = "visible";
+	}
+}
+
+function NoComPortHelp() {
+    document.getElementById('L04x').innerHTML = "";
+    if(document.getElementById('lang').selectedIndex==0) {
+        if(document.getElementById('comporthelp')) document.getElementById('comporthelp').innerHTML = "Ist Dein USB Kabel geeignet für Datentransfer ?<br>Vielelicht fehlt der USB Treiber für Dein Board. Die meisten Boards verwenden einen von diesen:<br>- <a href=\"https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads\" target=\"_blank\">CP210x (quadratischer Chip)</a><br>-  <a href=\"http://www.wch-ic.com/downloads/CH341SER_EXE.html\" target=\"_blank\">CH34x (Rechteck Chip) oder CH9102x (quadratischer Chip)</a><br>";
+    } else {
+        if(document.getElementById('comporthelp')) document.getElementById('comporthelp').innerHTML = "Check if your USB cable supports data transfer.<br>Eventually you have to install the drivers for your board.<br>Here are drivers commonly used in ESP32 boards:<br>- <a href=\"https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers\" target=\"_blank\">CP210x (small square chip)</a><br>- <a href=\"http://www.wch-ic.com/downloads/CH341SER_EXE.html\" target=\"_blank\">CH34x (rectangular chip) or CH9102x (small square chip)</a><br>";
+    }
+}
+
+function NewTypesHelp() {
+    if(document.getElementById('lang').selectedIndex==0) {
+        if(document.getElementById('newtypeshelp')) document.getElementById('newtypeshelp').innerHTML = "- Die Unterstützung für diese neue Typen ist noch hoch experimentell<br>- Zum Flashen immer erst den zweiten Taster (nicht den Reset!) auf dem Bord drücken und halten, erst dann ins USB einstecken. Dann den Taster loslassen<br>- Nach der Installation manuell resetten<br>- Es sind einige ESP32-C3 V1.0.0 Boards auf dem Markt, die grundsätzlich nicht funktionieren";
+    } else {
+        if(document.getElementById('newtypeshelp')) document.getElementById('newtypeshelp').innerHTML = "- The support for these new types is still highly experimental<br>- For flashing, first press and hold the second button (not the reset!) on the board before plugging it into the USB. Then release the button<br>- After installation do reset manually<br>- There are some ESP32-C3 V1.0.0 boards on the market that basically dont work";
+    }
+}
+
+function startvalidation() {
+	const searchParams = new URLSearchParams(window.location.search);
+	var mReq = new XMLHttpRequest();
+	mReq.open('GET', base_url_gate+'/cs-api/validate.php?'+searchParams.toString());
+	mReq.setRequestHeader('Content-type', 'text/plain');
+	mReq.timeout = 20000;
+	mReq.ontimeout = function () {
+		PrivateModeState="servererror";
+		document.getElementById('L22').style.display = "inherit";
+		document.getElementById('L46').style.display = "none";
+		
+		document.getElementById('PrivateModeMSG_validating').style.display = "none";
+		document.getElementById('PrivateModeMSG_expired').style.display = "none";
+		document.getElementById('PrivateModeMSG_error').style.display = "none";
+		document.getElementById('PrivateModeMSG_valid').style.display = "none";
+		document.getElementById('PrivateModeMSG_servererror').style.display = "inherit";
+	}
+
+	mReq.onreadystatechange = function () { 
+		if (mReq.readyState === 4) {
+			if(this.status == 200) {
+				var resp=mReq.responseText;
+				if(resp==="OK") {
+					PrivateModeState="valid";
+					document.getElementById('L22').style.display = "none";
+					document.getElementById('L46').style.display = "inherit";
+					
+					document.getElementById('PrivateModeMSG_validating').style.display = "none";
+					document.getElementById('PrivateModeMSG_expired').style.display = "none";
+					document.getElementById('PrivateModeMSG_error').style.display = "none";
+					document.getElementById('PrivateModeMSG_valid').style.display = "inherit";
+					document.getElementById('PrivateModeMSG_servererror').style.display = "none";
+					return;
+				}
+				if(resp==="EXPIRED") {
+					PrivateModeState="expired";
+					document.getElementById('L22').style.display = "inherit";
+					document.getElementById('L46').style.display = "none";
+					
+					document.getElementById('PrivateModeMSG_validating').style.display = "none";
+					document.getElementById('PrivateModeMSG_expired').style.display = "inherit";
+					document.getElementById('PrivateModeMSG_error').style.display = "none";
+					document.getElementById('PrivateModeMSG_valid').style.display = "none";
+					document.getElementById('PrivateModeMSG_servererror').style.display = "none";
+					return;
+				}
+				if(resp==="ERROR") {
+					PrivateModeState="error";
+					document.getElementById('L22').style.display = "inherit";
+					document.getElementById('L46').style.display = "none";
+					
+					document.getElementById('PrivateModeMSG_validating').style.display = "none";
+					document.getElementById('PrivateModeMSG_expired').style.display = "none";
+					document.getElementById('PrivateModeMSG_error').style.display = "inherit";
+					document.getElementById('PrivateModeMSG_valid').style.display = "none";
+					document.getElementById('PrivateModeMSG_servererror').style.display = "none";
+					return;
+				}
+			}
+			PrivateModeState="servererror";
+			document.getElementById('L22').style.display = "inherit";
+			document.getElementById('L46').style.display = "none";
+			
+			document.getElementById('PrivateModeMSG_validating').style.display = "none";
+			document.getElementById('PrivateModeMSG_expired').style.display = "none";
+			document.getElementById('PrivateModeMSG_error').style.display = "none";
+			document.getElementById('PrivateModeMSG_valid').style.display = "none";
+			document.getElementById('PrivateModeMSG_servererror').style.display = "inherit";
+		}
+	};
+	mReq.send();
+}
+
+window.onload = function () {
+	document.getElementById('selectPredefined').selectedIndex = 0;
+	const searchParams = new URLSearchParams(window.location.search);
+	lang=searchParams.get('lang');
+	if(lang) {
+		if(lang=="en") {
+			document.getElementById('lang').value="1";
+		} else {
+			document.getElementById('lang').value="0"
+			lang="de";
+		}
+	} else {
+		const requestedLang=navigator.language || navigator.userLanguage;
+		if(requestedLang.includes("de")){
+			document.getElementById('lang').value="0"
+			lang="de";
+		} else {
+			document.getElementById('lang').value="1";
+			lang="en";
+		}
+	}
+	
+	document.getElementById('L22').style.display = "inherit";
+	document.getElementById('L46').style.display = "none";
+	
+	if(searchParams.has("login") || searchParams.has("startdate") || searchParams.has("enddate") || searchParams.has("pwd")) {
+		document.getElementById('AttentionMSG').style.display = "none";
+		document.getElementById('PrivateModeMSG').style.display = "inherit";
+		document.getElementById('PrivateModeMSG_validating').style.display = "inherit";
+		document.getElementById('PrivateModeMSG_expired').style.display = "none";
+		document.getElementById('PrivateModeMSG_error').style.display = "none";
+		document.getElementById('PrivateModeMSG_valid').style.display = "none";
+		document.getElementById('PrivateModeMSG_servererror').style.display = "none";
+		PrivateModeState="validating";
+		startvalidation();
+	} else {
+		document.getElementById('AttentionMSG').style.display = "inherit";
+		document.getElementById('PrivateModeMSG').style.display = "none";
+	}
+	
+	if (document.getElementById('install_btn').hasAttribute('install-unsupported')) {
+        if(document.getElementById('lang').selectedIndex==0) {
+            document.getElementById('InstallNoteContainer').innerHTML = "<span id=\"L10\">Leider wird Ihr Browser für die Installation über USB aktuell nicht unterstützt!<br>Bitte versuchen Sie mit Google Chrome (für Desktop) oder Microsoft Edge.";
+        } else {
+            document.getElementById('InstallNoteContainer').innerHTML = "<span id=\"L10\">Unfortunately your browser is not yet supported for installation via USB!<br>Please try on Chrome (for Desktop) or Microsoft Edge.";
+        }
+		document.getElementById('InstallContainer').innerHTML = "";
+    } else {
+		document.getElementById('InstallNoteContainer').innerHTML = "";
+	}
+	LoadDataset();
+	LangChanged();
+	document.getElementById("spinner").style.visibility = "hidden";
+	if(document.getElementById("InstallButton")) document.getElementById("InstallButton").disabled = true;
+};
+</script>
+<script
+  type="module"
+  src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js"
+></script>
+</body>
+</html>

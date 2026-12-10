@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "id": "wled",
+      "label": { "de": "WLED (Original)", "en": "WLED (original)" },
+      "owner": "wled",
+      "repo": "WLED",
+      "legacyIds": ["0"],
+      "recommended": { "esp32": "esp32dev", "esp8266": "nodemcuv2" },
+      "refs": [
+        { "type": "release", "pattern": "^v?0\\.14\\.", "dataset": "0.14" },
+        { "type": "release", "pattern": "^v?0\\.15\\.", "dataset": "0.15" },
+        { "type": "release", "pattern": "^v?16\\.", "dataset": "16" },
+        { "type": "branch", "name": "main", "dataset": "main" },
+        { "type": "branch", "name": "16_x", "dataset": "16" },
+        { "type": "branch", "pattern": "^0_15", "dataset": "0.15" },
+        { "type": "branch", "pattern": "^0_14", "dataset": "0.14" }
+      ],
+      "fallback": "main",
+      "hiddenEnvs": ["codm", "athom", "travis", "sp5", "h803", "heltec", "elekstube", "anavi", "my92"]
+    },
+    {
+      "id": "moonmodules",
+      "label": { "de": "MoonModules", "en": "MoonModules" },
+      "owner": "moonmodules",
+      "apiOwner": "MoonModules",
+      "repo": "WLED-MM",
+      "legacyIds": ["2"],
+      "recommended": { "esp32": "esp32_4MB_S", "esp8266": "nodemcuv2" },
+      "refs": [{ "type": "branch", "name": "mdev", "dataset": "mdev" }],
+      "fallback": "mdev",
+      "hiddenEnvs": ["codm", "athom", "travis", "sp5", "h803", "heltec", "elekstube", "anavi", "my92"]
+    }
+  ]
+}
