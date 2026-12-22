@@ -51,7 +51,7 @@ export function ModeBanner() {
         </div>
       )}
       <div className="mode-banner public mb-2" data-testid="mode-public">
-        🌐 <strong>{t('app.mode.public')}</strong> · {t('app.mode.publicText')}{' '}
+        🌐 <strong>{t('app.mode.public')}</strong> · {t('app.mode.publicText')} {t('app.mode.ticketWhy')}{' '}
         <a href={shop} target="_blank" rel="noopener">
           {t('app.mode.buy')}
         </a>

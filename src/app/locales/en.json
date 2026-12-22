@@ -8,9 +8,16 @@
       "none": "Flashing over USB is not possible in this browser (Chrome or Edge on a computer needed). Downloading works here too.",
       "firefox": "Firefox is not recommended for flashing over USB; Chrome or Edge work reliably."
     },
+    "erase": {
+      "label": "Erase the whole flash first",
+      "labelRecent": "USB installation: erase the whole flash first",
+      "on": "Settings, presets and Wi-Fi data on the board will be lost. Recommended for new installations and for a different base environment.",
+      "off": "Settings, presets and Wi-Fi data are usually kept. Only for updates with the same base environment. Changed defaults such as pins often have no effect then, because the old settings stay active."
+    },
     "mode": {
       "public": "Public mode (free)",
       "publicText": "Settings and log of every build can be viewed by anyone – please do not enter private data such as Wi-Fi passwords.",
+      "ticketWhy": "Private builds run on a protected server that costs us money to operate. Ticket sales cover these costs.",
       "buy": "Build privately: buy a ticket in the shop →",
       "private": "Private mode",
       "ticket": "Ticket",
@@ -204,6 +211,11 @@
       "local": "only in this browser",
       "none": "No builds in this browser yet.",
       "log": "Log",
+      "install": "Install",
+      "installOne": "Install firmware (USB): {{name}}",
+      "again": "Ready – please click “Install” once more.",
+      "gone": "No longer available: results are deleted after 30 days.",
+      "error": "The firmware could not be loaded. Please try again or look at the log.",
       "clear": "Clear list",
       "state": {
         "running": "running",

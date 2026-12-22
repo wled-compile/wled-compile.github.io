@@ -56,6 +56,13 @@ export interface MockLog {
   api: string[];
 }
 
+/** same shape as the manifest files of the legacy workflow */
+export const LEGACY_MANIFEST = JSON.stringify({
+  name: 'WLED',
+  version: 'custom',
+  builds: [{ chipFamily: 'ESP32', parts: [{ path: 'wled.bin', offset: 65536 }] }],
+});
+
 const cors = { 'access-control-allow-origin': '*' };
 
 export async function mockNetwork(page: Page, opts: MockOptions = {}): Promise<MockLog> {
@@ -131,7 +138,9 @@ export async function mockNetwork(page: Page, opts: MockOptions = {}): Promise<M
           ? r === 'failed'
             ? 'Compiling src/FX.cpp.o\nwled00/const.h:412:2: error: #error "Max segments"\n*** Error 1\n'
             : 'SUCCESS\n'
-          : 'x';
+          : res[1] === 'manifest_file.json'
+            ? LEGACY_MANIFEST
+            : 'x';
       return route.fulfill({ status: 200, headers: cors, body });
     }
     const m = /^\/([^/]+\/[^/]+)\/(refs\/(?:heads|tags)\/[^/]+)\/(.+)$/.exec(url.pathname);

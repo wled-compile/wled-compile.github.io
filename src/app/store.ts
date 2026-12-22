@@ -51,6 +51,8 @@ export interface State {
   starting: boolean;
   startError: string | null;
   recent: BuildRecord[];
+  /** erase the whole flash before installing (CMP-38); not stored, every visit starts with "yes" */
+  erase: boolean;
 }
 
 const TICKET_PARAMS = ['login', 'startdate', 'enddate', 'pwd'] as const;
@@ -105,6 +107,7 @@ export function createStore(opts: StoreOptions = {}) {
     starting: false,
     startError: null,
     recent,
+    erase: true,
   };
   const listeners = new Set<() => void>();
   const set = (patch: Partial<State> | ((s: State) => Partial<State>)) => {
@@ -375,6 +378,8 @@ export function createStore(opts: StoreOptions = {}) {
     ensurePolling();
   }
 
+  const setErase = (erase: boolean) => set({ erase });
+
   function clearRecent() {
     writeRecent([]);
     set({ recent: [] });
@@ -412,6 +417,7 @@ export function createStore(opts: StoreOptions = {}) {
     build,
     recheck,
     clearRecent,
+    setErase,
     /** after the dataset arrives the usermod folders are known: resolve the environment again */
     refreshEnv: updateEnv,
   };

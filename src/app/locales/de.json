@@ -8,9 +8,16 @@
       "none": "Flashen über USB ist in diesem Browser nicht möglich (Chrome oder Edge am Computer nötig). Herunterladen geht auch hier.",
       "firefox": "Firefox wird für das Flashen über USB nicht empfohlen; zuverlässig klappt es in Chrome oder Edge."
     },
+    "erase": {
+      "label": "Flash vorher komplett löschen",
+      "labelRecent": "USB-Installation: Flash vorher komplett löschen",
+      "on": "Einstellungen, Presets und WLAN-Daten auf dem Board gehen verloren. Empfohlen für Neuinstallationen und bei einer anderen Basis-Umgebung.",
+      "off": "Einstellungen, Presets und WLAN-Daten bleiben in der Regel erhalten. Nur für Updates mit derselben Basis-Umgebung. Geänderte Vorgaben wie Pins wirken dann oft nicht, weil die alten Einstellungen aktiv bleiben."
+    },
     "mode": {
       "public": "Öffentlicher Modus (kostenlos)",
       "publicText": "Einstellungen und Protokoll jedes Builds sind öffentlich einsehbar – bitte keine privaten Daten wie WLAN-Passwörter eintragen.",
+      "ticketWhy": "Private Builds laufen auf einem geschützten Server, der uns laufend Geld kostet. Diese Kosten decken wir über den Ticketverkauf.",
       "buy": "Privat bauen: Ticket im Shop kaufen →",
       "private": "Privater Modus",
       "ticket": "Ticket",
@@ -204,6 +211,11 @@
       "local": "nur in diesem Browser",
       "none": "Noch keine Builds in diesem Browser.",
       "log": "Protokoll",
+      "install": "Installieren",
+      "installOne": "Firmware installieren (USB): {{name}}",
+      "again": "Bereit – bitte noch einmal auf „Installieren“ klicken.",
+      "gone": "Nicht mehr vorhanden: Ergebnisse werden nach 30 Tagen gelöscht.",
+      "error": "Die Firmware konnte nicht geladen werden. Bitte noch einmal versuchen oder das Protokoll ansehen.",
       "clear": "Liste löschen",
       "state": {
         "running": "läuft",
