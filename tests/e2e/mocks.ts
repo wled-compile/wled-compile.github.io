@@ -19,6 +19,7 @@ const GH = {
       { tag_name: 'v0.14.4', prerelease: false },
     ],
     files: {
+      'refs/tags/v16.1.0': 'wled-16.1.0',
       'refs/tags/v16.0.1': 'wled-16.0.1',
       'refs/heads/16_x': 'wled-16.0.1',
       'refs/heads/main': 'wled-main',
@@ -42,6 +43,8 @@ const GH = {
 export interface MockOptions {
   /** GitHub API answers 403 with exhausted rate limit */
   rateLimit?: boolean;
+  /** 16.1.0 is the newest release (default: 16.0.1, the state of the reference screenshots) */
+  release161?: boolean;
   /** answer of validate.php */
   ticket?: 'OK' | 'EXPIRED' | 'ERROR';
   /** what the result files say: undefined = not there yet */
@@ -111,7 +114,10 @@ export async function mockNetwork(page: Page, opts: MockOptions = {}): Promise<M
     const body =
       m[2] === 'branches'
         ? repo.branches.map((name) => ({ name }))
-        : repo.releases.map((r) => ({ ...r, zipball_url: `https://api.github.com/repos/${m[1]}/zipball/${r.tag_name}` }));
+        : [...(opts.release161 && m[1] === 'wled/WLED' ? [{ tag_name: 'v16.1.0', prerelease: false }] : []), ...repo.releases].map((r) => ({
+            ...r,
+            zipball_url: `https://api.github.com/repos/${m[1]}/zipball/${r.tag_name}`,
+          }));
     return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   });
   await page.route('https://raw.githubusercontent.com/**', (route: Route) => {

@@ -101,6 +101,7 @@ describe('envView on the frozen WLED files (CMP-31)', () => {
       ['wled-0.14.4', '0.14'],
       ['wled-0.15.3', '0.15'],
       ['wled-16.0.1', '16'],
+      ['wled-16.1.0', '16.1'],
       ['wled-main', 'main'],
       ['mm-mdev', 'mdev'],
     ] as const) {
@@ -139,6 +140,7 @@ describe('dataset references exist in the platformio.ini of their version', () =
     ['0.14', 'wled-0.14.4'],
     ['0.15', 'wled-0.15.3'],
     ['16', 'wled-16.0.1'],
+    ['16.1', 'wled-16.1.0'],
     ['main', 'wled-main'],
     ['mdev', 'mm-mdev'],
   ] as const)('%s', (id, dir) => {

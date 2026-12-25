@@ -12,7 +12,8 @@ import { EnvInfo } from './EnvInfo';
 const DATASET_NAME: Record<string, string> = {
   '0.14': 'WLED 0.14.x',
   '0.15': 'WLED 0.15.x',
-  '16': 'WLED 16.x',
+  '16': 'WLED 16.0.x',
+  '16.1': 'WLED 16.1',
   main: 'WLED main',
   mdev: 'MoonModules mdev',
 };

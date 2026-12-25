@@ -62,6 +62,31 @@ test('preset V57 sets environment and values; env text as generated (CMP-16)', a
   await expect(envText(page)).toContainText('board_build.flash_mode = qio');
 });
 
+test('WLED 16.1.0: recommended, 16.0.1 stays on top, presets V43/V57/V73, new Ethernet boards (CMP-12, CMP-16)', async ({ page }) => {
+  await open(page, { release161: true });
+  const ver = page.locator('#ver');
+  await expect(ver).toHaveValue('release:v16.1.0');
+  const featured = await ver.locator('optgroup').first().locator('option').allTextContents();
+  expect(featured).toEqual(['16.1.0 (empfohlen)', '16.0.1', '0.15.3', '0.14.4', 'main', '16_x']);
+  for (const [id, env, pin] of [
+    ['abc-v43-16.1.0', 'esp32_eth', '16'],
+    ['abc-v73-16.1.0', 'esp32dev', '16'],
+    ['abc-v57-16.1.0', 'esp32_eth', '32'],
+  ] as const) {
+    await page.locator('#preset').selectOption(id);
+    await expect(page.locator('#env')).toHaveValue(env);
+    await expect(ver).toHaveValue('release:v16.1.0');
+    await showPreview(page);
+    await expect(envText(page)).toContainText(`extends = env:${env}`);
+    await expect(envText(page)).toContainText(`-D DATA_PINS=${pin}`);
+  }
+  await page.getByLabel('Optionen und Usermods durchsuchen').fill('WLED_ETH_DEFAULT');
+  await expect(page.locator('#row-opt-WLED_ETH_DEFAULT')).toContainText('DOMRAEM');
+  // only in the dataset of 16.1
+  await page.getByLabel('Optionen und Usermods durchsuchen').fill('PRESET_CSRF');
+  await expect(page.locator('#row-opt-WLED_ENABLE_PRESET_CSRF_BLOCK')).toBeVisible();
+});
+
 test('search finds by define name and opens the area (CMP-10)', async ({ page }) => {
   await open(page);
   await page.getByLabel('Optionen und Usermods durchsuchen').fill('ALEXA');

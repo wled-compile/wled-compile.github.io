@@ -35,7 +35,7 @@ describe('data files', () => {
   it('every dataset version uses one usermod method (library in 16.x/main, switches otherwise)', () => {
     for (const [id, ds] of Object.entries(datasets)) {
       const methods = new Set(ds.usermods.map((u) => u.method));
-      expect([...methods], id).toEqual([id === '16' || id === 'main' ? 'custom_usermods' : 'flag']);
+      expect([...methods], id).toEqual([id.startsWith('16') || id === 'main' ? 'custom_usermods' : 'flag']);
     }
   });
 

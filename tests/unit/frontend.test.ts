@@ -66,6 +66,8 @@ describe('versions (CMP-12)', () => {
   const list = {
     branches: ['main', '16_x', 'feature-x'],
     releases: [
+      { name: 'v16.1.0', prerelease: false, zipball: 'z0' },
+      { name: 'v16.1.0-rc1', prerelease: true, zipball: 'z5' },
       { name: 'v16.0.1', prerelease: false, zipball: 'z1' },
       { name: 'v16.0.0-b1', prerelease: true, zipball: 'z2' },
       { name: 'v16.0.0', prerelease: false, zipball: 'z3' },
@@ -74,9 +76,9 @@ describe('versions (CMP-12)', () => {
   };
   it('featured: newest stable release per rule, then the named branches; rest below', () => {
     const g = versionGroups(wled, list);
-    expect(g.featured.map((v) => v.ref.name)).toEqual(['v16.0.1', 'v0.15.3', 'main', '16_x']);
-    expect(g.recommended?.ref.name).toBe('v16.0.1');
-    expect(g.moreReleases.map((v) => v.ref.name)).toEqual(['v16.0.0-b1', 'v16.0.0']);
+    expect(g.featured.map((v) => v.ref.name)).toEqual(['v16.1.0', 'v16.0.1', 'v0.15.3', 'main', '16_x']);
+    expect(g.recommended?.ref.name).toBe('v16.1.0');
+    expect(g.moreReleases.map((v) => v.ref.name)).toEqual(['v16.1.0-rc1', 'v16.0.0-b1', 'v16.0.0']);
     expect(g.moreBranches.map((v) => [v.ref.name, v.dataset, v.exact])).toEqual([['feature-x', 'main', false]]);
   });
   it('without GitHub: only the branches the rules name', () => {
@@ -197,7 +199,7 @@ describe('derived values (CMP-02, D9)', () => {
 
 describe('presets (CMP-16)', () => {
   it('each offered preset is a valid config v2 and generates what the legacy file generates', () => {
-    for (const p of presetIndex.presets) {
+    for (const p of presetIndex.presets.filter((x) => !x.id.endsWith('-16.1.0'))) {
       const cfg = JSON.parse(readFileSync(`data/presets/${p.id}.json`, 'utf8')) as Config;
       expect(configSchema.safeParse(cfg).success, p.id).toBe(true);
       const [, ctrl, ref] = /^abc-(v\d+)-(.+)$/.exec(p.id)!;
@@ -205,6 +207,28 @@ describe('presets (CMP-16)', () => {
       const legacy = loadLegacyConfig(JSON.parse(readFileSync(file, 'utf8')) as LegacyConfig, loadCtx);
       expect(cfg, p.id).toEqual(legacy.config);
       expect(generateEnv(cfg, datasets[legacy.dataset]).text).toBe(generateEnv(legacy.config, datasets[legacy.dataset]).text);
+    }
+  });
+  it('16.1.0: settings and generated environment of 16.0.1, V57 also with MCLK on GPIO0 for Line-In; nothing unknown to the version', () => {
+    const load = (id: string) => JSON.parse(readFileSync(`data/presets/${id}.json`, 'utf8')) as Config;
+    const ids = presetIndex.presets.map((p) => p.id).filter((id) => id.endsWith('-16.1.0'));
+    expect(ids).toEqual(['abc-v43-16.1.0', 'abc-v57-16.1.0', 'abc-v73-16.1.0']);
+    for (const id of ids) {
+      const cfg = load(id);
+      const old = load(id.replace('16.1.0', '16.0.1'));
+      expect(configSchema.safeParse(cfg).success, id).toBe(true);
+      if (id.startsWith('abc-v57')) {
+        // the microphone stays the default (SR_DMTYPE 1); GPIO0 is only prepared for Line-In
+        const env = generateEnv(cfg, datasets['16.1']).text;
+        expect(env).toContain('-D MCLK_PIN=0');
+        expect(env).toContain('-D SR_DMTYPE=1');
+        old.usermods.audioreactive!.values.MCLK_PIN = '0';
+      }
+      expect(cfg, id).toEqual({ ...old, ref: { type: 'release', name: 'v16.1.0' } });
+      const now = generateEnv(cfg, datasets['16.1']);
+      const before = generateEnv(old, datasets['16']);
+      expect(now, id).toEqual(before);
+      expect(now.skipped, id).toEqual([]);
     }
   });
 });

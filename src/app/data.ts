@@ -18,7 +18,7 @@ export const boards = boardsJson.boards as Readonly<Record<string, string>>;
 export const chips = chipsJson.chips as Readonly<Record<string, ChipInfo>>;
 export const presets = presetIndex.presets as { id: string; label: Text }[];
 
-export const DATASET_IDS: readonly DatasetId[] = ['0.14', '0.15', '16', 'main', 'mdev'];
+export const DATASET_IDS: readonly DatasetId[] = ['0.14', '0.15', '16', '16.1', 'main', 'mdev'];
 
 const datasetFiles = import.meta.glob<Dataset>('../../data/datasets/*.json', { import: 'default' });
 const presetFiles = import.meta.glob<Config>('../../data/presets/abc-*.json', { import: 'default' });

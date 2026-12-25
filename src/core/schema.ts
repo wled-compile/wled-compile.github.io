@@ -80,7 +80,7 @@ export const datasetSchema = z
   })
   .strict();
 
-const datasetId = z.enum(['0.14', '0.15', '16', 'main', 'mdev']);
+const datasetId = z.enum(['0.14', '0.15', '16', '16.1', 'main', 'mdev']);
 export const sourcesSchema = z
   .object({
     sources: z.array(

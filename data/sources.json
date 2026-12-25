@@ -10,9 +10,10 @@
       "refs": [
         { "type": "release", "pattern": "^v?0\\.14\\.", "dataset": "0.14" },
         { "type": "release", "pattern": "^v?0\\.15\\.", "dataset": "0.15" },
-        { "type": "release", "pattern": "^v?16\\.", "dataset": "16" },
+        { "type": "release", "pattern": "^v?16\\.0\\.", "dataset": "16" },
+        { "type": "release", "pattern": "^v?16\\.", "dataset": "16.1" },
         { "type": "branch", "name": "main", "dataset": "main" },
-        { "type": "branch", "name": "16_x", "dataset": "16" },
+        { "type": "branch", "name": "16_x", "dataset": "16.1" },
         { "type": "branch", "pattern": "^0_15", "dataset": "0.15" },
         { "type": "branch", "pattern": "^0_14", "dataset": "0.14" }
       ],

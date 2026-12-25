@@ -32,7 +32,11 @@ describe('datasetFor (CMP-12)', () => {
     expect(datasetFor(wled, { type: 'release', name: 'v0.15.0-b3' })).toEqual({ dataset: '0.15', exact: true });
     expect(datasetFor(wled, { type: 'release', name: 'v16.0.1' })).toEqual({ dataset: '16', exact: true });
     expect(datasetFor(wled, { type: 'branch', name: 'main' })).toEqual({ dataset: 'main', exact: true });
-    expect(datasetFor(wled, { type: 'branch', name: '16_x' })).toEqual({ dataset: '16', exact: true });
+    for (const name of ['v16.0.0', 'v16.0.0-beta']) expect(datasetFor(wled, { type: 'release', name }).dataset, name).toBe('16');
+    // later 16.x releases use the newest 16 dataset until they get their own
+    for (const name of ['v16.1.0', 'v16.1.0-rc1', 'v16.2.0'])
+      expect(datasetFor(wled, { type: 'release', name }), name).toEqual({ dataset: '16.1', exact: true });
+    expect(datasetFor(wled, { type: 'branch', name: '16_x' })).toEqual({ dataset: '16.1', exact: true });
     expect(datasetFor(wled, { type: 'branch', name: 'feature/xyz' })).toEqual({ dataset: 'main', exact: false });
     expect(datasetFor(mm, { type: 'branch', name: 'mdev' })).toEqual({ dataset: 'mdev', exact: true });
     expect(datasetFor(mm, { type: 'release', name: 'v14.5.0' })).toEqual({ dataset: 'mdev', exact: false });

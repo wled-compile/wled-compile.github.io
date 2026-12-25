@@ -6,7 +6,7 @@ import { IniData, parsePio, PioConfig } from '../../src/core/pioIni';
 
 /**
  * Parity of the platformio.ini parser with PlatformIO (CMP-34): frozen files of WLED 0.14.4, 0.15.3,
- * 16.0.1, main, MoonModules mdev and hand-written special cases, each with the output of
+ * 16.0.1, 16.1.0, main, MoonModules mdev and hand-written special cases, each with the output of
  * `pio project config --json-output` (PlatformIO Core 6.2.0, tests/fixtures/pio/README.md).
  * This checks the logic, not a data state: the page always reads the live file.
  */
@@ -24,7 +24,7 @@ function load(dir: string) {
 describe('platformio.ini parser = pio project config (CMP-34)', () => {
   const dirs = readdirSync(DIR).filter((d) => existsSync(join(DIR, d, 'expected.json')));
   it('has the frozen WLED files and the special cases', () => {
-    expect(dirs.sort()).toEqual(['edge-cases', 'mm-mdev', 'wled-0.14.4', 'wled-0.15.3', 'wled-16.0.1', 'wled-main']);
+    expect(dirs.sort()).toEqual(['edge-cases', 'mm-mdev', 'wled-0.14.4', 'wled-0.15.3', 'wled-16.0.1', 'wled-16.1.0', 'wled-main']);
   });
 
   it.each(dirs)('%s: every section and option like PlatformIO', (d) => {
@@ -37,7 +37,7 @@ describe('platformio.ini parser = pio project config (CMP-34)', () => {
 
   it('counts the environments of the frozen files', () => {
     const n = Object.fromEntries(dirs.filter((d) => d !== 'edge-cases').map((d) => [d, load(join(DIR, d)).envs().length]));
-    expect(n).toEqual({ 'mm-mdev': 104, 'wled-0.14.4': 42, 'wled-0.15.3': 21, 'wled-16.0.1': 34, 'wled-main': 43 });
+    expect(n).toEqual({ 'mm-mdev': 104, 'wled-0.14.4': 42, 'wled-0.15.3': 21, 'wled-16.0.1': 34, 'wled-16.1.0': 34, 'wled-main': 43 });
   });
 
   it('16.0.1 with the sample override: PlatformIO fails, the parser reports the missing option and goes on', () => {

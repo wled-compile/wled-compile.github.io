@@ -102,7 +102,7 @@ export interface Dataset {
   usermods: Usermod[];
 }
 
-export type DatasetId = '0.14' | '0.15' | '16' | 'main' | 'mdev';
+export type DatasetId = '0.14' | '0.15' | '16' | '16.1' | 'main' | 'mdev';
 
 export interface RefRule {
   type: 'branch' | 'release';
